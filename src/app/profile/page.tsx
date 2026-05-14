@@ -3,7 +3,7 @@
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
-import { Settings, Shield, Zap, TrendingUp, History, Medal, ChevronLeft, User, BarChart3, Star, Trophy, Target, Globe, Flame } from "lucide-react";
+import { Settings, Shield, Zap, TrendingUp, History, Medal, ChevronLeft, User, BarChart3, Star, Trophy, Target, Globe, Flame, Sword, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -81,15 +81,21 @@ export default function ProfilePage() {
                        { label: 'Battles', val: '142', icon: Sword, color: 'primary' },
                        { label: 'Avg IQ', val: '8.4K', icon: Zap, color: 'secondary' },
                        { label: 'Best Streak', val: '12', icon: Flame, color: 'orange-500' },
-                    ].map((stat, i) => (
-                       <div key={i} className="glass-card p-10 rounded-[3.5rem] border-white/5 flex flex-col items-center gap-4 text-center group hover:scale-105 transition-all">
-                          <stat.icon className={cn("w-12 h-12 transition-all group-hover:scale-110", `text-${stat.color}`)} />
-                          <div className="space-y-1">
-                             <span className="text-3xl lg:text-5xl font-black italic leading-none tracking-tighter">{stat.val}</span>
-                             <p className="text-[10px] font-black uppercase text-white/30 tracking-[0.2em]">{stat.label}</p>
-                          </div>
-                       </div>
-                    ))}
+                    ].map((stat, i) => {
+                       const Icon = stat.icon;
+                       return (
+                         <div key={i} className="glass-card p-10 rounded-[3.5rem] border-white/5 flex flex-col items-center gap-4 text-center group hover:scale-105 transition-all">
+                            <Icon className={cn("w-12 h-12 transition-all group-hover:scale-110", 
+                              stat.color === 'primary' ? 'text-primary' : 
+                              stat.color === 'secondary' ? 'text-secondary' : 'text-orange-500'
+                            )} />
+                            <div className="space-y-1">
+                               <span className="text-3xl lg:text-5xl font-black italic leading-none tracking-tighter">{stat.val}</span>
+                               <p className="text-[10px] font-black uppercase text-white/30 tracking-[0.2em]">{stat.label}</p>
+                            </div>
+                         </div>
+                       );
+                    })}
                  </div>
               </section>
 
