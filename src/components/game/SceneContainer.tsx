@@ -16,37 +16,37 @@ export function SceneContainer({ children }: { children: ReactNode }) {
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    const newParticles = [...Array(8)].map((_, i) => ({
-      width: `${Math.random() * 300 + 150}px`,
-      height: `${Math.random() * 300 + 150}px`,
+    const newParticles = [...Array(10)].map((_, i) => ({
+      width: `${Math.random() * 250 + 150}px`,
+      height: `${Math.random() * 250 + 150}px`,
       left: `${Math.random() * 100}%`,
       top: `${Math.random() * 100}%`,
-      delay: `${i * 1.2}s`,
-      duration: `${Math.random() * 10 + 10}s`,
-      color: i % 2 === 0 ? 'rgba(139, 92, 246, 0.1)' : 'rgba(6, 182, 212, 0.05)'
+      delay: `${i * 1.5}s`,
+      duration: `${Math.random() * 15 + 15}s`,
+      color: i % 2 === 0 ? 'rgba(139, 92, 246, 0.08)' : 'rgba(6, 182, 212, 0.04)'
     }));
     setParticles(newParticles);
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col overflow-hidden bg-background">
-      {/* Background Grid with Radial Mask */}
+    <div className="relative min-h-screen w-full flex flex-col bg-background selection:bg-primary/30 selection:text-white">
+      {/* Background High Fidelity Grid */}
       <div 
-        className="absolute inset-0 opacity-20 pointer-events-none" 
+        className="absolute inset-0 opacity-15 pointer-events-none" 
         style={{ 
-          backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)', 
-          backgroundSize: '40px 40px',
-          maskImage: 'radial-gradient(circle at 50% 50%, black, transparent 80%)',
-          WebkitMaskImage: 'radial-gradient(circle at 50% 50%, black, transparent 80%)'
+          backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)', 
+          backgroundSize: '32px 32px',
+          maskImage: 'radial-gradient(circle at 50% 50%, black, transparent 90%)',
+          WebkitMaskImage: 'radial-gradient(circle at 50% 50%, black, transparent 90%)'
         }} 
       />
       
       {/* Floating Ambient Orbs */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {particles.map((p, i) => (
           <div 
             key={i}
-            className="absolute rounded-full blur-[120px] animate-float"
+            className="absolute rounded-full blur-[100px] animate-float opacity-50"
             style={{
               width: p.width,
               height: p.height,
@@ -60,10 +60,12 @@ export function SceneContainer({ children }: { children: ReactNode }) {
         ))}
       </div>
 
+      {/* Global Visual Effects */}
       <div className="scanline" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40 pointer-events-none z-0" />
 
-      {/* Main Content */}
-      <div className="relative z-10 flex flex-col flex-1">
+      {/* Main App Content */}
+      <div className="relative z-10 flex flex-col flex-1 min-h-screen">
         {children}
       </div>
     </div>
