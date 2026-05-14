@@ -1,13 +1,12 @@
-
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { GameButton } from "@/components/game/GameButton";
 import { useGameData } from "@/hooks/use-game-data";
 import { Input } from "@/components/ui/input";
-import { User, Phone, Check, PackageOpen, Sparkles } from "lucide-react";
+import { User, Phone, Check, PackageOpen } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -20,7 +19,14 @@ export default function OnboardingPage() {
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [username, setUsername] = useState("");
-  const [selectedAvatar, setSelectedAvatar] = useState(AVATARS[0].imageUrl);
+  const [selectedAvatar, setSelectedAvatar] = useState(AVATARS[0]?.imageUrl || "");
+
+  // Ensure an avatar is selected if the list was initially empty but later populated
+  useEffect(() => {
+    if (!selectedAvatar && AVATARS.length > 0) {
+      setSelectedAvatar(AVATARS[0].imageUrl);
+    }
+  }, [selectedAvatar]);
 
   const handleNext = () => setStep(step + 1);
 
