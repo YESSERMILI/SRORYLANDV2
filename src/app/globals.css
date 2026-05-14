@@ -1,35 +1,34 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 240 25% 4%;
+    --background: 240 30% 2%;
     --foreground: 0 0% 100%;
-    --card: 240 25% 7%;
+    --card: 240 25% 6%;
     --card-foreground: 0 0% 100%;
-    --popover: 240 25% 7%;
+    --popover: 240 25% 6%;
     --popover-foreground: 0 0% 100%;
-    --primary: 258 90% 66%;
+    --primary: 265 95% 65%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 188 90% 43%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 240 25% 15%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 258 90% 66%;
+    --secondary: 190 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 240 25% 12%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 265 95% 65%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 335 85% 60%;
+    --destructive: 345 90% 60%;
     --destructive-foreground: 0 0% 100%;
     --border: 240 25% 15%;
     --input: 240 25% 15%;
-    --ring: 258 90% 66%;
-    --radius: 0.75rem;
+    --ring: 265 95% 65%;
+    --radius: 1rem;
     
-    --chart-1: 258 90% 66%;
-    --chart-2: 188 90% 43%;
-    --chart-3: 45 93% 47%;
-    --chart-4: 335 85% 60%;
+    --chart-1: 265 95% 65%;
+    --chart-2: 190 100% 50%;
+    --chart-3: 45 100% 50%;
+    --chart-4: 345 90% 60%;
     --chart-5: 220 70% 50%;
   }
 }
@@ -41,57 +40,61 @@
   body {
     @apply bg-background text-foreground font-body;
     background-image: 
-      radial-gradient(circle at 50% 0%, hsla(258, 90%, 66%, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 100% 100%, hsla(188, 90%, 43%, 0.05) 0%, transparent 50%);
+      radial-gradient(circle at 50% -20%, hsla(265, 95%, 65%, 0.15) 0%, transparent 60%),
+      radial-gradient(circle at 100% 100%, hsla(190, 100%, 50%, 0.05) 0%, transparent 40%);
     background-attachment: fixed;
   }
 }
 
 @layer components {
   .glass {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-xl;
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-2xl;
   }
   .neon-border {
-    @apply border border-primary/30 shadow-[0_0_15px_rgba(139,92,246,0.3)];
+    @apply border border-primary/40 shadow-[0_0_20px_rgba(167,139,250,0.15)];
   }
   .neon-text {
-    @apply text-primary drop-shadow-[0_0_10px_rgba(139,92,246,0.5)];
+    @apply text-primary drop-shadow-[0_0_8px_rgba(167,139,250,0.4)];
   }
   .game-button {
-    @apply relative overflow-hidden transition-all active:scale-95 font-headline tracking-wider uppercase font-bold;
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5), inset 0 2px 2px rgba(255,255,255,0.2);
-  }
-  .game-button:hover {
-    @apply brightness-110 shadow-[0_0_20px_rgba(139,92,246,0.5)];
+    @apply relative overflow-hidden transition-all active:scale-[0.97] font-headline tracking-widest uppercase font-black;
+    box-shadow: 0 10px 25px -10px rgba(0,0,0,0.5);
   }
   .hud-panel {
-    @apply glass rounded-xl p-4 border-primary/20;
+    @apply bg-black/40 backdrop-blur-lg rounded-2xl p-4 border border-white/5;
   }
   .segmented-progress {
-    @apply flex gap-1 h-3 w-full bg-black/40 rounded-full p-0.5 overflow-hidden;
+    @apply flex gap-1 h-2.5 w-full bg-white/5 rounded-full p-0.5 overflow-hidden;
   }
   .segmented-progress-fill {
-    @apply h-full bg-gradient-to-r from-primary to-secondary transition-all duration-500 rounded-sm;
+    @apply h-full bg-gradient-to-r from-primary via-secondary to-primary transition-all duration-700 rounded-sm;
   }
 }
 
-/* Custom scrollbar for mobile feel */
+/* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
   @apply bg-transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-primary/20 rounded-full;
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
 }
 
-/* Hide scrollbar for layout elements but keep functionality */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
