@@ -4,32 +4,26 @@
 
 @layer base {
   :root {
-    --background: 240 30% 2%;
-    --foreground: 0 0% 100%;
-    --card: 240 25% 4%;
-    --card-foreground: 0 0% 100%;
-    --popover: 240 25% 6%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 265 95% 65%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 190 100% 50%;
-    --secondary-foreground: 0 0% 0%;
-    --muted: 240 25% 10%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 265 95% 65%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 345 90% 60%;
+    --background: 240 40% 2%;
+    --foreground: 0 0% 98%;
+    --card: 240 30% 4%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 30% 5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 190 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 265 90% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 20% 10%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 190 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 85% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 25% 12%;
-    --input: 240 25% 12%;
-    --ring: 265 95% 65%;
-    --radius: 1.5rem;
-    
-    --chart-1: 265 95% 65%;
-    --chart-2: 190 100% 50%;
-    --chart-3: 45 100% 50%;
-    --chart-4: 345 90% 60%;
-    --chart-5: 220 70% 50%;
+    --border: 240 20% 15%;
+    --input: 240 20% 15%;
+    --ring: 190 100% 50%;
+    --radius: 0.75rem;
   }
 }
 
@@ -38,36 +32,29 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased overflow-x-hidden;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30 selection:text-white;
     background-image: 
-      radial-gradient(circle at 50% -20%, hsla(265, 95%, 65%, 0.15) 0%, transparent 60%),
-      radial-gradient(circle at 0% 100%, hsla(190, 100%, 50%, 0.05) 0%, transparent 40%),
-      radial-gradient(circle at 100% 0%, hsla(345, 90%, 60%, 0.03) 0%, transparent 30%);
+      radial-gradient(circle at 50% 0%, hsla(190, 100%, 50%, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, hsla(265, 90%, 60%, 0.05) 0%, transparent 40%);
     background-attachment: fixed;
   }
 }
 
 @layer components {
   .glass {
-    @apply bg-white/[0.03] backdrop-blur-3xl border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.6)];
-  }
-  .glass-card {
-    @apply bg-gradient-to-br from-white/[0.08] to-transparent backdrop-blur-2xl border border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.5)];
-  }
-  .neon-border-primary {
-    @apply border border-primary/40 shadow-[0_0_20px_rgba(167,139,250,0.3)];
-  }
-  .neon-text-primary {
-    @apply text-primary drop-shadow-[0_0_12px_rgba(167,139,250,0.6)];
-  }
-  .neon-text-secondary {
-    @apply text-secondary drop-shadow-[0_0_12px_rgba(6,182,212,0.6)];
+    @apply bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] shadow-[0_4px_24px_rgba(0,0,0,0.5)];
   }
   .hud-panel {
-    @apply bg-black/50 backdrop-blur-2xl rounded-[2rem] p-4 border border-white/5;
+    @apply glass rounded-xl overflow-hidden relative transition-all duration-300;
   }
-  .btn-gaming {
-    @apply relative overflow-hidden transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:grayscale;
+  .hud-border {
+    @apply absolute inset-0 border border-white/[0.08] pointer-events-none rounded-[inherit];
+  }
+  .hud-glow {
+    @apply absolute -inset-px bg-gradient-to-br from-primary/20 via-transparent to-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[inherit];
+  }
+  .btn-tactical {
+    @apply relative overflow-hidden px-6 py-3 rounded-lg font-headline font-black uppercase tracking-widest text-[10px] transition-all active:scale-95 disabled:opacity-50 disabled:grayscale;
   }
 }
 
@@ -76,9 +63,9 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 4px;
-  background: linear-gradient(to right, transparent, rgba(167, 139, 250, 0.05), transparent);
-  animation: scanline 8s linear infinite;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(190, 100, 50, 0.1), transparent);
+  animation: scanline 10s linear infinite;
   pointer-events: none;
   z-index: 100;
 }
@@ -91,20 +78,8 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-15px) rotate(2deg); }
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
 }
-
-.animate-float {
-  animation: float 5s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-  0%, 100% { filter: brightness(1) drop-shadow(0 0 5px rgba(167, 139, 250, 0.2)); }
-  50% { filter: brightness(1.3) drop-shadow(0 0 20px rgba(167, 139, 250, 0.5)); }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
+.animate-pulse-soft { animation: pulse-soft 3s ease-in-out infinite; }

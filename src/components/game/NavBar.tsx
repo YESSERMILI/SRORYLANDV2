@@ -2,23 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Sword, Trophy, ShoppingBag, User } from "lucide-react";
+import { LayoutDashboard, Sword, Trophy, ShoppingBag, User, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { id: 'home', icon: Home, label: 'Intel', href: '/home' },
-  { id: 'play', icon: Sword, label: 'Combat', href: '/play' },
-  { id: 'leaderboards', icon: Trophy, label: 'Ranks', href: '/leaderboards' },
-  { id: 'rewards', icon: ShoppingBag, label: 'Vault', href: '/rewards' },
-  { id: 'profile', icon: User, label: 'Dossier', href: '/profile' },
+  { id: 'home', icon: LayoutDashboard, label: 'HUB', href: '/home' },
+  { id: 'play', icon: Sword, label: 'WAR', href: '/play' },
+  { id: 'leaderboards', icon: Trophy, label: 'RANKS', href: '/leaderboards' },
+  { id: 'rewards', icon: ShoppingBag, label: 'VAULT', href: '/rewards' },
+  { id: 'profile', icon: User, label: 'CORE', href: '/profile' },
 ];
 
 export function NavBar() {
   const pathname = usePathname();
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 lg:left-0 lg:top-0 lg:right-auto lg:h-full z-50 pointer-events-none p-4 lg:p-6 lg:flex lg:items-center">
-      <nav className="glass rounded-[2.5rem] flex lg:flex-col items-center justify-between p-2 lg:p-4 shadow-[0_-10px_50px_rgba(0,0,0,0.5)] lg:shadow-[10px_0_50px_rgba(0,0,0,0.5)] border-white/10 pointer-events-auto w-full max-w-md mx-auto lg:w-24 lg:h-auto lg:max-h-[700px] transition-all duration-500">
+    <div className="fixed bottom-0 left-0 right-0 lg:left-0 lg:top-0 lg:right-auto lg:h-full z-50 p-3 lg:p-4 pointer-events-none lg:flex lg:items-center">
+      <nav className="glass rounded-2xl flex lg:flex-col items-center justify-between p-1.5 lg:p-2.5 shadow-2xl pointer-events-auto w-full max-w-lg mx-auto lg:w-16 lg:h-auto lg:max-h-[600px] border-white/5 relative group">
+        <div className="hidden lg:flex flex-col items-center mb-6 pt-2">
+           <div className="w-8 h-8 rounded bg-primary/20 flex items-center justify-center border border-primary/40 mb-4">
+              <span className="font-headline font-black text-[10px] text-primary">IQ</span>
+           </div>
+           <div className="w-full h-px bg-white/5" />
+        </div>
+
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -27,31 +34,38 @@ export function NavBar() {
               key={item.id} 
               href={item.href}
               className={cn(
-                "flex-1 lg:flex-initial flex flex-col items-center justify-center gap-2 py-3 lg:py-6 transition-all duration-300 relative group",
-                isActive ? "text-primary scale-110" : "text-muted-foreground hover:text-white"
+                "flex-1 lg:flex-none flex flex-col items-center justify-center py-2.5 lg:py-4 transition-all duration-300 relative group/item",
+                isActive ? "text-primary" : "text-white/40 hover:text-white"
               )}
             >
-              {isActive && (
-                <div className="absolute inset-0 bg-primary/5 rounded-[1.5rem] lg:hidden" />
-              )}
               <div className={cn(
-                "p-3 rounded-[1.25rem] transition-all duration-500 relative",
-                isActive ? "bg-primary/20 shadow-[0_0_25px_rgba(167,139,250,0.3)]" : "group-hover:bg-white/5"
+                "p-2.5 rounded-xl transition-all duration-500 relative z-10",
+                isActive ? "bg-primary/10" : "group-hover/item:bg-white/5"
               )}>
-                <Icon className={cn("w-6 h-6 lg:w-7 lg:h-7 transition-all", isActive ? "fill-primary/20 stroke-[2.5px]" : "stroke-[2px]")} />
+                <Icon className={cn("w-5 h-5 lg:w-6 lg:h-6 transition-all", isActive ? "stroke-[2.5px]" : "stroke-[1.5px]")} />
                 {isActive && (
-                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_10px_rgba(167,139,250,1)]" />
+                  <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full shadow-[0_0_8px_rgba(190,100,50,1)] lg:hidden" />
                 )}
               </div>
               <span className={cn(
-                "text-[10px] lg:text-[11px] font-black uppercase tracking-[0.2em] transition-all text-center",
-                isActive ? "opacity-100 italic drop-shadow-[0_0_8px_rgba(167,139,250,0.5)]" : "opacity-40"
+                "text-[8px] font-black tracking-[0.2em] mt-1 transition-all",
+                isActive ? "opacity-100" : "opacity-0 scale-90"
               )}>
                 {item.label}
               </span>
+              {isActive && (
+                <div className="hidden lg:block absolute left-[-8px] top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-full shadow-[0_0_15px_rgba(190,100,50,0.5)]" />
+              )}
             </Link>
           );
         })}
+
+        <div className="hidden lg:flex flex-col items-center mt-6 pb-2">
+           <div className="w-full h-px bg-white/5 mb-4" />
+           <button className="p-2.5 text-white/20 hover:text-white transition-colors">
+              <Settings className="w-5 h-5" />
+           </button>
+        </div>
       </nav>
     </div>
   );
