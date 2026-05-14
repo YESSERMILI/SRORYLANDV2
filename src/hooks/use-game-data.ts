@@ -59,7 +59,20 @@ export function useGameData() {
     try {
       const saved = localStorage.getItem('iq_arena_v1_data');
       if (saved) {
-        setData(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        // Merge with DEFAULT_DATA to handle schema updates
+        setData({
+          ...DEFAULT_DATA,
+          ...parsed,
+          inventory: {
+            ...DEFAULT_DATA.inventory,
+            ...(parsed.inventory || {})
+          },
+          stats: {
+            ...DEFAULT_DATA.stats,
+            ...(parsed.stats || {})
+          }
+        });
       }
     } catch (e) {
       console.warn("Failed to load game data", e);
@@ -97,7 +110,7 @@ export function useGameData() {
       tickets: data.tickets + (rewards.tickets || 0),
       inventory: {
         ...data.inventory,
-        boxes: data.inventory.boxes + (rewards.boxes || 0)
+        boxes: (data.inventory?.boxes || 0) + (rewards.boxes || 0)
       }
     };
     save(updated);
@@ -112,7 +125,7 @@ export function useGameData() {
   };
 
   const openBox = () => {
-    if (data.inventory.boxes > 0) {
+    if ((data.inventory?.boxes || 0) > 0) {
       const rewards = {
         coins: Math.floor(Math.random() * 500) + 100,
         xp: Math.floor(Math.random() * 200) + 50,

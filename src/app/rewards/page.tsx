@@ -24,7 +24,7 @@ export default function RewardsPage() {
   const [loot, setLoot] = useState<{coins: number, xp: number} | null>(null);
 
   const handleOpenBox = () => {
-    if (data.inventory.boxes > 0 && !opening) {
+    if ((data.inventory?.boxes || 0) > 0 && !opening) {
       setOpening(true);
       setLoot(null);
       setTimeout(() => {
@@ -92,7 +92,7 @@ export default function RewardsPage() {
                     </div>
 
                     <div className="text-center space-y-2">
-                      <p className="text-2xl font-black italic uppercase tracking-tighter">Available: {data.inventory.boxes}</p>
+                      <p className="text-2xl font-black italic uppercase tracking-tighter">Available: {data.inventory?.boxes || 0}</p>
                       <p className="text-[9px] text-white/30 font-bold uppercase tracking-widest italic">Common Crate Tier I</p>
                     </div>
 
@@ -118,7 +118,7 @@ export default function RewardsPage() {
                       className="w-full h-14 rounded-2xl text-[11px] italic" 
                       variant="secondary" 
                       onClick={handleOpenBox}
-                      disabled={data.inventory.boxes === 0 || opening}
+                      disabled={(data.inventory?.boxes || 0) === 0 || opening}
                     >
                       {opening ? "EXTRACTING..." : "OPEN CRATE"}
                     </GameButton>
@@ -162,7 +162,7 @@ export default function RewardsPage() {
                  <div className="flex items-center justify-between px-2">
                     <div className="flex items-center gap-3">
                        <Trophy className="w-5 h-5 text-yellow-400" />
-                       <h3 className="text-[10px] font-black font-headline uppercase tracking-[0.4em] text-white/40 italic">Global Raffles</h3>
+                       <h3 className="text-[10px] font-black font-headline uppercase tracking-[0.4em] text-white/40 italic">Premium Raffles</h3>
                     </div>
                     <span className="text-[10px] font-black text-secondary flex items-center gap-1 cursor-pointer hover:neon-text-secondary transition-all italic">VIEW ALL <ChevronRight className="w-3 h-3" /></span>
                  </div>

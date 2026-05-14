@@ -120,7 +120,7 @@ export default function HomePage() {
                  { icon: Globe, label: 'RANK', val: '#42', color: 'text-primary' },
                  { icon: Target, label: 'PRECISION', val: '88%', color: 'text-white' },
                  { icon: Trophy, label: 'DIVISION', val: 'GOLD', color: 'text-secondary' },
-                 { icon: Box, label: 'CRATES', val: data.inventory.boxes, color: 'text-yellow-400' }
+                 { icon: Box, label: 'CRATES', val: data.inventory?.boxes || 0, color: 'text-yellow-400' }
                ].map((stat, i) => (
                  <div key={i} className="hud-panel p-4 flex flex-col gap-2 border-white/5 hover:bg-white/[0.03] transition-all group cursor-pointer">
                     <div className="flex items-center justify-between">
