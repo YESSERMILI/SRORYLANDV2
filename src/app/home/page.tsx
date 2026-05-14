@@ -7,7 +7,7 @@ import { useGameData } from "@/hooks/use-game-data";
 import { 
   Flame, Coins, Play, Zap, Target, Trophy, Bell, Activity, 
   Sparkles, Cpu, ChevronRight, Terminal, Globe, BarChart2,
-  Sword, Shield, ListChecks, Timer, Rocket
+  Sword, ListChecks, Timer
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,7 +27,6 @@ export default function HomePage() {
     <SceneContainer>
       <div className="flex-1 flex flex-col lg:pl-20 w-full min-h-screen pb-24 lg:pb-0">
         
-        {/* Command HUD Header */}
         <header className="p-4 lg:p-6 flex items-center justify-between w-full max-w-[1600px] mx-auto animate-in fade-in duration-700">
           <div className="flex items-center gap-4">
             <Link href="/profile" className="relative group">
@@ -68,22 +67,10 @@ export default function HomePage() {
         </header>
 
         <main className="flex-1 w-full max-w-[1600px] mx-auto px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 py-6">
-          
-          {/* Tactical Center - Command Grid */}
           <div className="lg:col-span-8 flex flex-col gap-6">
-            
-            {/* Mission Deployment HUD */}
             <div className="hud-panel flex-1 min-h-[400px] flex flex-col items-center justify-center relative p-8 group cyber-grid-bg">
               <div className="absolute inset-0 bg-gradient-to-t from-primary/10 via-transparent to-transparent opacity-40" />
               
-              <div className="absolute top-4 left-4 flex flex-col gap-1 opacity-40">
-                <div className="flex items-center gap-2">
-                  <Terminal className="w-3 h-3" />
-                  <span className="text-[7px] font-black tracking-[0.3em] uppercase">SYSTEM.STATUS: ACTIVE</span>
-                </div>
-                <span className="text-[6px] font-mono">0x429_CORE_SYNCHRONIZED</span>
-              </div>
-
               <div className="flex gap-12 items-center relative z-10">
                 <Link href="/play" className="group/deploy flex flex-col items-center">
                   <div className="w-24 h-24 lg:w-32 lg:h-32 rounded-full flex items-center justify-center relative">
@@ -125,7 +112,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Quick Stats Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                {[
                  { icon: Globe, label: 'GLOBAL RANK', val: '#42', color: 'text-primary' },
@@ -144,10 +130,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Intelligence Sidebar */}
           <div className="lg:col-span-4 flex flex-col gap-6">
-             
-             {/* Daily Missions */}
              <section className="space-y-3">
                 <div className="flex items-center justify-between px-1">
                    <div className="flex items-center gap-2">
@@ -189,27 +172,6 @@ export default function HomePage() {
                       <h4 className="text-lg font-black italic uppercase leading-tight tracking-tight">Quantum Cup Stage II</h4>
                       <p className="text-[8px] text-white/40 mt-1 uppercase font-bold tracking-widest">Entry: 2 Tickets • 50k Pool</p>
                    </div>
-                </div>
-             </section>
-
-             <section className="space-y-3 flex-1">
-                <div className="flex items-center gap-2 px-1">
-                   <BarChart2 className="w-3 h-3 text-secondary opacity-50" />
-                   <h3 className="text-[8px] font-black text-white/30 tracking-[0.3em] uppercase">Sector Ranking</h3>
-                </div>
-                <div className="hud-panel p-3 space-y-2 border-white/5 flex-1">
-                   {[...Array(4)].map((_, i) => (
-                      <div key={i} className="flex items-center justify-between p-2 rounded border border-transparent hover:border-white/5 hover:bg-white/[0.02] transition-all group">
-                         <div className="flex items-center gap-3">
-                            <span className="text-[8px] font-black text-white/20 w-3 italic">0{i+1}</span>
-                            <div className="w-7 h-7 rounded border border-white/10 overflow-hidden opacity-60">
-                               <Image src={`https://picsum.photos/seed/${i+100}/48/48`} alt="Ranker" width={28} height={28} className="object-cover" />
-                            </div>
-                            <span className="text-[10px] font-black italic uppercase group-hover:text-primary transition-colors">User_0{i+1}</span>
-                         </div>
-                         <span className="text-[9px] font-black text-white/40 italic">{(12000 - i * 800).toLocaleString()} XP</span>
-                      </div>
-                   ))}
                 </div>
              </section>
           </div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { 
   LayoutDashboard, Sword, Trophy, ShoppingBag, User, 
-  Settings, Terminal, Users, Flame
+  Settings, Terminal, Users
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -48,9 +48,6 @@ export function NavBar() {
                 isActive ? "bg-primary/10 border border-primary/20" : "group-hover/item:bg-white/5"
               )}>
                 <Icon className={cn("w-5 h-5 transition-all", isActive ? "stroke-[2.5px] scale-110" : "stroke-[1.5px]")} />
-                {isActive && (
-                  <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full shadow-[0_0_8px_rgba(195,100,50,1)] lg:hidden" />
-                )}
               </div>
               <span className={cn(
                 "text-[7px] font-black tracking-[0.2em] mt-1 transition-all uppercase italic",

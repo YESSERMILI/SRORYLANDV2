@@ -10,8 +10,8 @@ export interface GameData {
   avatar: string;
   level: number;
   xp: number;
-  coins: number;    // Economy B
-  tickets: number;  // Economy C
+  coins: number;    // Soft Currency
+  tickets: number;  // Hard Currency
   energy: number;   // Max 10
   rank: UserRank;
   streak: number;
@@ -30,8 +30,8 @@ const DEFAULT_DATA: GameData = {
   avatar: "https://picsum.photos/seed/12/200/200",
   level: 1,
   xp: 0,
-  coins: 0,
-  tickets: 0,
+  coins: 2500,
+  tickets: 5,
   energy: 10,
   rank: 'Bronze',
   streak: 0,
