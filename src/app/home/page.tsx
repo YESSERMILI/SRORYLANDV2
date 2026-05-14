@@ -3,7 +3,7 @@
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
-import { Flame, Coins, Play, Zap, Target, Trophy, Bell, Activity, Sparkles, ChevronRight, Cpu } from "lucide-react";
+import { Flame, Coins, Play, Zap, Target, Trophy, Bell, Activity, Sparkles, Cpu, ChevronRight, Terminal, Globe, BarChart2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -13,172 +13,151 @@ export default function HomePage() {
 
   return (
     <SceneContainer>
-      <div className="flex-1 flex flex-col pb-24 lg:pb-0 lg:pl-24 w-full min-h-screen">
+      <div className="flex-1 flex flex-col lg:pl-20 w-full min-h-screen pb-24 lg:pb-0">
         
-        {/* Superior Data Stream Header */}
-        <header className="p-4 lg:p-8 flex items-center justify-between w-full max-w-7xl mx-auto animate-in fade-in slide-in-from-top-4 duration-1000">
+        {/* Command HUD Header */}
+        <header className="p-4 lg:p-6 flex items-center justify-between w-full max-w-[1600px] mx-auto animate-in fade-in duration-700">
           <div className="flex items-center gap-4">
-            <Link href="/profile" className="relative">
-              <div className="w-12 h-12 lg:w-16 lg:h-16 rounded-xl border border-white/10 overflow-hidden bg-black/40 p-0.5 group">
-                <Image src={data.avatar} alt="User" width={64} height={64} className="object-cover rounded-lg group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-primary/5 group-hover:bg-transparent transition-colors" />
+            <Link href="/profile" className="relative group">
+              <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-lg border border-primary/20 bg-black/40 overflow-hidden p-0.5 group-hover:border-primary/50 transition-all">
+                <Image src={data.avatar} alt="User" width={48} height={48} className="object-cover rounded-md opacity-80 group-hover:opacity-100" />
               </div>
-              <div className="absolute -bottom-1.5 -right-1.5 w-6 h-6 bg-primary text-black text-[10px] font-black rounded flex items-center justify-center border-2 border-background">
+              <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-primary text-black text-[9px] font-black rounded border-2 border-background flex items-center justify-center">
                 {data.level}
               </div>
             </Link>
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
-                 <span className="text-[8px] font-black text-primary tracking-[0.3em] uppercase">{data.rank} TIER</span>
-                 <div className="w-1 h-1 rounded-full bg-white/20" />
-                 <Activity className="w-3 h-3 text-white/20" />
+                 <span className="text-[7px] font-black text-primary tracking-[0.2em] uppercase italic">{data.rank} TIER</span>
+                 <div className="w-1 h-1 rounded-full bg-primary/20" />
+                 <span className="text-[7px] font-black text-white/30 tracking-[0.2em]">NODE_0{data.level}</span>
               </div>
-              <h2 className="text-lg lg:text-2xl font-black font-headline italic uppercase tracking-tight">{data.username}</h2>
+              <h2 className="text-sm lg:text-lg font-black italic uppercase tracking-tight font-headline">{data.username}</h2>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 lg:gap-4">
-             <div className="hidden sm:flex items-center gap-2 glass px-4 py-2 rounded-lg border-white/5">
-                <Flame className="w-4 h-4 text-orange-500" />
-                <span className="text-[10px] font-black italic">{data.streak}D</span>
+          <div className="flex items-center gap-2 lg:gap-3">
+             <div className="flex items-center gap-2 px-3 py-1.5 rounded-md border border-white/5 bg-white/[0.02]">
+                <Flame className="w-3.5 h-3.5 text-orange-500" />
+                <span className="text-[10px] font-bold italic">{data.streak}D</span>
              </div>
-             <div className="flex items-center gap-2 glass px-4 py-2 rounded-lg border-white/5">
-                <Coins className="w-4 h-4 text-yellow-400" />
-                <span className="text-[10px] font-black italic">{data.coins.toLocaleString()}</span>
+             <div className="flex items-center gap-2 px-3 py-1.5 rounded-md border border-white/5 bg-white/[0.02]">
+                <Coins className="w-3.5 h-3.5 text-yellow-400" />
+                <span className="text-[10px] font-bold italic">{data.coins.toLocaleString()}</span>
              </div>
-             <div className="flex items-center gap-2 glass px-4 py-2 rounded-lg border-white/5 border-primary/20">
-                <Zap className="w-4 h-4 text-primary" />
-                <span className="text-[10px] font-black italic">{data.energy}/10</span>
+             <div className="flex items-center gap-2 px-3 py-1.5 rounded-md border border-primary/20 bg-primary/5">
+                <Zap className="w-3.5 h-3.5 text-primary" />
+                <span className="text-[10px] font-bold italic">{data.energy}/10</span>
              </div>
-             <button className="w-10 h-10 glass rounded-lg flex items-center justify-center border-white/5 hover:bg-white/5 transition-all">
-                <Bell className="w-5 h-5 text-white/30" />
+             <button className="w-9 h-9 flex items-center justify-center rounded-md border border-white/5 hover:bg-white/5 transition-all">
+                <Bell className="w-4 h-4 text-white/40" />
              </button>
           </div>
         </header>
 
-        <div className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12">
+        <main className="flex-1 w-full max-w-[1600px] mx-auto px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 py-6">
           
-          {/* Tactical Center */}
+          {/* Tactical Center - Command Grid */}
           <div className="lg:col-span-8 flex flex-col gap-6">
             
-            {/* The Arena Deployment Module */}
-            <div className="hud-panel aspect-[16/9] lg:aspect-auto lg:min-h-[500px] flex flex-col items-center justify-center relative p-8 group">
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-transparent opacity-50" />
-              <div className="absolute top-6 left-6 flex items-center gap-2 opacity-30">
-                 <Cpu className="w-4 h-4" />
-                 <span className="text-[8px] font-black tracking-[0.4em] uppercase">SYSTEM_DEPLOYMENT_ACTIVE</span>
-              </div>
+            {/* Mission Deployment HUD */}
+            <div className="hud-panel flex-1 min-h-[400px] flex flex-col items-center justify-center relative p-8 group cyber-grid-bg">
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/10 via-transparent to-transparent opacity-40" />
               
-              <Link href="/play" className="relative z-10 group/play">
-                <div className="w-32 h-32 lg:w-48 lg:h-48 rounded-full flex items-center justify-center relative">
-                   <div className="absolute inset-0 bg-primary/20 blur-[60px] group-hover/play:blur-[100px] transition-all duration-700 rounded-full animate-pulse-soft" />
-                   <div className="w-full h-full glass rounded-full border-primary/30 flex items-center justify-center group-hover/play:scale-105 transition-all duration-700 shadow-2xl relative z-10">
-                      <Play className="w-12 h-12 lg:w-16 lg:h-16 text-primary fill-primary ml-2 drop-shadow-[0_0_15px_rgba(190,100,50,0.8)]" />
-                   </div>
-                   <div className="absolute -inset-4 border border-primary/10 rounded-full animate-spin [animation-duration:10s]" />
+              <div className="absolute top-4 left-4 flex flex-col gap-1 opacity-40">
+                <div className="flex items-center gap-2">
+                  <Terminal className="w-3 h-3" />
+                  <span className="text-[7px] font-black tracking-[0.3em] uppercase">SYSTEM.STATUS: ACTIVE</span>
                 </div>
-                <div className="mt-8 text-center space-y-2">
-                   <span className="block text-[10px] font-black text-white/30 tracking-[0.5em] uppercase italic">Begin Operations</span>
-                   <h3 className="text-3xl lg:text-6xl font-black font-headline italic uppercase tracking-tighter text-white drop-shadow-2xl">IQ ARENA</h3>
+                <span className="text-[6px] font-mono">0x429_CORE_SYNCHRONIZED</span>
+              </div>
+
+              <Link href="/play" className="relative z-10 group/deploy flex flex-col items-center">
+                <div className="w-24 h-24 lg:w-32 lg:h-32 rounded-full flex items-center justify-center relative">
+                   <div className="absolute inset-0 bg-primary/20 blur-[60px] group-hover/deploy:bg-primary/30 transition-all duration-700 rounded-full animate-pulse" />
+                   <div className="w-full h-full rounded-full border border-primary/30 bg-black/60 flex items-center justify-center group-hover/deploy:scale-105 transition-all duration-500 shadow-[0_0_40px_rgba(195,100,50,0.2)]">
+                      <Play className="w-10 h-10 lg:w-12 lg:h-12 text-primary fill-primary ml-1.5 drop-shadow-[0_0_15px_rgba(195,100,50,1)]" />
+                   </div>
+                   <div className="absolute -inset-2 border border-primary/10 rounded-full animate-spin [animation-duration:15s]" />
+                </div>
+                <div className="mt-6 text-center">
+                   <span className="text-[9px] font-black text-primary tracking-[0.5em] uppercase italic opacity-60">Initialize Mission</span>
+                   <h3 className="text-4xl lg:text-6xl font-black font-headline italic uppercase tracking-tighter text-white mt-1">IQ ARENA</h3>
                 </div>
               </Link>
 
-              <div className="absolute bottom-10 left-10 right-10 max-w-xl mx-auto w-full px-6">
+              <div className="absolute bottom-8 left-8 right-8 max-w-lg mx-auto w-full">
                  <div className="flex justify-between items-end mb-2">
-                    <span className="text-[8px] font-black text-primary tracking-[0.3em] uppercase">NEURAL_SYNC: {data.xp % 1000 / 10}%</span>
-                    <span className="text-[8px] font-black text-white/20 tracking-[0.3em] uppercase">LVL {data.level} NEXT</span>
+                    <span className="text-[7px] font-black text-primary tracking-[0.2em] uppercase">NEURAL_SYNC: {data.xp % 1000 / 10}%</span>
+                    <span className="text-[7px] font-black text-white/20 tracking-[0.2em] uppercase">LVL {data.level} :: {1000 - (data.xp % 1000)} XP TO NEXT</span>
                  </div>
-                 <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/5 p-[1px]">
-                    <div className="h-full bg-primary rounded-full shadow-[0_0_10px_rgba(190,100,50,0.5)] transition-all duration-1000" style={{ width: `${(data.xp % 1000) / 10}%` }} />
+                 <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden p-[1px]">
+                    <div className="h-full bg-primary rounded-full shadow-[0_0_10px_rgba(195,100,50,0.8)] transition-all duration-1000" style={{ width: `${(data.xp % 1000) / 10}%` }} />
                  </div>
               </div>
             </div>
 
-            {/* Sub-Modules Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-               <div className="hud-panel p-6 flex items-center gap-6 group hover:border-primary/20 transition-all">
-                  <div className="w-14 h-14 glass rounded-xl flex items-center justify-center shrink-0 border-primary/20 shadow-inner">
-                     <Target className="w-6 h-6 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                     <span className="text-[8px] font-black text-white/20 tracking-[0.3em] uppercase">Daily Objective</span>
-                     <h4 className="text-base font-black italic uppercase">Grid Dominator</h4>
-                     <div className="mt-3 flex items-center gap-2">
-                        <div className="h-1 flex-1 bg-white/5 rounded-full overflow-hidden">
-                           <div className="h-full bg-primary w-2/3" />
-                        </div>
-                        <span className="text-[8px] font-black text-primary italic">2/3</span>
-                     </div>
-                  </div>
-               </div>
-               
-               <div className="hud-panel p-6 flex items-center gap-6 group hover:border-secondary/20 transition-all">
-                  <div className="w-14 h-14 glass rounded-xl flex items-center justify-center shrink-0 border-secondary/20 shadow-inner">
-                     <Trophy className="w-6 h-6 text-secondary" />
-                  </div>
-                  <div className="flex-1">
-                     <span className="text-[8px] font-black text-white/20 tracking-[0.3em] uppercase">Sector Standing</span>
-                     <h4 className="text-base font-black italic uppercase">Veteran League</h4>
-                     <p className="text-[9px] text-white/40 font-bold mt-1 uppercase tracking-widest italic">Top 12% in current cycle</p>
-                  </div>
-               </div>
+            {/* Quick Stats Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+               {[
+                 { icon: Globe, label: 'GLOBAL RANK', val: '#42', color: 'text-primary' },
+                 { icon: Target, label: 'ACCURACY', val: '88%', color: 'text-white' },
+                 { icon: Trophy, label: 'LEAGUE', val: 'GOLD', color: 'text-secondary' },
+                 { icon: Activity, label: 'WIN RATE', val: '72%', color: 'text-primary' }
+               ].map((stat, i) => (
+                 <div key={i} className="hud-panel p-4 flex flex-col gap-2 border-white/5 hover:bg-white/[0.03] transition-all group">
+                    <div className="flex items-center justify-between">
+                       <stat.icon className={cn("w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition-opacity", stat.color)} />
+                       <span className="text-[7px] font-black tracking-[0.2em] text-white/20">{stat.label}</span>
+                    </div>
+                    <span className="text-xl font-black font-headline italic tracking-tighter">{stat.val}</span>
+                 </div>
+               ))}
             </div>
           </div>
 
-          {/* Intel Sidebar */}
+          {/* Intelligence Sidebar */}
           <div className="lg:col-span-4 flex flex-col gap-6">
-             <section className="space-y-4">
+             <section className="space-y-3">
                 <div className="flex items-center justify-between px-1">
                    <div className="flex items-center gap-2">
-                      <Sparkles className="w-3 h-3 text-primary" />
-                      <h3 className="text-[9px] font-black text-white/30 tracking-[0.4em] uppercase">Network Events</h3>
+                      <Sparkles className="w-3 h-3 text-primary opacity-50" />
+                      <h3 className="text-[8px] font-black text-white/30 tracking-[0.3em] uppercase">Global Feed</h3>
                    </div>
-                   <button className="text-[8px] font-black text-primary hover:opacity-100 transition-opacity tracking-[0.2em]">LIVE_FEED</button>
+                   <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_8px_rgba(34,197,94,1)]" />
                 </div>
-                <div className="hud-panel aspect-[4/3] relative overflow-hidden group cursor-pointer border-white/10">
-                   <Image src="https://picsum.photos/seed/event1/600/400" alt="Event" fill className="object-cover opacity-50 group-hover:scale-105 transition-transform duration-1000" />
-                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-6 flex flex-col justify-end">
-                      <div className="px-3 py-1 bg-primary/80 rounded self-start mb-2">
-                         <span className="text-[8px] font-black text-black tracking-[0.2em] uppercase">Limited_Event</span>
-                      </div>
-                      <h4 className="text-xl font-black italic uppercase tracking-tighter leading-none">Cyber Ramadan Cup</h4>
-                      <p className="text-[9px] text-white/50 font-bold uppercase tracking-[0.3em] mt-2">Active now • 50k pool</p>
+                <div className="hud-panel aspect-[16/10] lg:aspect-auto lg:h-[240px] relative border-white/5">
+                   <Image src="https://picsum.photos/seed/cyber1/600/400" alt="News" fill className="object-cover opacity-40 grayscale hover:grayscale-0 transition-all duration-700" />
+                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-5 flex flex-col justify-end">
+                      <span className="text-[7px] font-black text-primary uppercase tracking-[0.2em] mb-1">LIVE EVENT</span>
+                      <h4 className="text-lg font-black italic uppercase leading-tight tracking-tight">Quantum Cup Stage II</h4>
+                      <p className="text-[8px] text-white/40 mt-1 uppercase font-bold tracking-widest">Entry: 2 Tickets • 50k Pool</p>
                    </div>
                 </div>
              </section>
 
-             <section className="space-y-4">
-                <div className="flex items-center justify-between px-1">
-                   <div className="flex items-center gap-2">
-                      <Activity className="w-3 h-3 text-secondary" />
-                      <h3 className="text-[9px] font-black text-white/30 tracking-[0.4em] uppercase">Top Rivals</h3>
-                   </div>
+             <section className="space-y-3 flex-1">
+                <div className="flex items-center gap-2 px-1">
+                   <BarChart2 className="w-3 h-3 text-secondary opacity-50" />
+                   <h3 className="text-[8px] font-black text-white/30 tracking-[0.3em] uppercase">Sector Ranking</h3>
                 </div>
-                <div className="hud-panel p-4 space-y-4 border-white/5">
+                <div className="hud-panel p-3 space-y-2 border-white/5 flex-1">
                    {[...Array(5)].map((_, i) => (
-                      <div key={i} className="flex items-center justify-between p-2 rounded-lg hover:bg-white/[0.03] transition-all group cursor-pointer border border-transparent hover:border-white/5">
+                      <div key={i} className="flex items-center justify-between p-2 rounded border border-transparent hover:border-white/5 hover:bg-white/[0.02] transition-all group">
                          <div className="flex items-center gap-3">
-                            <span className={cn(
-                               "text-[10px] font-black w-4 text-center italic",
-                               i === 0 ? "text-primary" : "text-white/20"
-                            )}>{i+1}</span>
-                            <div className="w-8 h-8 rounded-lg bg-black/40 border border-white/10 overflow-hidden relative">
-                               <Image src={`https://picsum.photos/seed/${i+50}/48/48`} alt="Ranker" width={48} height={48} className="object-cover" />
+                            <span className="text-[8px] font-black text-white/20 w-3 italic">0{i+1}</span>
+                            <div className="w-7 h-7 rounded border border-white/10 overflow-hidden opacity-60">
+                               <Image src={`https://picsum.photos/seed/${i+100}/48/48`} alt="Ranker" width={28} height={28} className="object-cover" />
                             </div>
-                            <div className="flex flex-col">
-                               <span className="text-[11px] font-black italic uppercase tracking-tight group-hover:text-primary transition-colors">Operative_{i+1}</span>
-                               <span className="text-[7px] font-black text-white/20 tracking-[0.2em]">PLATINUM</span>
-                            </div>
+                            <span className="text-[10px] font-black italic uppercase group-hover:text-primary transition-colors">User_0{i+1}</span>
                          </div>
-                         <div className="text-right">
-                            <span className="text-[10px] font-black italic text-white/60">{(15000 - i * 1200).toLocaleString()}</span>
-                         </div>
+                         <span className="text-[9px] font-black text-white/40 italic">{(12000 - i * 800).toLocaleString()} XP</span>
                       </div>
                    ))}
                 </div>
              </section>
           </div>
-        </div>
+        </main>
       </div>
       <NavBar />
     </SceneContainer>

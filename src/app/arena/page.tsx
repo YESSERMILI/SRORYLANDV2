@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { SceneContainer } from "@/components/game/SceneContainer";
-import { SegmentedProgress } from "@/components/game/SegmentedProgress";
 import { adaptiveQuizQuestionGeneration, AdaptiveQuizQuestionGenerationOutput } from "@/ai/flows/adaptive-quiz-question-generation";
 import { personalizedAnswerExplanation } from "@/ai/flows/personalized-answer-explanation";
 import { useGameData } from "@/hooks/use-game-data";
-import { HelpCircle, Zap, Shield, SkipForward, CheckCircle2, XCircle, Clock, ChevronLeft, Flame, Target, Sparkles, Brain, Cpu, Activity } from "lucide-react";
+import { HelpCircle, Zap, Shield, SkipForward, CheckCircle2, XCircle, Clock, ChevronLeft, Flame, Target, Sparkles, Brain, Cpu, Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
@@ -37,13 +36,13 @@ export default function ArenaPage() {
     
     try {
       const res = await adaptiveQuizQuestionGeneration({
-        difficultyLevel: score > 500 ? 'hard' : 'medium',
+        difficultyLevel: score > 800 ? 'hard' : 'medium',
         previousQuestions: questions.map(q => q.question)
       });
       setQuestions(prev => [...prev, res]);
       setLoading(false);
     } catch (err) {
-      console.error(err);
+      console.error("Critical mission failure:", err);
     }
   }, [questions, score]);
 
@@ -77,8 +76,7 @@ export default function ArenaPage() {
     
     if (correct) {
       const bonus = timeLeft * 10;
-      const streakBonus = streak * 50;
-      setScore(prev => prev + 100 + bonus + streakBonus);
+      setScore(prev => prev + 100 + bonus + (streak * 50));
       setStreak(prev => prev + 1);
     } else {
       setStreak(0);
@@ -87,45 +85,44 @@ export default function ArenaPage() {
     try {
       const explainRes = await personalizedAnswerExplanation({
         question: currentQ.question,
-        userAnswer: answer || "Timed Out",
+        userAnswer: answer || "TIME_OUT",
         correctAnswer: currentQ.correctAnswer
       });
       setExplanation(explainRes.explanation);
     } catch (e) {
-      setExplanation("Analyzing grid anomalies...");
+      setExplanation("ERROR: Neural data corrupted. Analysis incomplete.");
     }
 
     setTimeout(() => {
       if (currentQuestionIndex + 1 >= QUESTION_LIMIT) {
         setGameOver(true);
         const finalRewards = {
-           xp: score + 500 + (streak * 100),
+           xp: score + 500,
            coins: Math.floor(score / 5),
-           tickets: score > 800 ? 1 : 0
+           tickets: score > 1000 ? 1 : 0
         };
         addRewards(finalRewards);
-        setTimeout(() => router.push(`/results?score=${score}`), 2000);
+        setTimeout(() => router.push(`/results?score=${score}`), 1500);
       } else {
         setCurrentQuestionIndex(prev => prev + 1);
         fetchQuestion();
       }
-    }, 4000);
+    }, 3500);
   };
 
   if (loading && questions.length <= currentQuestionIndex) {
     return (
       <SceneContainer>
-        <div className="flex-1 flex flex-col items-center justify-center p-10 gap-10">
+        <div className="flex-1 flex flex-col items-center justify-center p-10 gap-6">
           <div className="relative">
-            <div className="absolute inset-0 bg-primary/20 blur-[80px] animate-pulse rounded-full" />
-            <div className="w-32 h-32 border-8 border-white/5 border-t-primary rounded-full animate-spin relative z-10" />
-            <div className="absolute inset-0 flex items-center justify-center">
-               <Cpu className="w-10 h-10 text-primary animate-pulse" />
+            <div className="absolute inset-0 bg-primary/20 blur-[60px] animate-pulse rounded-full" />
+            <div className="w-20 h-20 border-2 border-white/5 border-t-primary rounded-full animate-spin relative z-10 flex items-center justify-center">
+               <Cpu className="w-6 h-6 text-primary animate-pulse" />
             </div>
           </div>
-          <div className="flex flex-col items-center gap-2 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-primary italic">Syncing Protocol</p>
-            <p className="text-[8px] text-white/30 font-black uppercase tracking-[0.3em]">Extracting IQ Core...</p>
+          <div className="text-center space-y-1">
+            <p className="text-[8px] font-black uppercase tracking-[0.5em] text-primary italic">Synchronizing Tactical Data</p>
+            <p className="text-[6px] font-mono text-white/20">ESTABLISHING_NEURAL_LINK_0x429</p>
           </div>
         </div>
       </SceneContainer>
@@ -136,63 +133,63 @@ export default function ArenaPage() {
 
   return (
     <SceneContainer>
-      <div className="flex-1 flex flex-col p-4 lg:p-10 gap-8 w-full max-w-7xl mx-auto overflow-hidden">
-        {/* Battle HUD */}
-        <div className="hud-panel p-5 flex items-center justify-between border-white/10">
-          <div className="flex items-center gap-6">
-            <Link href="/play" className="w-10 h-10 glass rounded-lg flex items-center justify-center hover:bg-white/5 transition-all">
-              <ChevronLeft className="w-5 h-5 text-white/40" />
+      <div className="flex-1 flex flex-col p-4 lg:p-8 gap-6 w-full max-w-[1400px] mx-auto overflow-hidden">
+        
+        {/* Tactical HUD */}
+        <div className="hud-panel p-4 flex items-center justify-between border-white/10 cyber-grid-bg">
+          <div className="flex items-center gap-4">
+            <Link href="/play" className="w-9 h-9 hud-glass rounded flex items-center justify-center hover:bg-white/5 transition-all">
+              <ChevronLeft className="w-4 h-4 text-white/30" />
             </Link>
             <div className="flex flex-col">
-               <span className="text-[8px] font-black uppercase tracking-[0.4em] text-white/20 italic">Combat Node</span>
-               <span className="text-sm lg:text-xl font-black italic uppercase">Sector {currentQuestionIndex + 1}/{QUESTION_LIMIT}</span>
+               <span className="text-[7px] font-black uppercase tracking-[0.3em] text-white/20 italic">Combat Sector</span>
+               <span className="text-xs lg:text-base font-black italic uppercase">Level 0{currentQuestionIndex + 1} / 0{QUESTION_LIMIT}</span>
             </div>
           </div>
 
-          <div className="relative flex items-center justify-center">
+          <div className="flex flex-col items-center">
              <div className={cn(
-               "w-16 h-16 lg:w-20 lg:h-20 glass rounded-full border-2 flex flex-col items-center justify-center transition-all duration-500",
-               timeLeft < 5 ? "border-destructive animate-pulse shadow-[0_0_20px_rgba(239,68,68,0.3)]" : "border-primary/40 shadow-[0_0_20px_rgba(190,100,50,0.1)]"
+               "px-4 py-1.5 rounded border-2 flex items-center gap-3 transition-all duration-500",
+               timeLeft < 5 ? "border-destructive/40 bg-destructive/5 text-destructive animate-pulse" : "border-primary/20 bg-primary/5 text-primary"
              )}>
-                <Clock className={cn("w-4 h-4 mb-0.5", timeLeft < 5 ? "text-destructive" : "text-primary")} />
-                <span className="text-xl lg:text-2xl font-black italic leading-none">{timeLeft}</span>
+                <Clock className="w-3.5 h-3.5" />
+                <span className="text-sm lg:text-lg font-black italic leading-none">{timeLeft}S</span>
              </div>
           </div>
 
-          <div className="flex items-center gap-8">
-             <div className="hidden sm:flex flex-col items-end gap-1">
-                <div className="flex items-center gap-2">
-                   <Flame className={cn("w-3 h-3 transition-all", streak > 0 ? "text-orange-500 fill-orange-500/20" : "text-white/10")} />
-                   <span className="text-[8px] font-black uppercase tracking-[0.4em] text-white/20 italic">Streak</span>
-                </div>
-                <span className="text-sm lg:text-xl font-black text-orange-500 italic">X{streak}</span>
+          <div className="flex items-center gap-6">
+             <div className="hidden sm:flex flex-col items-end">
+                <span className="text-[7px] font-black uppercase tracking-[0.3em] text-white/20 italic">STREAK</span>
+                <span className="text-sm lg:text-lg font-black text-orange-500 italic">X{streak}</span>
              </div>
-             <div className="flex flex-col items-end gap-1">
-                <span className="text-[8px] font-black uppercase tracking-[0.4em] text-white/20 italic">IQ Output</span>
-                <span className="text-sm lg:text-xl font-black text-primary italic">{score.toLocaleString()}</span>
+             <div className="flex flex-col items-end">
+                <span className="text-[7px] font-black uppercase tracking-[0.3em] text-white/20 italic">SCORE_OUTPUT</span>
+                <span className="text-sm lg:text-lg font-black text-primary italic">{score.toLocaleString()}</span>
              </div>
           </div>
         </div>
 
-        {/* Neural Grid - Main Interaction */}
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:items-center animate-in zoom-in-95 duration-1000 relative">
+        {/* Main Grid Interface */}
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:items-center">
            
-           {/* Question Environment */}
-           <div className="hud-panel p-10 lg:p-16 aspect-square lg:aspect-auto lg:h-full flex flex-col items-center justify-center text-center relative border-white/5 shadow-2xl">
-              <div className="absolute top-0 left-0 w-40 h-40 bg-primary/5 blur-[80px] rounded-full" />
-              <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-                <div className="px-5 py-1.5 glass rounded-full border-primary/20">
-                  <span className="text-[9px] font-black uppercase tracking-[0.4em] text-primary italic">{currentQ.category}</span>
+           {/* Data Display */}
+           <div className="hud-panel p-8 lg:p-12 h-full flex flex-col items-center justify-center text-center relative cyber-grid-bg">
+              <div className="absolute top-4 right-4 opacity-10">
+                <Terminal className="w-20 h-20" />
+              </div>
+              <div className="absolute top-6 left-1/2 -translate-x-1/2">
+                <div className="px-3 py-1 hud-glass rounded border border-primary/20">
+                  <span className="text-[7px] font-black uppercase tracking-[0.4em] text-primary italic">{currentQ.category}</span>
                 </div>
               </div>
-              <h3 className="text-2xl lg:text-4xl font-black italic uppercase leading-tight tracking-tight drop-shadow-2xl">
+              <h3 className="text-xl lg:text-3xl font-black italic uppercase leading-tight tracking-tight mt-6">
                 {currentQ.question}
               </h3>
            </div>
 
-           {/* Option Matrix */}
-           <div className="flex flex-col gap-6">
-              <div className="grid grid-cols-1 gap-3">
+           {/* Input Matrix */}
+           <div className="flex flex-col gap-4">
+              <div className="grid grid-cols-1 gap-2">
                 {currentQ.options.map((option, i) => {
                   const isSelected = selectedAnswer === option;
                   const isCorrectOption = isSelected && isCorrect === true;
@@ -205,59 +202,58 @@ export default function ArenaPage() {
                       onClick={() => handleSelect(option)}
                       disabled={!!selectedAnswer}
                       className={cn(
-                        "p-6 glass rounded-xl text-left transition-all relative overflow-hidden flex items-center justify-between border-white/5 shadow-xl hover:bg-white/[0.05] group active:scale-[0.98]",
+                        "p-5 hud-glass rounded-lg text-left transition-all relative flex items-center justify-between group active:scale-[0.98] border border-white/5",
                         isSelected && "border-primary/50 bg-primary/5",
-                        isCorrectOption && "bg-green-500/10 border-green-500/50 text-green-400 shadow-[0_0_30px_rgba(34,197,94,0.2)]",
-                        isWrongOption && "bg-destructive/10 border-destructive/50 text-destructive shadow-[0_0_30px_rgba(239,68,68,0.2)]",
-                        showTruth && !isSelected && "bg-green-500/5 border-green-500/30 text-green-400/70"
+                        isCorrectOption && "bg-green-500/10 border-green-500/40 text-green-400",
+                        isWrongOption && "bg-destructive/10 border-destructive/40 text-destructive",
+                        showTruth && !isSelected && "bg-green-500/5 border-green-500/20 text-green-400/50"
                       )}
                     >
-                      <span className="relative z-10 italic text-sm lg:text-lg font-bold tracking-tight">{option}</span>
-                      <div className="flex items-center gap-4">
-                        {isSelected && isCorrect === true && <CheckCircle2 className="w-6 h-6 text-green-400 animate-in zoom-in" />}
-                        {isSelected && isCorrect === false && <XCircle className="w-6 h-6 text-destructive animate-in zoom-in" />}
-                        {showTruth && !isSelected && <CheckCircle2 className="w-5 h-5 text-green-400 opacity-50" />}
-                        {!selectedAnswer && <div className="w-5 h-5 rounded-full border-2 border-white/5 group-hover:border-primary/40 transition-all" />}
+                      <span className="italic text-xs lg:text-sm font-bold tracking-tight">{option}</span>
+                      <div className="flex items-center gap-3">
+                        {isSelected && isCorrect === true && <CheckCircle2 className="w-5 h-5 text-green-400 animate-in zoom-in" />}
+                        {isSelected && isCorrect === false && <XCircle className="w-5 h-5 text-destructive animate-in zoom-in" />}
+                        {showTruth && !isSelected && <CheckCircle2 className="w-4 h-4 text-green-400 opacity-40" />}
                       </div>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Intelligence Feed */}
+              {/* Neural Intel Feed */}
               <div className={cn(
-                 "glass rounded-xl p-6 border-primary/20 transition-all duration-700 relative overflow-hidden",
-                 explanation ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+                 "hud-panel p-5 border-primary/20 transition-all duration-700",
+                 explanation ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"
               )}>
-                   <div className="flex items-start gap-6 relative z-10">
-                      <div className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 shrink-0 flex items-center justify-center">
-                         <Zap className="w-6 h-6 text-primary animate-pulse" />
+                   <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded border border-primary/20 bg-primary/5 shrink-0 flex items-center justify-center">
+                         <Zap className="w-5 h-5 text-primary animate-pulse" />
                       </div>
                       <div className="space-y-1">
                          <div className="flex items-center gap-2">
-                            <h4 className="text-[9px] font-black uppercase tracking-[0.4em] text-primary italic">Intelligence Feed</h4>
-                            <Sparkles className="w-2.5 h-2.5 text-primary" />
+                            <h4 className="text-[7px] font-black uppercase tracking-[0.3em] text-primary italic">Mission Intelligence</h4>
+                            <div className="w-1 h-1 rounded-full bg-primary" />
                          </div>
-                         <p className="text-xs lg:text-sm text-white/80 leading-relaxed italic font-medium tracking-tight">"{explanation}"</p>
+                         <p className="text-[10px] lg:text-xs text-white/70 leading-relaxed italic font-medium">"{explanation}"</p>
                       </div>
                    </div>
               </div>
            </div>
         </div>
 
-        {/* Power-Up Rack */}
-        <div className="flex justify-center gap-6 py-4 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+        {/* Tactical Aux Controls */}
+        <div className="flex justify-center gap-4 py-2">
            {[
              { icon: Shield, label: 'E-SHIELD', color: 'text-secondary' },
              { icon: HelpCircle, label: '50/50', color: 'text-primary' },
              { icon: SkipForward, label: 'G-SKIP', color: 'text-orange-500' }
            ].map((pwr, i) => (
-             <div key={i} className="flex flex-col items-center gap-2">
-                <button className="w-14 h-14 glass rounded-xl flex items-center justify-center hover:bg-white/5 transition-all hover:scale-105 active:scale-90 shadow-lg border-white/5 group">
-                   <pwr.icon className={cn("w-6 h-6 transition-transform group-hover:scale-110", pwr.color)} />
-                   <div className="absolute bottom-0 inset-x-1 h-0.5 bg-current opacity-20" />
+             <div key={i} className="flex flex-col items-center gap-1.5">
+                <button className="w-11 h-11 hud-glass rounded-lg flex items-center justify-center hover:bg-white/5 transition-all hover:scale-105 active:scale-90 border border-white/5 group relative overflow-hidden">
+                   <pwr.icon className={cn("w-5 h-5 transition-transform group-hover:scale-110", pwr.color)} />
+                   <div className="absolute bottom-0 inset-x-0 h-[1px] bg-current opacity-20" />
                 </button>
-                <span className="text-[7px] font-black uppercase tracking-widest text-white/20 italic">{pwr.label}</span>
+                <span className="text-[6px] font-black uppercase tracking-widest text-white/20 italic">{pwr.label}</span>
              </div>
            ))}
         </div>
