@@ -1,12 +1,12 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
-import { Sword, Users, Shield, Zap, ChevronLeft, Target, Globe, Cpu, AlertTriangle, User } from "lucide-react";
+import { Sword, Users, Shield, Zap, ChevronLeft, Target, Globe, Cpu, AlertTriangle, User, Coins } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -41,7 +41,7 @@ export default function DuelsPage() {
           <Link href="/home" className="w-10 h-10 hud-glass rounded-lg flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all border-white/10">
             <ChevronLeft className="w-5 h-5" />
           </Link>
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center text-center">
             <h1 className="text-[9px] font-black text-secondary tracking-[0.5em] uppercase italic">Neural_Matchmaking</h1>
             <span className="text-xl lg:text-3xl font-black italic uppercase tracking-tighter">1V1 Duels</span>
           </div>
@@ -67,10 +67,10 @@ export default function DuelsPage() {
              </div>
 
              <div className="flex flex-col items-center gap-4">
-                <div className="w-16 h-16 rounded-full border border-white/10 flex items-center justify-center bg-white/5 animate-pulse">
+                <div className="w-16 h-16 rounded-full border border-white/10 flex items-center justify-center bg-white/5">
                    <Sword className={cn("w-8 h-8 text-white/20", isSearching && "text-secondary animate-spin")} />
                 </div>
-                <span className="text-[12px] font-black italic text-white/20">VS</span>
+                <span className="text-[12px] font-black italic text-white/20 uppercase">VS</span>
              </div>
 
              {/* Rival Card */}

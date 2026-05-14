@@ -1,3 +1,4 @@
+
 "use client";
 
 import { SceneContainer } from "@/components/game/SceneContainer";
@@ -7,7 +8,7 @@ import { Sword, Trophy, Brain, Zap, ChevronLeft, Target, Shield, Globe, Cpu, Ale
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 const MODES = [
@@ -66,14 +67,14 @@ export default function PlayPage() {
     <SceneContainer>
       <div className="flex-1 flex flex-col pb-24 lg:pb-0 lg:pl-24 w-full min-h-screen">
         <header className="p-4 lg:p-8 flex items-center justify-between sticky top-0 bg-background/40 backdrop-blur-xl z-20 border-b border-white/5 w-full max-w-7xl mx-auto">
-          <Link href="/home" className="w-10 h-10 glass rounded-lg flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all border-white/10">
+          <Link href="/home" className="w-10 h-10 hud-glass rounded-lg flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all border-white/10">
             <ChevronLeft className="w-5 h-5" />
           </Link>
           <div className="flex flex-col items-center">
             <h1 className="text-[9px] font-black text-primary tracking-[0.5em] uppercase italic">Sector_Deployment</h1>
             <span className="text-xl lg:text-3xl font-black italic uppercase tracking-tighter">Mission Select</span>
           </div>
-          <div className="glass px-4 py-2 flex items-center gap-3 border-primary/20 shadow-lg group transition-all">
+          <div className="hud-glass px-4 py-2 flex items-center gap-3 border-primary/20 shadow-lg group transition-all">
             <Zap className="w-4 h-4 text-primary fill-primary/20" />
             <span className="text-[11px] font-black italic">{data.energy}/10</span>
           </div>
@@ -84,7 +85,7 @@ export default function PlayPage() {
           {/* Main Hero Deployment */}
           <div 
             onClick={() => handleModeClick(MODES[0])}
-            className="hud-panel min-h-[400px] lg:min-h-[500px] w-full group cursor-pointer border-primary/30 flex flex-col items-center justify-center text-center p-8 hover:border-primary transition-all shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
+            className="hud-panel min-h-[400px] lg:min-h-[500px] w-full group cursor-pointer border-primary/30 flex flex-col items-center justify-center text-center p-8 hover:border-primary transition-all shadow-[0_20px_60px_rgba(0,0,0,0.5)] cyber-grid-bg"
           >
             <div className="absolute inset-0 bg-gradient-to-t from-primary/10 via-transparent to-transparent opacity-50" />
             <div className="absolute top-6 flex items-center gap-2 bg-destructive/10 px-4 py-1.5 rounded-full text-[8px] font-black uppercase tracking-[0.3em] border border-destructive/20 z-10 italic text-destructive">
@@ -92,8 +93,8 @@ export default function PlayPage() {
             </div>
             
             <div className="flex flex-col items-center gap-8 relative z-10">
-              <div className="w-32 h-32 lg:w-48 lg:h-48 rounded-2xl bg-primary/10 flex items-center justify-center shadow-[0_0_80px_rgba(190,100,50,0.2)] group-hover:scale-110 transition-all duration-700 border border-primary/30 p-8">
-                <Sword className="w-full h-full text-primary drop-shadow-[0_0_15px_rgba(190,100,50,0.8)]" />
+              <div className="w-32 h-32 lg:w-48 lg:h-48 rounded-2xl bg-primary/10 flex items-center justify-center shadow-[0_0_80px_rgba(195,100,50,0.2)] group-hover:scale-110 transition-all duration-700 border border-primary/30 p-8">
+                <Sword className="w-full h-full text-primary drop-shadow-[0_0_15px_rgba(195,100,50,0.8)]" />
               </div>
               <div className="space-y-2">
                 <h3 className="text-4xl lg:text-7xl font-black font-headline uppercase tracking-tighter italic leading-none drop-shadow-2xl">RANKED GRID</h3>
@@ -112,9 +113,9 @@ export default function PlayPage() {
                <div 
                  key={mode.id}
                  onClick={() => handleModeClick(mode)}
-                 className="hud-panel p-8 flex items-center gap-8 group cursor-pointer hover:border-white/20 transition-all shadow-xl"
+                 className="hud-panel p-8 flex items-center gap-8 group cursor-pointer hover:border-white/20 transition-all shadow-xl cyber-grid-bg"
                >
-                  <div className="w-20 h-20 glass rounded-xl flex items-center justify-center shrink-0 border border-white/10 group-hover:border-primary/40 transition-all p-5 shadow-inner">
+                  <div className="w-20 h-20 hud-glass rounded-xl flex items-center justify-center shrink-0 border border-white/10 group-hover:border-primary/40 transition-all p-5 shadow-inner">
                      <mode.icon className="w-full h-full text-white/60 group-hover:text-primary transition-all duration-500" />
                   </div>
                   <div className="space-y-2 flex-1">
@@ -130,13 +131,15 @@ export default function PlayPage() {
 
       {/* Syncing Overlay */}
       <Dialog open={isSearching}>
-        <DialogContent className="max-w-2xl bg-background/95 backdrop-blur-3xl border-primary/30 p-16 rounded-2xl shadow-[0_0_150px_rgba(190,100,50,0.2)] outline-none flex flex-col items-center border-t-4 border-t-primary">
+        <DialogContent className="max-w-2xl bg-background/95 backdrop-blur-3xl border-primary/30 p-16 rounded-2xl shadow-[0_0_150px_rgba(195,100,50,0.2)] outline-none flex flex-col items-center border-t-4 border-t-primary">
+          <DialogTitle className="sr-only">Neural Grid Synchronizing</DialogTitle>
+          <DialogDescription className="sr-only">Please wait while we establish a tactical link to the IQ Arena.</DialogDescription>
           <div className="flex flex-col items-center text-center gap-10 py-6 w-full">
              <div className="relative">
                 <div className="absolute inset-0 bg-primary/20 blur-[100px] animate-pulse rounded-full" />
                 <div className="w-40 h-40 lg:w-56 lg:h-56 border-[12px] lg:border-[18px] border-white/5 border-t-primary rounded-full animate-spin relative z-10 flex items-center justify-center">
                    <div className="w-28 h-28 lg:w-40 lg:h-40 rounded-full bg-primary/5 flex items-center justify-center border border-primary/20">
-                      <Cpu className="w-14 h-14 lg:w-20 lg:h-20 text-primary drop-shadow-[0_0_15px_rgba(190,100,50,1)] animate-pulse" />
+                      <Cpu className="w-14 h-14 lg:w-20 lg:h-20 text-primary drop-shadow-[0_0_15px_rgba(195,100,50,1)] animate-pulse" />
                    </div>
                 </div>
              </div>
@@ -144,24 +147,25 @@ export default function PlayPage() {
                 <h2 className="text-4xl lg:text-6xl font-black font-headline uppercase tracking-tighter italic leading-none">Grid Syncing...</h2>
                 <p className="text-[10px] lg:text-sm text-white/30 uppercase tracking-[0.4em] font-black italic">Extracting Rival Intelligence</p>
                 <div className="flex justify-center gap-4 mt-6">
-                  <div className="w-2 h-2 rounded-full bg-primary animate-bounce shadow-[0_0_10px_rgba(190,100,50,1)]" />
-                  <div className="w-2 h-2 rounded-full bg-primary animate-bounce shadow-[0_0_10px_rgba(190,100,50,1)] [animation-delay:200ms]" />
-                  <div className="w-2 h-2 rounded-full bg-primary animate-bounce shadow-[0_0_10px_rgba(190,100,50,1)] [animation-delay:400ms]" />
+                  <div className="w-2 h-2 rounded-full bg-primary animate-bounce shadow-[0_0_10px_rgba(195,100,50,1)]" />
+                  <div className="w-2 h-2 rounded-full bg-primary animate-bounce shadow-[0_0_10px_rgba(195,100,50,1)] [animation-delay:200ms]" />
+                  <div className="w-2 h-2 rounded-full bg-primary animate-bounce shadow-[0_0_10px_rgba(195,100,50,1)] [animation-delay:400ms]" />
                 </div>
              </div>
           </div>
         </DialogContent>
       </Dialog>
 
-      {/* Auth Confirmation */}
+      {/* Deployment Confirmation */}
       <Dialog open={showConfirm} onOpenChange={setShowConfirm}>
-        <DialogContent className="max-w-md glass border-white/10 p-10 rounded-2xl shadow-4xl outline-none">
+        <DialogContent className="max-w-md hud-glass border-white/10 p-10 rounded-2xl shadow-4xl outline-none">
            <DialogHeader>
               <DialogTitle className="text-[9px] font-black uppercase text-center mb-8 tracking-[0.4em] text-white/20 italic">Tactical Clearance</DialogTitle>
+              <DialogDescription className="sr-only">Confirm deployment to the selected mission sector.</DialogDescription>
            </DialogHeader>
            <div className="space-y-12 text-center">
               <div className="flex flex-col items-center gap-8">
-                 <div className="w-24 h-24 glass rounded-2xl flex items-center justify-center border-primary/20 relative group overflow-hidden">
+                 <div className="w-24 h-24 hud-glass rounded-2xl flex items-center justify-center border-primary/20 relative group overflow-hidden">
                     <selectedMode.icon className="w-12 h-12 text-primary relative z-10 transition-transform group-hover:scale-110" />
                  </div>
                  <div className="space-y-4">
@@ -191,7 +195,7 @@ export default function PlayPage() {
               <div className="grid grid-cols-2 gap-4">
                  <button className="h-14 bg-white/5 hover:bg-white/10 rounded-lg text-[11px] font-black uppercase italic tracking-widest transition-all" onClick={() => setShowConfirm(false)}>Abort</button>
                  <button 
-                  className="h-14 bg-primary text-black rounded-lg text-[11px] font-black uppercase italic tracking-widest transition-all shadow-[0_0_20px_rgba(190,100,50,0.3)] disabled:opacity-50" 
+                  className="h-14 bg-primary text-black rounded-lg text-[11px] font-black uppercase italic tracking-widest transition-all shadow-[0_0_20px_rgba(195,100,50,0.3)] disabled:opacity-50" 
                   onClick={startMatch} 
                   disabled={selectedMode.cost > data.energy}
                 >
