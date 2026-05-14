@@ -1,23 +1,39 @@
 
 "use client";
 
+import { useState } from "react";
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
 import { 
   Coins, Ticket, Gift, Clock, Sparkles, ChevronLeft, ChevronRight,
   CheckCircle2, Star, Zap, ShoppingBag, Trophy, Shield, 
-  Wifi, CreditCard, Monitor, MessageSquare
+  Wifi, CreditCard, Monitor, MessageSquare, Box, Package
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
+import { GameButton } from "@/components/game/GameButton";
 
 const PRIZES = PlaceHolderImages.filter(img => img.id.includes('reward'));
 
 export default function RewardsPage() {
-  const { data } = useGameData();
+  const { data, openBox } = useGameData();
+  const [opening, setOpening] = useState(false);
+  const [loot, setLoot] = useState<{coins: number, xp: number} | null>(null);
+
+  const handleOpenBox = () => {
+    if (data.inventory.boxes > 0 && !opening) {
+      setOpening(true);
+      setLoot(null);
+      setTimeout(() => {
+        const result = openBox();
+        setLoot(result);
+        setOpening(false);
+      }, 2000);
+    }
+  };
 
   const CATEGORIES = [
     { id: 'telecom', label: 'Operator Perks', icon: Wifi, color: 'text-primary' },
@@ -48,38 +64,88 @@ export default function RewardsPage() {
            </div>
         </header>
 
-        <div className="w-full max-w-7xl mx-auto px-4 lg:px-8 py-10 flex flex-col lg:grid lg:grid-cols-12 gap-12 overflow-y-auto no-scrollbar flex-1 pb-32">
+        <div className="w-full max-w-7xl mx-auto px-4 lg:px-8 py-6 flex flex-col lg:grid lg:grid-cols-12 gap-12 overflow-y-auto no-scrollbar flex-1 pb-32">
            <div className="lg:col-span-4 flex flex-col gap-10">
+              
+              {/* Loot Crate Section */}
+              <section className="space-y-6">
+                 <div className="flex items-center gap-3 px-2">
+                    <Box className="w-5 h-5 text-secondary" />
+                    <h3 className="text-[10px] font-black font-headline uppercase tracking-[0.4em] text-white/40 italic">Quantum Crates</h3>
+                 </div>
+                 <div className="hud-panel rounded-[2.5rem] p-8 border-secondary/30 flex flex-col items-center gap-8 relative overflow-hidden bg-black/60 group">
+                    <div className="absolute inset-0 bg-secondary/5 group-hover:bg-secondary/10 transition-colors pointer-events-none" />
+                    
+                    <div className="relative">
+                      {opening && (
+                        <div className="absolute inset-0 bg-secondary/20 blur-3xl animate-pulse rounded-full" />
+                      )}
+                      <div className={cn(
+                        "w-32 h-32 lg:w-40 lg:h-40 flex items-center justify-center relative z-10 transition-all duration-700",
+                        opening ? "scale-110 rotate-12" : "group-hover:scale-105"
+                      )}>
+                        <Package className={cn(
+                          "w-full h-full text-secondary drop-shadow-[0_0_20px_rgba(6,182,212,0.5)]",
+                          opening && "animate-bounce"
+                        )} />
+                      </div>
+                    </div>
+
+                    <div className="text-center space-y-2">
+                      <p className="text-2xl font-black italic uppercase tracking-tighter">Available: {data.inventory.boxes}</p>
+                      <p className="text-[9px] text-white/30 font-bold uppercase tracking-widest italic">Common Crate Tier I</p>
+                    </div>
+
+                    {loot && (
+                      <div className="absolute inset-0 bg-black/90 z-20 flex flex-col items-center justify-center p-6 animate-in zoom-in duration-500 rounded-[2.5rem]">
+                        <Sparkles className="w-12 h-12 text-yellow-400 mb-4 animate-pulse" />
+                        <h4 className="text-xl font-black italic uppercase text-primary mb-6">Extraction Complete</h4>
+                        <div className="flex gap-4">
+                          <div className="flex flex-col items-center">
+                            <Coins className="w-6 h-6 text-yellow-400" />
+                            <span className="text-lg font-black italic">+{loot.coins}</span>
+                          </div>
+                          <div className="flex flex-col items-center">
+                            <Zap className="w-6 h-6 text-primary" />
+                            <span className="text-lg font-black italic">+{loot.xp}</span>
+                          </div>
+                        </div>
+                        <button onClick={() => setLoot(null)} className="mt-8 text-[9px] font-black uppercase tracking-widest text-white/40 hover:text-white">Close Payload</button>
+                      </div>
+                    )}
+
+                    <GameButton 
+                      className="w-full h-14 rounded-2xl text-[11px] italic" 
+                      variant="secondary" 
+                      onClick={handleOpenBox}
+                      disabled={data.inventory.boxes === 0 || opening}
+                    >
+                      {opening ? "EXTRACTING..." : "OPEN CRATE"}
+                    </GameButton>
+                 </div>
+              </section>
+
               <section className="space-y-6">
                  <div className="flex items-center gap-3 px-2">
                     <Clock className="w-5 h-5 text-primary" />
-                    <h3 className="text-[10px] font-black font-headline uppercase tracking-[0.4em] text-white/40 italic">Daily Extraction</h3>
+                    <h3 className="text-[10px] font-black font-headline uppercase tracking-[0.4em] text-white/40 italic">Daily Sync</h3>
                  </div>
                  <div className="hud-panel rounded-[2.5rem] p-8 border-primary/30 space-y-8 relative overflow-hidden bg-black/60">
                     <div className="grid grid-cols-4 gap-3 relative z-10">
                        {[...Array(7)].map((_, i) => (
                           <div key={i} className={cn(
                              "aspect-square rounded-xl hud-glass border-white/5 flex flex-col items-center justify-center gap-1.5 transition-all",
-                             i < 3 && "bg-primary/20 border-primary/40",
-                             i === 3 && "bg-secondary/20 border-secondary/50 animate-pulse",
-                             i > 3 && "opacity-30"
+                             i < 1 && "bg-primary/20 border-primary/40",
+                             i === 1 && "bg-secondary/20 border-secondary/50 animate-pulse",
+                             i > 1 && "opacity-30"
                           )}>
-                             {i < 3 ? <CheckCircle2 className="w-5 h-5 text-primary" /> : <span className="text-[7px] font-black uppercase text-white/40">D{i + 1}</span>}
+                             {i < 1 ? <CheckCircle2 className="w-5 h-5 text-primary" /> : <span className="text-[7px] font-black uppercase text-white/40">D{i + 1}</span>}
                           </div>
                        ))}
                     </div>
-                    <button className="w-full h-14 rounded-2xl bg-secondary text-black font-black italic text-xs uppercase tracking-widest hover:scale-[1.02] transition-transform">Claim Daily Bonus</button>
+                    <button className="w-full h-14 rounded-2xl bg-primary/10 border border-primary/30 text-primary font-black italic text-xs uppercase tracking-widest hover:bg-primary/20 transition-all">Claim Day 2 Bonus</button>
                  </div>
               </section>
-
-              <div className="hud-panel rounded-[2.5rem] p-8 border-l-[6px] border-l-primary space-y-4">
-                 <div className="flex items-center gap-3">
-                    <Wifi className="w-5 h-5 text-primary" />
-                    <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Operator Sync</h4>
-                 </div>
-                 <h3 className="text-2xl font-black italic uppercase tracking-tighter leading-none">Premium Carrier Active</h3>
-                 <p className="text-[9px] text-white/30 font-bold uppercase tracking-widest">Subscriber benefits unlocked</p>
-              </div>
            </div>
 
            <div className="lg:col-span-8 flex flex-col gap-12">
@@ -96,7 +162,7 @@ export default function RewardsPage() {
                  <div className="flex items-center justify-between px-2">
                     <div className="flex items-center gap-3">
                        <Trophy className="w-5 h-5 text-yellow-400" />
-                       <h3 className="text-[10px] font-black font-headline uppercase tracking-[0.4em] text-white/40 italic">Premium Raffles</h3>
+                       <h3 className="text-[10px] font-black font-headline uppercase tracking-[0.4em] text-white/40 italic">Global Raffles</h3>
                     </div>
                     <span className="text-[10px] font-black text-secondary flex items-center gap-1 cursor-pointer hover:neon-text-secondary transition-all italic">VIEW ALL <ChevronRight className="w-3 h-3" /></span>
                  </div>
@@ -124,13 +190,13 @@ export default function RewardsPage() {
               <section className="space-y-6 pb-20">
                  <div className="flex items-center gap-3 px-2">
                     <Sparkles className="w-5 h-5 text-primary" />
-                    <h3 className="text-[10px] font-black font-headline uppercase tracking-[0.4em] text-white/40 italic">Operator Digital Vault</h3>
+                    <h3 className="text-[10px] font-black font-headline uppercase tracking-[0.4em] text-white/40 italic">Data Vault</h3>
                  </div>
                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
                        { name: '5GB DATA', cost: 1200, icon: Wifi, color: 'text-primary' },
                        { name: '100 SMS', cost: 450, icon: MessageSquare, color: 'text-secondary' },
-                       { name: '24H UNLIMITED', cost: 2500, icon: Zap, color: 'text-yellow-400' },
+                       { name: '24H SPEED', cost: 2500, icon: Zap, color: 'text-yellow-400' },
                        { name: 'DOUBLE XP', cost: 500, icon: Shield, color: 'text-primary' },
                     ].map((perk, i) => (
                        <div key={i} className="hud-panel p-6 rounded-[2rem] flex flex-col items-center gap-4 text-center border-white/5 group hover:border-primary/30 transition-all cursor-pointer">

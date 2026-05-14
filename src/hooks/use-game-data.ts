@@ -17,6 +17,9 @@ export interface GameData {
   streak: number;
   isNewUser: boolean;
   isPremium: boolean;
+  inventory: {
+    boxes: number;
+  };
   stats: {
     battles: number;
     duels: number;
@@ -37,6 +40,9 @@ const DEFAULT_DATA: GameData = {
   streak: 0,
   isNewUser: true,
   isPremium: false,
+  inventory: {
+    boxes: 1
+  },
   stats: {
     battles: 0,
     duels: 0,
@@ -73,7 +79,7 @@ export function useGameData() {
     save(updated);
   };
 
-  const addRewards = (rewards: { xp?: number, coins?: number, tickets?: number }) => {
+  const addRewards = (rewards: { xp?: number, coins?: number, tickets?: number, boxes?: number }) => {
     let newXP = data.xp + (rewards.xp || 0);
     let newLevel = data.level;
     const xpThreshold = data.level * 1000;
@@ -88,7 +94,11 @@ export function useGameData() {
       xp: newXP,
       level: newLevel,
       coins: data.coins + (rewards.coins || 0),
-      tickets: data.tickets + (rewards.tickets || 0)
+      tickets: data.tickets + (rewards.tickets || 0),
+      inventory: {
+        ...data.inventory,
+        boxes: data.inventory.boxes + (rewards.boxes || 0)
+      }
     };
     save(updated);
   };
@@ -101,11 +111,24 @@ export function useGameData() {
     return false;
   };
 
+  const openBox = () => {
+    if (data.inventory.boxes > 0) {
+      const rewards = {
+        coins: Math.floor(Math.random() * 500) + 100,
+        xp: Math.floor(Math.random() * 200) + 50,
+      };
+      addRewards({ ...rewards, boxes: -1 });
+      return rewards;
+    }
+    return null;
+  };
+
   return { 
     data, 
     updateData, 
     addRewards, 
     useEnergy, 
+    openBox,
     isLoaded 
   };
 }

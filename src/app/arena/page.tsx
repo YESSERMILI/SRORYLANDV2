@@ -1,12 +1,13 @@
+
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { adaptiveQuizQuestionGeneration, AdaptiveQuizQuestionGenerationOutput } from "@/ai/flows/adaptive-quiz-question-generation";
 import { personalizedAnswerExplanation } from "@/ai/flows/personalized-answer-explanation";
 import { useGameData } from "@/hooks/use-game-data";
-import { HelpCircle, Zap, Shield, SkipForward, CheckCircle2, XCircle, Clock, ChevronLeft, Flame, Target, Sparkles, Brain, Cpu, Terminal } from "lucide-react";
+import { HelpCircle, Zap, Shield, SkipForward, CheckCircle2, XCircle, Clock, ChevronLeft, Flame, Target, Sparkles, Brain, Cpu, Terminal, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
@@ -25,6 +26,7 @@ export default function ArenaPage() {
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [explanation, setExplanation] = useState<string | null>(null);
   const [streak, setStreak] = useState(0);
+  const [combo, setCombo] = useState(1);
   const [gameOver, setGameOver] = useState(false);
 
   const fetchQuestion = useCallback(async () => {
@@ -36,7 +38,7 @@ export default function ArenaPage() {
     
     try {
       const res = await adaptiveQuizQuestionGeneration({
-        difficultyLevel: score > 800 ? 'hard' : 'medium',
+        difficultyLevel: streak > 3 ? 'hard' : 'medium',
         previousQuestions: questions.map(q => q.question)
       });
       setQuestions(prev => [...prev, res]);
@@ -44,7 +46,7 @@ export default function ArenaPage() {
     } catch (err) {
       console.error("Critical mission failure:", err);
     }
-  }, [questions, score]);
+  }, [questions, streak]);
 
   useEffect(() => {
     fetchQuestion();
@@ -76,10 +78,13 @@ export default function ArenaPage() {
     
     if (correct) {
       const bonus = timeLeft * 10;
-      setScore(prev => prev + 100 + bonus + (streak * 50));
+      const comboBonus = combo * 25;
+      setScore(prev => prev + 100 + bonus + comboBonus);
       setStreak(prev => prev + 1);
+      if (timeLeft > 10) setCombo(prev => Math.min(prev + 0.5, 4));
     } else {
       setStreak(0);
+      setCombo(1);
     }
 
     try {
@@ -99,7 +104,8 @@ export default function ArenaPage() {
         const finalRewards = {
            xp: score + 500,
            coins: Math.floor(score / 5),
-           tickets: score > 1000 ? 1 : 0
+           tickets: score > 1500 ? 1 : 0,
+           boxes: score > 2000 ? 1 : 0
         };
         addRewards(finalRewards);
         setTimeout(() => router.push(`/results?score=${score}`), 1500);
@@ -121,7 +127,7 @@ export default function ArenaPage() {
             </div>
           </div>
           <div className="text-center space-y-1">
-            <p className="text-[8px] font-black uppercase tracking-[0.5em] text-primary italic">Synchronizing Tactical Data</p>
+            <p className="text-[8px] font-black uppercase tracking-[0.5em] text-primary italic">Initializing Tactical Link</p>
             <p className="text-[6px] font-mono text-white/20">ESTABLISHING_NEURAL_LINK_0x429</p>
           </div>
         </div>
@@ -133,21 +139,28 @@ export default function ArenaPage() {
 
   return (
     <SceneContainer>
-      <div className="flex-1 flex flex-col p-4 lg:p-8 gap-6 w-full max-w-[1400px] mx-auto overflow-hidden">
+      <div className="flex-1 flex flex-col p-4 lg:p-8 gap-4 w-full max-w-[1400px] mx-auto overflow-hidden">
         
         {/* Tactical HUD */}
-        <div className="hud-panel p-4 flex items-center justify-between border-white/10 cyber-grid-bg">
+        <div className="hud-panel p-4 flex items-center justify-between border-white/10 cyber-grid-bg rounded-xl">
           <div className="flex items-center gap-4">
             <Link href="/play" className="w-9 h-9 hud-glass rounded flex items-center justify-center hover:bg-white/5 transition-all">
               <ChevronLeft className="w-4 h-4 text-white/30" />
             </Link>
             <div className="flex flex-col">
-               <span className="text-[7px] font-black uppercase tracking-[0.3em] text-white/20 italic">Combat Sector</span>
+               <span className="text-[7px] font-black uppercase tracking-[0.3em] text-white/20 italic">Sector Arena</span>
                <span className="text-xs lg:text-base font-black italic uppercase">Level 0{currentQuestionIndex + 1} / 0{QUESTION_LIMIT}</span>
             </div>
           </div>
 
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center relative">
+             {combo > 1 && (
+               <div className="absolute -top-10 left-1/2 -translate-x-1/2 animate-bounce">
+                 <div className="px-2 py-0.5 bg-primary text-black text-[10px] font-black italic rounded flex items-center gap-1">
+                   <TrendingUp className="w-3 h-3" /> COMBO X{combo}
+                 </div>
+               </div>
+             )}
              <div className={cn(
                "px-4 py-1.5 rounded border-2 flex items-center gap-3 transition-all duration-500",
                timeLeft < 5 ? "border-destructive/40 bg-destructive/5 text-destructive animate-pulse" : "border-primary/20 bg-primary/5 text-primary"
@@ -163,7 +176,7 @@ export default function ArenaPage() {
                 <span className="text-sm lg:text-lg font-black text-orange-500 italic">X{streak}</span>
              </div>
              <div className="flex flex-col items-end">
-                <span className="text-[7px] font-black uppercase tracking-[0.3em] text-white/20 italic">SCORE_OUTPUT</span>
+                <span className="text-[7px] font-black uppercase tracking-[0.3em] text-white/20 italic">SCORE</span>
                 <span className="text-sm lg:text-lg font-black text-primary italic">{score.toLocaleString()}</span>
              </div>
           </div>
@@ -173,23 +186,27 @@ export default function ArenaPage() {
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:items-center">
            
            {/* Data Display */}
-           <div className="hud-panel p-8 lg:p-12 h-full flex flex-col items-center justify-center text-center relative cyber-grid-bg">
-              <div className="absolute top-4 right-4 opacity-10">
-                <Terminal className="w-20 h-20" />
+           <div className="hud-panel p-8 lg:p-12 h-full flex flex-col items-center justify-center text-center relative cyber-grid-bg rounded-2xl border-white/5">
+              <div className="absolute top-4 right-4 opacity-5">
+                <Terminal className="w-32 h-32" />
               </div>
               <div className="absolute top-6 left-1/2 -translate-x-1/2">
                 <div className="px-3 py-1 hud-glass rounded border border-primary/20">
                   <span className="text-[7px] font-black uppercase tracking-[0.4em] text-primary italic">{currentQ.category}</span>
                 </div>
               </div>
-              <h3 className="text-xl lg:text-3xl font-black italic uppercase leading-tight tracking-tight mt-6">
+              <h3 className={cn(
+                "text-xl lg:text-3xl font-black italic uppercase leading-tight tracking-tight mt-6 transition-all",
+                isCorrect === false && "animate-glitch text-destructive",
+                isCorrect === true && "text-primary"
+              )}>
                 {currentQ.question}
               </h3>
            </div>
 
            {/* Input Matrix */}
            <div className="flex flex-col gap-4">
-              <div className="grid grid-cols-1 gap-2">
+              <div className="grid grid-cols-1 gap-3">
                 {currentQ.options.map((option, i) => {
                   const isSelected = selectedAnswer === option;
                   const isCorrectOption = isSelected && isCorrect === true;
@@ -202,14 +219,14 @@ export default function ArenaPage() {
                       onClick={() => handleSelect(option)}
                       disabled={!!selectedAnswer}
                       className={cn(
-                        "p-5 hud-glass rounded-lg text-left transition-all relative flex items-center justify-between group active:scale-[0.98] border border-white/5",
+                        "p-5 hud-glass rounded-xl text-left transition-all relative flex items-center justify-between group active:scale-[0.98] border border-white/5",
                         isSelected && "border-primary/50 bg-primary/5",
-                        isCorrectOption && "bg-green-500/10 border-green-500/40 text-green-400",
+                        isCorrectOption && "bg-green-500/10 border-green-500/40 text-green-400 shadow-[0_0_20px_rgba(34,197,94,0.1)]",
                         isWrongOption && "bg-destructive/10 border-destructive/40 text-destructive",
                         showTruth && !isSelected && "bg-green-500/5 border-green-500/20 text-green-400/50"
                       )}
                     >
-                      <span className="italic text-xs lg:text-sm font-bold tracking-tight">{option}</span>
+                      <span className="italic text-xs lg:text-sm font-bold tracking-tight uppercase">{option}</span>
                       <div className="flex items-center gap-3">
                         {isSelected && isCorrect === true && <CheckCircle2 className="w-5 h-5 text-green-400 animate-in zoom-in" />}
                         {isSelected && isCorrect === false && <XCircle className="w-5 h-5 text-destructive animate-in zoom-in" />}
@@ -222,7 +239,7 @@ export default function ArenaPage() {
 
               {/* Neural Intel Feed */}
               <div className={cn(
-                 "hud-panel p-5 border-primary/20 transition-all duration-700",
+                 "hud-panel p-5 border-primary/20 transition-all duration-700 rounded-xl",
                  explanation ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"
               )}>
                    <div className="flex items-start gap-4">
@@ -249,7 +266,7 @@ export default function ArenaPage() {
              { icon: SkipForward, label: 'G-SKIP', color: 'text-orange-500' }
            ].map((pwr, i) => (
              <div key={i} className="flex flex-col items-center gap-1.5">
-                <button className="w-11 h-11 hud-glass rounded-lg flex items-center justify-center hover:bg-white/5 transition-all hover:scale-105 active:scale-90 border border-white/5 group relative overflow-hidden">
+                <button className="w-12 h-12 hud-glass rounded-xl flex items-center justify-center hover:bg-white/5 transition-all hover:scale-105 active:scale-90 border border-white/5 group relative overflow-hidden">
                    <pwr.icon className={cn("w-5 h-5 transition-transform group-hover:scale-110", pwr.color)} />
                    <div className="absolute bottom-0 inset-x-0 h-[1px] bg-current opacity-20" />
                 </button>
