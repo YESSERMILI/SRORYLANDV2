@@ -1,0 +1,41 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "avatar-1",
+      "description": "Neon warrior avatar",
+      "imageUrl": "https://picsum.photos/seed/12/200/200",
+      "imageHint": "gaming avatar"
+    },
+    {
+      "id": "avatar-2",
+      "description": "Cyberpunk hacker avatar",
+      "imageUrl": "https://picsum.photos/seed/15/200/200",
+      "imageHint": "cyberpunk character"
+    },
+    {
+      "id": "avatar-3",
+      "description": "Retro arcade hero avatar",
+      "imageUrl": "https://picsum.photos/seed/22/200/200",
+      "imageHint": "pixel art hero"
+    },
+    {
+      "id": "event-banner-1",
+      "description": "Ramadan Tournament Banner",
+      "imageUrl": "https://picsum.photos/seed/99/600/300",
+      "imageHint": "futuristic festival"
+    },
+    {
+      "id": "reward-phone",
+      "description": "Smartphone prize",
+      "imageUrl": "https://picsum.photos/seed/101/400/400",
+      "imageHint": "modern smartphone"
+    },
+    {
+      "id": "reward-headphones",
+      "description": "Gaming headphones prize",
+      "imageUrl": "https://picsum.photos/seed/102/400/400",
+      "imageHint": "gaming headphones"
+    }
+  ]
+}
