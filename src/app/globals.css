@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 230 40% 4%;
+    --background: 230 45% 3%;
     --foreground: 210 20% 98%;
-    --card: 230 40% 6%;
+    --card: 230 45% 4%;
     --card-foreground: 210 20% 98%;
-    --popover: 230 40% 5%;
+    --popover: 230 45% 4%;
     --popover-foreground: 210 20% 98%;
     --primary: 195 100% 50%;
     --primary-foreground: 195 100% 5%;
-    --secondary: 260 100% 70%;
-    --secondary-foreground: 260 100% 5%;
-    --muted: 230 20% 12%;
-    --muted-foreground: 215 15% 60%;
+    --secondary: 265 100% 70%;
+    --secondary-foreground: 265 100% 5%;
+    --muted: 230 20% 8%;
+    --muted-foreground: 215 15% 50%;
     --accent: 195 100% 50%;
     --accent-foreground: 195 100% 5%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 210 20% 15%;
-    --input: 210 20% 15%;
+    --border: 210 20% 10%;
+    --input: 210 20% 10%;
     --ring: 195 100% 50%;
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 }
 
@@ -34,26 +34,29 @@
   body {
     @apply bg-background text-foreground font-body antialiased selection:bg-primary/30 selection:text-white;
     background-image: 
-      radial-gradient(circle at 50% 0%, hsla(195, 100%, 50%, 0.08) 0%, transparent 60%),
-      radial-gradient(circle at 100% 100%, hsla(260, 100%, 70%, 0.03) 0%, transparent 40%);
+      radial-gradient(circle at 50% 0%, hsla(195, 100%, 50%, 0.05) 0%, transparent 70%),
+      radial-gradient(circle at 100% 100%, hsla(265, 100%, 70%, 0.03) 0%, transparent 40%);
     background-attachment: fixed;
   }
 }
 
 @layer components {
   .hud-panel {
-    @apply relative overflow-hidden bg-black/40 backdrop-blur-md border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.4)];
+    @apply relative overflow-hidden bg-black/40 backdrop-blur-md border border-white/[0.05] shadow-[0_4px_24px_rgba(0,0,0,0.5)];
   }
   .hud-glass {
-    @apply bg-white/[0.02] backdrop-blur-xl border border-white/[0.05];
+    @apply bg-white/[0.01] backdrop-blur-xl border border-white/[0.03];
   }
   .cyber-grid-bg {
-    background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), 
-                      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-image: linear-gradient(to right, rgba(255,255,255,0.01) 1px, transparent 1px), 
+                      linear-gradient(to bottom, rgba(255,255,255,0.01) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
   .text-tactical {
-    @apply font-headline font-bold uppercase tracking-[0.2em] italic;
+    @apply font-headline font-black uppercase tracking-[0.4em] italic;
+  }
+  .neon-text-primary {
+    text-shadow: 0 0 10px hsla(195, 100%, 50%, 0.5);
   }
 }
 
@@ -62,9 +65,9 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 1.5px;
-  background: linear-gradient(to right, transparent, rgba(195, 100, 50, 0.05), transparent);
-  animation: scanline 8s linear infinite;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(195, 100, 50, 0.03), transparent);
+  animation: scanline 10s linear infinite;
   pointer-events: none;
   z-index: 100;
 }
@@ -77,19 +80,15 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-.glitch-text {
-  text-shadow: 0.05em 0 0 rgba(255,0,0,0.75),
-              -0.025em -0.05em 0 rgba(0,255,0,0.75),
-               0.025em 0.05em 0 rgba(0,0,255,0.75);
-  animation: glitch 500ms infinite;
+.glitch-effect {
+  animation: glitch 400ms cubic-bezier(.25,.46,.45,.94) infinite;
 }
 
 @keyframes glitch {
-  0% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.025em -0.05em 0 rgba(0,255,0,0.75), 0.025em 0.05em 0 rgba(0,0,255,0.75); }
-  14% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.025em -0.05em 0 rgba(0,255,0,0.75), 0.025em 0.05em 0 rgba(0,0,255,0.75); }
-  15% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75), -0.05em -0.05em 0 rgba(0,0,255,0.75); }
-  49% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75), -0.05em -0.05em 0 rgba(0,0,255,0.75); }
-  50% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75), 0 -0.05em 0 rgba(0,0,255,0.75); }
-  99% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75), 0 -0.05em 0 rgba(0,0,255,0.75); }
-  100% { text-shadow: -0.025em 0 0 rgba(255,0,0,0.75), -0.025em -0.025em 0 rgba(0,255,0,0.75), -0.025em -0.05em 0 rgba(0,0,255,0.75); }
+  0% { transform: translate(0) }
+  20% { transform: translate(-1px, 1px) }
+  40% { transform: translate(-1px, -1px) }
+  60% { transform: translate(1px, 1px) }
+  80% { transform: translate(1px, -1px) }
+  100% { transform: translate(0) }
 }
