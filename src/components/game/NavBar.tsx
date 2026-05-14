@@ -1,13 +1,18 @@
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Sword, Trophy, ShoppingBag, User, Settings, Terminal } from "lucide-react";
+import { 
+  LayoutDashboard, Sword, Trophy, ShoppingBag, User, 
+  Settings, Terminal, Users, Flame
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { id: 'home', icon: LayoutDashboard, label: 'HUB', href: '/home' },
   { id: 'play', icon: Sword, label: 'WAR', href: '/play' },
+  { id: 'duels', icon: Users, label: 'DUEL', href: '/duels' },
   { id: 'leaderboards', icon: Trophy, label: 'RANKS', href: '/leaderboards' },
   { id: 'rewards', icon: ShoppingBag, label: 'VAULT', href: '/rewards' },
   { id: 'profile', icon: User, label: 'CORE', href: '/profile' },
@@ -18,7 +23,7 @@ export function NavBar() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 lg:left-0 lg:top-0 lg:right-auto lg:h-full z-50 p-3 lg:p-4 pointer-events-none lg:flex lg:items-center">
-      <nav className="hud-panel rounded-xl flex lg:flex-col items-center justify-between p-1.5 lg:p-3 shadow-2xl pointer-events-auto w-full max-w-md mx-auto lg:w-16 lg:h-auto lg:max-h-[600px] border-white/10 cyber-grid-bg">
+      <nav className="hud-panel rounded-xl flex lg:flex-col items-center justify-between p-1.5 lg:p-3 shadow-2xl pointer-events-auto w-full max-w-lg mx-auto lg:w-16 lg:h-auto lg:max-h-[700px] border-white/10 cyber-grid-bg">
         <div className="hidden lg:flex flex-col items-center mb-6 pt-2">
            <div className="w-8 h-8 rounded border border-primary/20 flex items-center justify-center bg-primary/5 mb-4 group cursor-pointer hover:border-primary/50 transition-all">
               <Terminal className="w-4 h-4 text-primary" />

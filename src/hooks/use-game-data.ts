@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -15,6 +16,13 @@ export interface GameData {
   rank: UserRank;
   streak: number;
   isNewUser: boolean;
+  isPremium: boolean;
+  stats: {
+    battles: number;
+    duels: number;
+    accuracy: number;
+    winRate: number;
+  }
 }
 
 const DEFAULT_DATA: GameData = {
@@ -28,6 +36,13 @@ const DEFAULT_DATA: GameData = {
   rank: 'Bronze',
   streak: 0,
   isNewUser: true,
+  isPremium: false,
+  stats: {
+    battles: 0,
+    duels: 0,
+    accuracy: 85,
+    winRate: 0
+  }
 };
 
 export function useGameData() {
