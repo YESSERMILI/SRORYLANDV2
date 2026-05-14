@@ -3,7 +3,7 @@
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
-import { Settings, Shield, Zap, TrendingUp, History, Medal, ChevronLeft, User, BarChart3, Star, Trophy, Target, Globe } from "lucide-react";
+import { Settings, Shield, Zap, TrendingUp, History, Medal, ChevronLeft, User, BarChart3, Star, Trophy, Target, Globe, Flame } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";

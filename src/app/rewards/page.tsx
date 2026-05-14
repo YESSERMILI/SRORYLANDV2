@@ -3,7 +3,21 @@
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
-import { Coins, Ticket, Gift, Clock, Sparkles, ChevronLeft, ShoppingCart, CheckCircle2, Star, Zap, ShoppingBag } from "lucide-react";
+import { 
+  Coins, 
+  Ticket, 
+  Gift, 
+  Clock, 
+  Sparkles, 
+  ChevronLeft, 
+  ChevronRight,
+  CheckCircle2, 
+  Star, 
+  Zap, 
+  ShoppingBag,
+  Trophy,
+  Shield
+} from "lucide-react";
 import Image from "next/image";
 import { GameButton } from "@/components/game/GameButton";
 import Link from "next/link";
