@@ -33,35 +33,45 @@ const DEFAULT_DATA: GameData = {
 
 export function useGameData() {
   const [data, setData] = useState<GameData>(DEFAULT_DATA);
-  const [hydrated, setHydrated] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem('iq_arena_data');
-    if (saved) {
-      setData(JSON.parse(saved));
+    try {
+      const saved = localStorage.getItem('iq_arena_data');
+      if (saved) {
+        setData(JSON.parse(saved));
+      }
+    } catch (e) {
+      console.warn("Failed to load game data from localStorage", e);
     }
-    setHydrated(true);
+    setIsLoaded(true);
   }, []);
 
   const updateData = (newData: Partial<GameData>) => {
-    const updated = { ...data, ...newData };
-    setData(updated);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('iq_arena_data', JSON.stringify(updated));
-    }
+    setData(prev => {
+      const updated = { ...prev, ...newData };
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('iq_arena_data', JSON.stringify(updated));
+      }
+      return updated;
+    });
   };
 
   const addXP = (amount: number) => {
-    let newXP = data.xp + amount;
-    let newLevel = data.level;
-    const xpThreshold = data.level * 1000;
-    
-    if (newXP >= xpThreshold) {
-      newXP -= xpThreshold;
-      newLevel += 1;
-    }
-    
-    updateData({ xp: newXP, level: newLevel });
+    setData(prev => {
+      let newXP = prev.xp + amount;
+      let newLevel = prev.level;
+      const xpThreshold = prev.level * 1000;
+      
+      if (newXP >= xpThreshold) {
+        newXP -= xpThreshold;
+        newLevel += 1;
+      }
+      
+      const updated = { ...prev, xp: newXP, level: newLevel };
+      localStorage.setItem('iq_arena_data', JSON.stringify(updated));
+      return updated;
+    });
   };
 
   const addCoins = (amount: number) => updateData({ coins: data.coins + amount });
@@ -73,6 +83,6 @@ export function useGameData() {
     addXP, 
     addCoins, 
     useEnergy, 
-    isLoaded: hydrated 
+    isLoaded 
   };
 }
