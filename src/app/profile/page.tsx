@@ -1,10 +1,9 @@
-
 "use client";
 
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
-import { Settings, Shield, Zap, TrendingUp, History, Medal, ChevronLeft, User, BarChart3, Star } from "lucide-react";
+import { Settings, Shield, Zap, TrendingUp, History, Medal, ChevronLeft, User, BarChart3, Star, Trophy, Target, Globe } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -15,123 +14,114 @@ export default function ProfilePage() {
   return (
     <SceneContainer>
       <div className="flex-1 flex flex-col pb-32 lg:pb-0 lg:pl-24 w-full min-h-screen">
-        {/* Profile Header HUD */}
-        <header className="p-6 lg:p-8 flex items-center justify-between sticky top-0 bg-background/60 backdrop-blur-2xl z-20 border-b border-white/5 w-full max-w-7xl mx-auto">
-           <Link href="/home" className="w-12 h-12 glass rounded-2xl flex items-center justify-center active:scale-90 transition-all">
-             <ChevronLeft className="w-6 h-6" />
+        {/* Dossier Header HUD */}
+        <header className="p-6 lg:p-10 flex items-center justify-between sticky top-0 bg-background/60 backdrop-blur-2xl z-20 border-b border-white/5 w-full max-w-7xl mx-auto">
+           <Link href="/home" className="w-12 h-12 glass rounded-2xl flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all group">
+             <ChevronLeft className="w-6 h-6 group-hover:text-primary transition-colors" />
            </Link>
            <div className="flex flex-col items-center">
-              <h1 className="font-headline font-black uppercase tracking-[0.3em] text-[10px] lg:text-xs text-primary">Player Portfolio</h1>
-              <span className="text-sm lg:text-xl font-black italic uppercase tracking-tight">Dossier Access #42</span>
+              <h1 className="font-headline font-black uppercase tracking-[0.4em] text-[10px] lg:text-xs text-primary italic drop-shadow-[0_0_8px_rgba(167,139,250,0.5)]">Combat Dossier</h1>
+              <span className="text-sm lg:text-2xl font-black italic uppercase tracking-tighter">Identity Profile</span>
            </div>
-           <button className="w-12 h-12 glass rounded-2xl flex items-center justify-center active:scale-90 transition-all group">
+           <button className="w-12 h-12 glass rounded-2xl flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all group">
              <Settings className="w-6 h-6 group-hover:rotate-90 transition-transform duration-500" />
            </button>
         </header>
 
-        <div className="w-full max-w-7xl mx-auto px-4 lg:px-8 py-10 flex flex-col lg:grid lg:grid-cols-12 gap-12 flex-1 overflow-y-auto no-scrollbar">
-           {/* Left Sidebar: Identity */}
-           <div className="lg:col-span-4 flex flex-col items-center gap-8 animate-in fade-in zoom-in duration-700">
+        <div className="w-full max-w-7xl mx-auto px-4 lg:px-8 py-10 flex flex-col lg:grid lg:grid-cols-12 gap-12 overflow-y-auto no-scrollbar flex-1 pb-32">
+           
+           {/* Identity Panel */}
+           <div className="lg:col-span-5 flex flex-col items-center gap-10 animate-in fade-in zoom-in-95 duration-1000">
               <div className="relative group">
-                 <div className="absolute inset-0 bg-primary/30 blur-[120px] animate-pulse rounded-full" />
-                 <div className="w-48 h-48 lg:w-64 lg:h-64 rounded-[3.5rem] border-4 border-primary/50 overflow-hidden relative z-10 shadow-[0_0_80px_rgba(139,92,246,0.3)] p-1.5 bg-black/40">
-                    <Image src={data.avatar} alt="Avatar" width={256} height={256} className="object-cover rounded-[3rem]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                 <div className="absolute inset-0 bg-primary/30 blur-[150px] animate-pulse rounded-full" />
+                 <div className="w-56 h-56 lg:w-80 lg:h-80 rounded-[4.5rem] border-[6px] border-primary/40 overflow-hidden relative z-10 shadow-[0_0_120px_rgba(167,139,250,0.3)] p-2 bg-black/50 transition-transform group-hover:scale-105 duration-700">
+                    <Image src={data.avatar} alt="Avatar" width={320} height={320} className="object-cover rounded-[3.75rem]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                  </div>
-                 <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-secondary rounded-[1.5rem] px-8 py-3 text-xl lg:text-3xl font-black text-black border-4 border-background shadow-[0_0_40px_rgba(6,182,212,0.4)] z-20">
+                 <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-secondary rounded-[2rem] px-10 py-4 text-2xl lg:text-4xl font-black text-black border-[6px] border-background shadow-[0_0_50px_rgba(6,182,212,0.5)] z-20 italic">
                     LVL {data.level}
                  </div>
               </div>
-              <div className="text-center space-y-3 mt-4">
-                 <h2 className="text-4xl lg:text-6xl font-black font-headline uppercase tracking-tighter italic leading-none">{data.username}</h2>
-                 <div className="flex items-center justify-center gap-3">
-                    <Star className="w-5 h-5 text-primary fill-primary" />
-                    <p className="text-sm lg:text-xl font-black text-primary uppercase tracking-[0.4em] italic">{data.rank} League Elite</p>
+
+              <div className="text-center space-y-4 mt-6">
+                 <h2 className="text-5xl lg:text-8xl font-black font-headline uppercase tracking-tighter italic leading-none drop-shadow-2xl">{data.username}</h2>
+                 <div className="flex items-center justify-center gap-4 py-2 px-8 glass rounded-full border-primary/20 self-center mx-auto">
+                    <Trophy className="w-5 h-5 text-primary fill-primary/20" />
+                    <p className="text-xs lg:text-lg font-black text-primary uppercase tracking-[0.4em] italic drop-shadow-[0_0_8px_rgba(167,139,250,0.5)]">{data.rank} League Elite</p>
                  </div>
               </div>
 
-              {/* Quick Stats Grid */}
-              <div className="grid grid-cols-2 gap-4 w-full">
-                <div className="glass p-6 rounded-[2.5rem] border-white/5 flex flex-col items-center gap-3 shadow-xl">
-                    <Shield className="w-8 h-8 text-primary" />
-                    <div className="flex flex-col items-center">
-                        <span className="text-xl font-black italic">68%</span>
-                        <span className="text-[10px] font-black uppercase text-white/30 tracking-[0.2em]">Win Ratio</span>
+              <div className="grid grid-cols-2 gap-6 w-full max-w-md">
+                <div className="glass-card p-8 rounded-[3rem] border-white/5 flex flex-col items-center gap-4 text-center transition-all hover:border-secondary/30">
+                    <Globe className="w-10 h-10 text-secondary" />
+                    <div className="flex flex-col">
+                        <span className="text-2xl lg:text-4xl font-black italic tracking-tighter">#42</span>
+                        <span className="text-[10px] font-black uppercase text-white/30 tracking-[0.3em]">Global Rank</span>
                     </div>
                 </div>
-                <div className="glass p-6 rounded-[2.5rem] border-white/5 flex flex-col items-center gap-3 shadow-xl">
-                    <Medal className="w-8 h-8 text-yellow-400" />
-                    <div className="flex flex-col items-center">
-                        <span className="text-xl font-black italic">18</span>
-                        <span className="text-[10px] font-black uppercase text-white/30 tracking-[0.2em]">Medals Gained</span>
+                <div className="glass-card p-8 rounded-[3rem] border-white/5 flex flex-col items-center gap-4 text-center transition-all hover:border-primary/30">
+                    <Medal className="w-10 h-10 text-primary" />
+                    <div className="flex flex-col">
+                        <span className="text-2xl lg:text-4xl font-black italic tracking-tighter">12</span>
+                        <span className="text-[10px] font-black uppercase text-white/30 tracking-[0.3em]">Achievements</span>
                     </div>
                 </div>
               </div>
            </div>
 
-           {/* Right Column: Experience & History */}
-           <div className="lg:col-span-8 space-y-12">
-              {/* Performance Analytics HUD */}
+           {/* Performance Column */}
+           <div className="lg:col-span-7 flex flex-col gap-12">
               <section className="space-y-6">
-                 <div className="flex items-center gap-4 px-4">
-                   <BarChart3 className="w-5 h-5 text-white/40" />
-                   <h3 className="text-[10px] lg:text-xs font-black font-headline uppercase tracking-[0.4em] text-white/40">Performance Metrics</h3>
+                 <div className="flex items-center gap-3 px-2">
+                   <BarChart3 className="w-5 h-5 text-white/30" />
+                   <h3 className="text-[10px] lg:text-xs font-black font-headline uppercase tracking-[0.4em] text-white/30 italic">Tactical Performance</h3>
                  </div>
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="glass-card p-8 rounded-[3rem] border-primary/20 flex flex-col items-center gap-4 text-center group hover:scale-105 transition-all">
-                       <Zap className="w-10 h-10 text-primary drop-shadow-[0_0_15px_rgba(167,139,250,0.6)]" />
-                       <div className="space-y-1">
-                          <span className="text-2xl lg:text-4xl font-black italic leading-none">142</span>
-                          <p className="text-[10px] font-black uppercase text-white/30 tracking-[0.2em]">Battles Deployments</p>
+                    {[
+                       { label: 'Battles', val: '142', icon: Sword, color: 'primary' },
+                       { label: 'Avg IQ', val: '8.4K', icon: Zap, color: 'secondary' },
+                       { label: 'Best Streak', val: '12', icon: Flame, color: 'orange-500' },
+                    ].map((stat, i) => (
+                       <div key={i} className="glass-card p-10 rounded-[3.5rem] border-white/5 flex flex-col items-center gap-4 text-center group hover:scale-105 transition-all">
+                          <stat.icon className={cn("w-12 h-12 transition-all group-hover:scale-110", `text-${stat.color}`)} />
+                          <div className="space-y-1">
+                             <span className="text-3xl lg:text-5xl font-black italic leading-none tracking-tighter">{stat.val}</span>
+                             <p className="text-[10px] font-black uppercase text-white/30 tracking-[0.2em]">{stat.label}</p>
+                          </div>
                        </div>
-                    </div>
-                    <div className="glass-card p-8 rounded-[3rem] border-secondary/20 flex flex-col items-center gap-4 text-center group hover:scale-105 transition-all">
-                       <TrendingUp className="w-10 h-10 text-secondary drop-shadow-[0_0_15px_rgba(6,182,212,0.6)]" />
-                       <div className="space-y-1">
-                          <span className="text-2xl lg:text-4xl font-black italic leading-none">8.4K</span>
-                          <p className="text-[10px] font-black uppercase text-white/30 tracking-[0.2em]">Average IQ Score</p>
-                       </div>
-                    </div>
-                    <div className="glass-card p-8 rounded-[3rem] border-yellow-400/20 flex flex-col items-center gap-4 text-center group hover:scale-105 transition-all">
-                       <Trophy className="w-10 h-10 text-yellow-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.6)]" />
-                       <div className="space-y-1">
-                          <span className="text-2xl lg:text-4xl font-black italic leading-none">#12</span>
-                          <p className="text-[10px] font-black uppercase text-white/30 tracking-[0.2em]">Highest Ranking</p>
-                       </div>
-                    </div>
+                    ))}
                  </div>
               </section>
 
-              {/* Combat Log HUD */}
               <section className="space-y-6 pb-20">
-                 <div className="flex items-center justify-between px-4">
-                    <div className="flex items-center gap-4">
-                      <History className="w-5 h-5 text-white/40" />
-                      <h3 className="text-[10px] lg:text-xs font-black font-headline uppercase tracking-[0.4em] text-white/40">Combat History Log</h3>
+                 <div className="flex items-center justify-between px-2">
+                    <div className="flex items-center gap-3">
+                      <History className="w-5 h-5 text-white/30" />
+                      <h3 className="text-[10px] lg:text-xs font-black font-headline uppercase tracking-[0.4em] text-white/30 italic">Combat Log Extraction</h3>
                     </div>
-                    <span className="text-[10px] font-black text-primary uppercase tracking-[0.25em] cursor-pointer hover:neon-text-primary transition-all">Export Mission Data</span>
+                    <span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] cursor-pointer hover:neon-text-primary transition-all italic">FULL LOG <ChevronRight className="w-3 h-3" /></span>
                  </div>
-                 <div className="grid grid-cols-1 gap-4">
-                    {[...Array(5)].map((_, i) => (
-                       <div key={i} className="glass rounded-[2.5rem] p-6 lg:p-8 flex items-center justify-between border-white/5 shadow-2xl group hover:bg-white/[0.05] transition-all duration-300">
-                          <div className="flex items-center gap-8">
+                 <div className="grid grid-cols-1 gap-5">
+                    {[...Array(4)].map((_, i) => (
+                       <div key={i} className="glass rounded-[3rem] p-8 lg:p-10 flex items-center justify-between border-white/5 shadow-2xl group hover:bg-white/[0.05] transition-all duration-500 hover:border-primary/20">
+                          <div className="flex items-center gap-10">
                              <div className={cn(
-                                "w-2 h-12 lg:h-16 rounded-full shadow-[0_0_15px_rgba(0,0,0,0.5)]",
+                                "w-2.5 h-16 lg:h-20 rounded-full shadow-[0_0_20px_rgba(0,0,0,0.5)]",
                                 i % 2 === 0 ? "bg-green-500 shadow-green-500/40" : "bg-destructive shadow-destructive/40"
                              )} />
-                             <div className="space-y-2">
-                                <h5 className="text-lg lg:text-2xl font-black italic uppercase tracking-tight">{i % 2 === 0 ? 'Victory Secured' : 'Tactical Defeat'}</h5>
-                                <p className="text-[10px] lg:text-xs text-white/30 uppercase tracking-[0.3em] font-black">Ranked Arena Duel • Sector {7 + i}G • IQ Rating {850 + i * 20}</p>
+                             <div className="space-y-3">
+                                <h5 className="text-2xl lg:text-4xl font-black italic uppercase tracking-tighter leading-none">{i % 2 === 0 ? 'Victory Secured' : 'Tactical Defeat'}</h5>
+                                <p className="text-[10px] lg:text-xs text-white/30 uppercase tracking-[0.4em] font-black italic">Sector {10 + i}G • Ranked Duel • IQ Rating {850 + i * 50}</p>
                              </div>
                           </div>
                           <div className="text-right flex flex-col items-end gap-1">
                              <p className={cn(
-                                "text-xl lg:text-3xl font-black italic tracking-tighter",
+                                "text-2xl lg:text-4xl font-black italic tracking-tighter",
                                 i % 2 === 0 ? "text-green-400" : "text-destructive"
                              )}>
                                 {i % 2 === 0 ? '+65' : '-22'} IQ
                              </p>
-                             <span className="text-[10px] font-black uppercase tracking-widest text-white/20">{(i + 1) * 2}H AGO</span>
+                             <span className="text-[10px] font-black uppercase tracking-widest text-white/10 italic">{(i + 1) * 3}H AGO</span>
                           </div>
                        </div>
                     ))}

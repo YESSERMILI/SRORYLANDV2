@@ -1,33 +1,32 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
 
-export type UserRank = 'Bronze III' | 'Bronze II' | 'Bronze I' | 'Silver III' | 'Silver II' | 'Silver I' | 'Gold III' | 'Gold II' | 'Gold I' | 'Platinum' | 'Diamond' | 'Master' | 'Legend';
+export type UserRank = 'Bronze' | 'Silver' | 'Gold' | 'Platinum' | 'Diamond' | 'Master' | 'Legend';
 
 export interface GameData {
   username: string;
   avatar: string;
   level: number;
   xp: number;
-  coins: number;
-  tickets: number;
-  energy: number;
+  coins: number;    // Economy B
+  tickets: number;  // Economy C
+  energy: number;   // Max 10
   rank: UserRank;
   streak: number;
   isNewUser: boolean;
 }
 
 const DEFAULT_DATA: GameData = {
-  username: "Player 1",
+  username: "Recruit",
   avatar: "https://picsum.photos/seed/12/200/200",
   level: 1,
   xp: 0,
-  coins: 500,
-  tickets: 5,
+  coins: 0,
+  tickets: 0,
   energy: 10,
-  rank: 'Bronze III',
-  streak: 1,
+  rank: 'Bronze',
+  streak: 0,
   isNewUser: true,
 };
 
@@ -37,51 +36,60 @@ export function useGameData() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('iq_arena_data');
+      const saved = localStorage.getItem('iq_arena_v1_data');
       if (saved) {
         setData(JSON.parse(saved));
       }
     } catch (e) {
-      console.warn("Failed to load game data from localStorage", e);
+      console.warn("Failed to load game data", e);
     }
     setIsLoaded(true);
   }, []);
 
+  const save = (newData: GameData) => {
+    setData(newData);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('iq_arena_v1_data', JSON.stringify(newData));
+    }
+  };
+
   const updateData = (newData: Partial<GameData>) => {
-    setData(prev => {
-      const updated = { ...prev, ...newData };
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('iq_arena_data', JSON.stringify(updated));
-      }
-      return updated;
-    });
+    const updated = { ...data, ...newData };
+    save(updated);
   };
 
-  const addXP = (amount: number) => {
-    setData(prev => {
-      let newXP = prev.xp + amount;
-      let newLevel = prev.level;
-      const xpThreshold = prev.level * 1000;
-      
-      if (newXP >= xpThreshold) {
-        newXP -= xpThreshold;
-        newLevel += 1;
-      }
-      
-      const updated = { ...prev, xp: newXP, level: newLevel };
-      localStorage.setItem('iq_arena_data', JSON.stringify(updated));
-      return updated;
-    });
+  const addRewards = (rewards: { xp?: number, coins?: number, tickets?: number }) => {
+    let newXP = data.xp + (rewards.xp || 0);
+    let newLevel = data.level;
+    const xpThreshold = data.level * 1000;
+    
+    if (newXP >= xpThreshold) {
+      newXP -= xpThreshold;
+      newLevel += 1;
+    }
+
+    const updated: GameData = {
+      ...data,
+      xp: newXP,
+      level: newLevel,
+      coins: data.coins + (rewards.coins || 0),
+      tickets: data.tickets + (rewards.tickets || 0)
+    };
+    save(updated);
   };
 
-  const addCoins = (amount: number) => updateData({ coins: data.coins + amount });
-  const useEnergy = (amount: number) => updateData({ energy: Math.max(0, data.energy - amount) });
+  const useEnergy = (amount: number) => {
+    if (data.energy >= amount) {
+      updateData({ energy: data.energy - amount });
+      return true;
+    }
+    return false;
+  };
 
   return { 
     data, 
     updateData, 
-    addXP, 
-    addCoins, 
+    addRewards, 
     useEnergy, 
     isLoaded 
   };
