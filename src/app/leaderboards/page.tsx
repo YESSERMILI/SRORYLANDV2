@@ -42,58 +42,62 @@ export default function LeaderboardsPage() {
         <div className="w-full max-w-7xl mx-auto px-4 lg:px-12 py-6 flex flex-col lg:grid lg:grid-cols-12 gap-8 flex-1 overflow-y-auto no-scrollbar">
           
           {/* Tactical Podium Section */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center min-h-[400px] relative">
+          <div className="lg:col-span-5 flex flex-col items-center justify-center min-h-[450px] relative">
              <div className="absolute inset-0 bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
              
-             <div className="flex items-end justify-center gap-4 lg:gap-6 pt-16 w-full">
+             <div className="flex items-end justify-center gap-2 lg:gap-4 pt-20 w-full max-w-md">
                {/* 2nd Place */}
-               <div className="flex flex-col items-center gap-3 animate-in slide-in-from-bottom-8 duration-700">
+               <div className="flex flex-col items-center gap-3 animate-in slide-in-from-bottom-8 duration-700 flex-1">
                   <div className="relative">
-                     <div className="w-16 h-16 lg:w-24 lg:h-24 rounded-xl border border-white/5 p-1 bg-black/40 overflow-hidden relative group">
+                     <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-xl border border-white/10 p-1 bg-black/40 overflow-hidden relative group">
                         <Image src={MOCK_LEADERS[1].avatar} alt="Avatar" fill className="object-cover rounded-lg opacity-70 group-hover:opacity-100 transition-opacity" />
                      </div>
                      <div className="absolute -top-2 -right-2 w-6 h-6 bg-slate-400 rounded flex items-center justify-center text-[10px] font-black text-black border border-background shadow-xl italic">02</div>
                   </div>
-                  <div className="w-24 h-24 lg:w-32 lg:h-32 glass-panel rounded-t-xl flex flex-col items-center justify-center p-3 border-white/5">
+                  <div className="w-full h-20 lg:h-28 glass-panel rounded-t-xl flex flex-col items-center justify-center p-3 border-white/10">
                      <span className="text-[9px] font-technical text-white/40 truncate w-full text-center italic uppercase">{MOCK_LEADERS[1].name}</span>
                      <div className="flex items-center gap-1.5 mt-2">
                         <Medal className="w-3 h-3 text-slate-400" />
-                        <span className="text-sm lg:text-base font-black italic tracking-tighter">13.2K</span>
+                        <span className="text-sm font-black italic tracking-tighter">13.2K</span>
                      </div>
                   </div>
                </div>
 
-               {/* 1st Place - Fixed Trophy Placement */}
-               <div className="flex flex-col items-center gap-4 z-10 animate-in slide-in-from-bottom-12 duration-1000 relative">
-                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 text-yellow-400 animate-float">
-                     <Trophy className="w-8 h-8 lg:w-12 lg:h-12 drop-shadow-[0_0_20px_rgba(250,204,21,0.5)]" />
+               {/* 1st Place - Center with Perfect Trophy Alignment */}
+               <div className="flex flex-col items-center gap-4 z-10 animate-in slide-in-from-bottom-12 duration-1000 relative flex-1">
+                  {/* Isolated Floating Wrapper to ensure translate-x centering remains active */}
+                  <div className="absolute -top-12 left-1/2 -translate-x-1/2 pointer-events-none">
+                    <div className="animate-float">
+                      <Trophy className="w-10 h-10 lg:w-14 lg:h-14 text-yellow-400 drop-shadow-[0_0_20px_rgba(250,204,21,0.6)]" />
+                    </div>
                   </div>
-                  <div className="w-24 h-24 lg:w-36 lg:h-36 rounded-2xl border-2 border-yellow-400/40 p-1.5 bg-black/50 overflow-hidden relative shadow-[0_0_50px_rgba(250,204,21,0.2)]">
+                  
+                  <div className="w-20 h-20 lg:w-28 lg:h-28 rounded-2xl border-2 border-yellow-400/40 p-1.5 bg-black/50 overflow-hidden relative shadow-[0_0_50px_rgba(250,204,21,0.2)]">
                      <Image src={MOCK_LEADERS[0].avatar} alt="Avatar" fill className="object-cover rounded-xl" />
                   </div>
-                  <div className="w-32 h-32 lg:w-44 lg:h-44 bg-gradient-to-t from-yellow-400/20 to-yellow-400/5 backdrop-blur-3xl rounded-t-2xl flex flex-col items-center justify-center p-4 border-t border-x border-yellow-400/30 shadow-2xl">
-                     <span className="text-[10px] font-technical text-yellow-400/80 truncate w-full text-center italic uppercase">{MOCK_LEADERS[0].name}</span>
-                     <div className="flex items-center gap-2 mt-2">
+                  <div className="w-full h-28 lg:h-40 bg-gradient-to-t from-yellow-400/20 to-yellow-400/5 backdrop-blur-3xl rounded-t-2xl flex flex-col items-center justify-center p-4 border-t border-x border-yellow-400/30 shadow-2xl">
+                     <span className="text-[10px] font-technical text-yellow-400/80 truncate w-full text-center italic uppercase leading-none">{MOCK_LEADERS[0].name}</span>
+                     <div className="flex items-center gap-2 mt-3">
                         <Trophy className="w-4 h-4 text-yellow-400" />
-                        <span className="text-lg lg:text-2xl font-black italic text-yellow-400 tracking-tighter">14.5K</span>
+                        <span className="text-xl lg:text-2xl font-black italic text-yellow-400 tracking-tighter leading-none">14.5K</span>
                      </div>
-                     <span className="text-[7px] font-technical text-yellow-400/40 mt-1 uppercase">SECTOR_ELITE</span>
+                     <span className="text-[7px] font-technical text-yellow-400/40 mt-2 uppercase tracking-widest">SECTOR_ELITE</span>
                   </div>
                </div>
 
                {/* 3rd Place */}
-               <div className="flex flex-col items-center gap-3 animate-in slide-in-from-bottom-8 duration-500">
+               <div className="flex flex-col items-center gap-3 animate-in slide-in-from-bottom-8 duration-500 flex-1">
                   <div className="relative">
-                     <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-xl border border-white/5 p-1 bg-black/40 overflow-hidden relative">
+                     <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-xl border border-white/10 p-1 bg-black/40 overflow-hidden relative">
                         <Image src={MOCK_LEADERS[2].avatar} alt="Avatar" fill className="object-cover rounded-lg opacity-60" />
                      </div>
                      <div className="absolute -top-2 -right-2 w-6 h-6 bg-orange-700 rounded flex items-center justify-center text-[10px] font-black text-white border border-background shadow-xl italic">03</div>
                   </div>
-                  <div className="w-24 h-20 lg:w-28 lg:h-24 glass-panel rounded-t-xl flex flex-col items-center justify-center p-3 border-white/5">
+                  <div className="w-full h-16 lg:h-24 glass-panel rounded-t-xl flex flex-col items-center justify-center p-3 border-white/10">
                      <span className="text-[9px] font-technical text-white/40 truncate w-full text-center italic uppercase">{MOCK_LEADERS[2].name}</span>
                      <div className="flex items-center gap-1.5 mt-2">
                         <Medal className="w-3 h-3 text-orange-700" />
-                        <span className="text-sm lg:text-base font-black italic tracking-tighter">12.8K</span>
+                        <span className="text-sm font-black italic tracking-tighter">12.8K</span>
                      </div>
                   </div>
                </div>
