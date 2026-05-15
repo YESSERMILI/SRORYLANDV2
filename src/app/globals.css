@@ -23,7 +23,7 @@
     --border: 240 3.7% 12%;
     --input: 240 3.7% 12%;
     --ring: 160 100% 45%;
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 }
 
@@ -38,25 +38,17 @@
 }
 
 @layer components {
-  .hud-panel {
-    @apply bg-card/90 backdrop-blur-md border border-white/10 shadow-2xl relative overflow-hidden transition-all duration-300;
+  .glass-panel {
+    @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl;
   }
-  .hud-panel-solid {
-    @apply bg-[#0e0e11] border border-white/10 shadow-2xl relative overflow-hidden;
+  .command-card {
+    @apply bg-card/80 backdrop-blur-md border border-white/5 hover:border-primary/20 transition-all duration-300 rounded-2xl overflow-hidden;
   }
-  .tactical-border {
-    @apply border border-primary/30 relative;
+  .tactical-btn {
+    @apply relative overflow-hidden transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
   }
-  .tactical-border::before {
-    content: '';
-    @apply absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-primary z-10;
-  }
-  .tactical-border::after {
-    content: '';
-    @apply absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-primary z-10;
-  }
-  .text-technical {
-    @apply font-mono uppercase tracking-[0.3em] italic text-primary/80;
+  .text-glow {
+    @apply drop-shadow-[0_0_8px_rgba(16,185,129,0.5)];
   }
 }
 
@@ -72,12 +64,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent, rgba(16, 185, 129, 0.03), transparent);
-  animation: scanline 8s linear infinite;
+  background: linear-gradient(to bottom, transparent, rgba(16, 185, 129, 0.02), transparent);
+  animation: scanline 10s linear infinite;
   pointer-events: none;
   z-index: 50;
-}
-
-button, a {
-  @apply active:scale-95 transition-transform duration-200;
 }
