@@ -4,80 +4,64 @@
 
 @layer base {
   :root {
-    --background: 240 10% 2%;
+    --background: 220 20% 4%;
     --foreground: 210 20% 98%;
-    --card: 240 10% 3%;
+    --card: 220 20% 6%;
     --card-foreground: 210 20% 98%;
-    --popover: 240 10% 3%;
+    --popover: 220 20% 6%;
     --popover-foreground: 210 20% 98%;
-    --primary: 190 100% 50%;
-    --primary-foreground: 190 100% 5%;
-    --secondary: 260 100% 60%;
-    --secondary-foreground: 260 100% 5%;
-    --muted: 240 10% 6%;
-    --muted-foreground: 215 15% 50%;
-    --accent: 190 100% 50%;
-    --accent-foreground: 190 100% 5%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 262 83% 58%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 20% 10%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 10% 12%;
-    --input: 240 10% 12%;
-    --ring: 190 100% 50%;
-    --radius: 0.25rem;
+    --border: 220 20% 12%;
+    --input: 220 20% 12%;
+    --ring: 199 89% 48%;
+    --radius: 1.25rem;
   }
 }
 
 @layer base {
   * {
-    @apply border-border/40;
+    @apply border-border/60;
   }
   body {
     @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
     background-image: 
-      radial-gradient(circle at 0% 0%, hsla(190, 100%, 50%, 0.02) 0%, transparent 50%),
-      radial-gradient(circle at 100% 100%, hsla(260, 100%, 60%, 0.01) 0%, transparent 50%);
+      radial-gradient(circle at 10% 10%, hsla(199, 89%, 48%, 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 90% 90%, hsla(262, 83%, 58%, 0.02) 0%, transparent 40%);
     background-attachment: fixed;
   }
 }
 
 @layer components {
   .glass-panel {
-    @apply bg-black/60 backdrop-blur-xl border border-white/[0.05] shadow-2xl;
+    @apply bg-white/[0.03] backdrop-blur-2xl border border-white/[0.08] shadow-xl transition-all duration-300;
   }
   .hud-panel {
-    @apply bg-white/[0.02] border border-white/[0.04] backdrop-blur-sm transition-all duration-300;
+    @apply bg-white/[0.02] border border-white/[0.05] backdrop-blur-md transition-all duration-300;
   }
-  .text-technical {
-    @apply font-headline font-bold uppercase tracking-[0.25em] italic leading-none;
+  .section-title {
+    @apply text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground mb-4;
   }
-  .neon-text-primary {
-    @apply text-primary drop-shadow-[0_0_8px_rgba(0,242,255,0.5)];
-  }
-  .neon-text-secondary {
-    @apply text-secondary drop-shadow-[0_0_8px_rgba(139,92,246,0.5)];
+  .premium-text {
+    @apply font-headline font-extrabold tracking-tight;
   }
 }
 
-.scanline {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.1) 50%);
-  background-size: 100% 2px;
-  pointer-events: none;
-  z-index: 100;
-  opacity: 0.1;
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
 }
 
-@keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-ticker {
-  animation: ticker 40s linear infinite;
+.animate-shimmer {
+  animation: shimmer 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
