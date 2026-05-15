@@ -1,4 +1,3 @@
-
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -94,9 +93,9 @@ export default {
           '33%': { transform: 'translate(-2px, 2px)' },
           '66%': { transform: 'translate(2px, -2px)' },
         },
-        'pulse-glow': {
-          '0%, 100%': { opacity: '1', filter: 'brightness(1)' },
-          '50%': { opacity: '0.8', filter: 'brightness(1.5) blur(1px)' },
+        'shimmer': {
+          '0%': { transform: 'translateX(-100%) skewX(-15deg)' },
+          '100%': { transform: 'translateX(200%) skewX(-15deg)' },
         },
         'float': {
           '0%, 100%': { transform: 'translateY(0)' },
@@ -107,7 +106,7 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'glitch': 'glitch 0.3s cubic-bezier(.25,.46,.45,.94) infinite',
-        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+        'shimmer': 'shimmer 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite',
         'float': 'float 3s ease-in-out infinite',
       },
     },

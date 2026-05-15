@@ -11,26 +11,34 @@ interface GameButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export function GameButton({ children, variant = 'primary', glow = false, className, ...props }: GameButtonProps) {
   const variants = {
-    primary: "bg-gradient-to-b from-primary to-primary/80 text-white shadow-[0_0_25px_rgba(167,139,250,0.3)] border-t border-white/20",
-    secondary: "bg-gradient-to-b from-secondary to-secondary/80 text-black shadow-[0_0_25px_rgba(6,182,212,0.3)] border-t border-white/30",
-    gold: "bg-gradient-to-b from-yellow-300 to-yellow-600 text-black shadow-[0_0_25px_rgba(250,204,21,0.3)] border-t border-white/40",
-    outline: "bg-transparent border-2 border-primary/40 text-primary hover:bg-primary/10",
-    destructive: "bg-gradient-to-b from-destructive to-destructive/80 text-white shadow-[0_0_25px_rgba(239,68,68,0.3)] border-t border-white/20"
+    primary: "bg-primary text-primary-foreground shadow-[0_0_20px_rgba(0,242,255,0.2)]",
+    secondary: "bg-secondary text-secondary-foreground shadow-[0_0_20px_rgba(139,92,246,0.2)]",
+    gold: "bg-yellow-400 text-black shadow-[0_0_20px_rgba(250,204,21,0.2)]",
+    outline: "bg-transparent border-2 border-primary/40 text-primary hover:bg-primary/5",
+    destructive: "bg-destructive text-destructive-foreground shadow-[0_0_20px_rgba(239,68,68,0.2)]"
   };
 
   return (
     <button
       className={cn(
-        "relative py-5 px-10 rounded-[1.75rem] font-headline font-black uppercase tracking-[0.2em] text-[10px] transition-all duration-300 active:scale-90 group overflow-hidden italic shadow-2xl",
+        "relative py-4 px-8 rounded-full font-headline font-black uppercase tracking-[0.15em] text-[11px] transition-all duration-200 active:scale-95 group overflow-hidden italic select-none",
         variants[variant],
-        glow && "animate-pulse-glow",
         className
       )}
       {...props}
     >
-      <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      <div className="absolute inset-0 translate-y-full group-hover:translate-y-0 bg-gradient-to-t from-white/10 to-transparent transition-transform duration-500" />
-      <span className="relative z-10 flex items-center justify-center gap-3 drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]">
+      {/* Premium Shine Overlay */}
+      {glow && (
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-shimmer" />
+        </div>
+      )}
+      
+      {/* Interaction Layer */}
+      <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors duration-200" />
+      
+      {/* Content Layer */}
+      <span className="relative z-10 flex items-center justify-center gap-2 drop-shadow-sm">
         {children}
       </span>
     </button>
