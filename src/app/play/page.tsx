@@ -64,7 +64,7 @@ export default function PlayPage() {
 
   return (
     <SceneContainer>
-      <div className="flex-1 flex flex-col lg:pl-32 w-full min-h-screen pb-32 lg:pb-10">
+      <div className="flex-1 flex flex-col lg:pl-28 w-full min-h-screen pb-24 lg:pb-10">
         <header className="p-4 lg:p-10 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-xl z-20 border-b border-white/5 w-full max-w-7xl mx-auto">
           <Link href="/home" className="w-10 h-10 lg:w-12 lg:h-12 glass-panel rounded-2xl flex items-center justify-center hover:bg-white/10 transition-all shrink-0">
             <ChevronLeft className="w-5 h-5 lg:w-6 lg:h-6" />
@@ -80,7 +80,6 @@ export default function PlayPage() {
         </header>
 
         <div className="w-full max-w-7xl mx-auto px-4 lg:px-10 py-6 lg:py-10 flex flex-col gap-8 lg:gap-12 flex-1">
-          {/* Featured Mode */}
           <div 
             onClick={() => handleModeClick(MODES[0])}
             className="glass-panel min-h-[300px] lg:min-h-[450px] w-full group cursor-pointer rounded-[2.5rem] lg:rounded-[4rem] flex flex-col items-center justify-center text-center p-8 lg:p-16 hover:border-primary/40 shadow-2xl relative overflow-hidden transition-all"
@@ -98,7 +97,6 @@ export default function PlayPage() {
             </div>
           </div>
 
-          {/* Other Modes */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 pb-16 lg:pb-0">
              {MODES.slice(1).map((mode) => (
                <div 
@@ -120,7 +118,6 @@ export default function PlayPage() {
         </div>
       </div>
 
-      {/* Matchmaking Dialog */}
       <Dialog open={isSearching}>
         <DialogContent className="max-w-md glass-panel p-10 lg:p-20 rounded-[3rem] border-primary/20 outline-none flex flex-col items-center bg-black/95">
           <DialogHeader className="sr-only">
@@ -144,7 +141,6 @@ export default function PlayPage() {
         </DialogContent>
       </Dialog>
 
-      {/* Confirmation Dialog */}
       <Dialog open={showConfirm} onOpenChange={setShowConfirm}>
         <DialogContent className="max-w-md glass-panel p-8 lg:p-14 rounded-[2.5rem] lg:rounded-[3.5rem] outline-none bg-black/98 border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
            <DialogHeader>

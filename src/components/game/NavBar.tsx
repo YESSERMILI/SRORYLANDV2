@@ -27,14 +27,14 @@ export function NavBar() {
   const pathname = usePathname();
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 lg:bottom-auto lg:top-0 lg:left-0 lg:h-full z-[100] p-4 pointer-events-none flex items-center justify-center lg:justify-start">
+    <div className="fixed bottom-0 left-0 right-0 lg:bottom-auto lg:top-0 lg:left-0 lg:h-full z-[100] p-4 lg:p-6 pointer-events-none flex items-center justify-center lg:justify-start">
       <nav className={cn(
-        "pointer-events-auto flex items-center justify-between gap-1 p-2 shadow-2xl transition-all duration-500",
-        "bg-black/80 backdrop-blur-2xl border border-white/10",
-        // Mobile: Horizontal Pill
-        "w-full max-w-md rounded-[2.5rem] h-20",
-        // Desktop: Vertical Sidebar
-        "lg:flex-col lg:w-24 lg:h-[90vh] lg:max-w-none lg:rounded-[3rem] lg:py-8 lg:px-2 lg:ml-4"
+        "pointer-events-auto flex items-center justify-between gap-1 p-2 shadow-[0_0_50px_rgba(0,0,0,0.5)] transition-all duration-500",
+        "bg-black/60 backdrop-blur-2xl border border-white/10",
+        // Mobile: Floating Bottom Pill
+        "w-full max-w-md rounded-full h-16 sm:h-20 px-4 mb-2 sm:mb-4",
+        // Desktop: Vertical Floating Sidebar
+        "lg:flex-col lg:w-20 lg:h-[85vh] lg:max-w-none lg:rounded-[3rem] lg:py-8 lg:px-2 lg:mb-0 lg:ml-2"
       )}>
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
@@ -44,30 +44,28 @@ export function NavBar() {
               key={item.id} 
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center transition-all duration-300 relative group",
-                "flex-1 lg:flex-none lg:w-full lg:aspect-square",
-                isActive ? "text-primary scale-110" : "text-white/40 hover:text-white"
+                "flex flex-col items-center justify-center transition-all duration-300 relative group flex-1 lg:flex-none lg:w-full lg:aspect-square",
+                isActive ? "text-primary" : "text-white/30 hover:text-white"
               )}
             >
               <div className={cn(
-                "p-3 rounded-2xl transition-all duration-500 flex flex-col items-center justify-center",
-                isActive && "bg-primary/10 border border-primary/20 shadow-[0_0_25px_rgba(16,185,129,0.2)]"
+                "w-12 h-12 sm:w-14 sm:h-14 rounded-full transition-all duration-500 flex flex-col items-center justify-center relative",
+                isActive && "bg-primary/10 border border-primary/20 shadow-[0_0_20px_rgba(16,185,129,0.15)]"
               )}>
-                <Icon className={cn("w-5 h-5", isActive ? "stroke-[3px]" : "stroke-[2px]")} />
+                <Icon className={cn("w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110", isActive ? "stroke-[2.5px]" : "stroke-[1.5px]")} />
                 
-                {/* Active Label - Visible on Sidebar when active or hovered */}
-                <span className={cn(
-                  "text-[7px] font-black uppercase tracking-[0.2em] mt-1.5 transition-all duration-300",
-                  isActive ? "opacity-100" : "opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100"
-                )}>
-                  {item.label}
-                </span>
+                {/* Emerald Active Glow Indicator */}
+                {isActive && (
+                  <div className="absolute -bottom-1 lg:bottom-auto lg:-right-1 w-1 h-1 bg-primary rounded-full shadow-[0_0_10px_#10b981]" />
+                )}
               </div>
 
-              {/* Active Indicator Dot */}
-              {isActive && (
-                <div className="absolute -right-1 lg:right-auto lg:-bottom-1 w-1 h-1 bg-primary rounded-full hidden lg:block" />
-              )}
+              {/* Tooltip-style Label for Desktop */}
+              <span className={cn(
+                "absolute left-24 hidden lg:block px-3 py-1.5 rounded-lg bg-black border border-white/10 text-[10px] font-black uppercase tracking-widest text-primary opacity-0 -translate-x-4 pointer-events-none transition-all group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap z-50 shadow-2xl"
+              )}>
+                {item.label}
+              </span>
             </Link>
           );
         })}

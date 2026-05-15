@@ -20,7 +20,7 @@ export default function HomePage() {
 
   return (
     <SceneContainer>
-      <div className="flex-1 flex flex-col lg:pl-32 w-full min-h-screen pb-32 lg:pb-10">
+      <div className="flex-1 flex flex-col lg:pl-28 w-full min-h-screen pb-24 lg:pb-10">
         
         <header className="p-4 lg:p-8 flex items-center justify-between w-full max-w-7xl mx-auto border-b border-white/5 sticky top-0 bg-background/80 backdrop-blur-xl z-20">
           <div className="flex items-center gap-4">
@@ -80,7 +80,6 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-               {/* Activity Feed */}
                <div className="space-y-4">
                   <h3 className="text-technical text-[8px] lg:text-[9px]">Live_Activity</h3>
                   <div className="hud-panel p-6 rounded-[2.5rem] h-[260px] overflow-hidden border-white/5 bg-black/20">
@@ -88,7 +87,6 @@ export default function HomePage() {
                   </div>
                </div>
 
-               {/* Goals */}
                <div className="space-y-4">
                   <h3 className="text-technical text-[8px] lg:text-[9px]">Daily_Goals</h3>
                   <div className="space-y-4">
@@ -110,7 +108,6 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-4 flex flex-col gap-8">
-             {/* Pass Preview */}
              <div className="p-8 rounded-[3rem] bg-secondary/5 border border-secondary/20 space-y-8 relative overflow-hidden shadow-2xl">
                 <div className="flex items-center justify-between">
                    <div className="space-y-1">
@@ -139,7 +136,6 @@ export default function HomePage() {
                 </Link>
              </div>
 
-             {/* Competition Preview */}
              <div className="p-8 hud-panel rounded-[3rem] space-y-6 border-white/10 bg-black/40 shadow-2xl">
                 <h3 className="text-technical text-[9px] flex items-center gap-2">
                    <Target className="w-4 h-4 text-primary" /> Active_Tournaments
