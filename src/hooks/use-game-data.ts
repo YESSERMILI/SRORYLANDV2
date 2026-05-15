@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -70,10 +71,9 @@ export function useGameData() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('iq_stealth_v1_data');
+      const saved = localStorage.getItem('iq_platform_v2_data');
       if (saved) {
         const parsed = JSON.parse(saved);
-        // Migrate/Merge logic
         setData({
           ...DEFAULT_DATA,
           ...parsed,
@@ -91,7 +91,7 @@ export function useGameData() {
   const save = (newData: GameData) => {
     setData(newData);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('iq_stealth_v1_data', JSON.stringify(newData));
+      localStorage.setItem('iq_platform_v2_data', JSON.stringify(newData));
     }
   };
 
@@ -100,6 +100,7 @@ export function useGameData() {
     save(updated);
   };
 
+  // ECONOMY A: XP / IQ (Status & Progression - Non-spendable)
   const addRewards = (rewards: { xp?: number, coins?: number, tickets?: number, boxes?: number, passXp?: number }) => {
     let newXP = data.xp + (rewards.xp || 0);
     let newLevel = data.level;
@@ -133,6 +134,24 @@ export function useGameData() {
     save(updated);
   };
 
+  // ECONOMY B: Coins (Soft Currency - For Utility & Buffs)
+  const useCoins = (amount: number) => {
+    if (data.coins >= amount) {
+      updateData({ coins: data.coins - amount });
+      return true;
+    }
+    return false;
+  };
+
+  // ECONOMY C: Tickets (Hard Currency - For Entries & Raffles)
+  const useTickets = (amount: number) => {
+    if (data.tickets >= amount) {
+      updateData({ tickets: data.tickets - amount });
+      return true;
+    }
+    return false;
+  };
+
   const recordTournamentScore = (tournamentId: number, score: number) => {
     const existing = data.tournaments.find(t => t.tournamentId === tournamentId);
     let newTournaments;
@@ -148,14 +167,6 @@ export function useGameData() {
     }
     
     updateData({ tournaments: newTournaments });
-  };
-
-  const useTickets = (amount: number) => {
-    if (data.tickets >= amount) {
-      updateData({ tickets: data.tickets - amount });
-      return true;
-    }
-    return false;
   };
 
   const useEnergy = (amount: number) => {
@@ -179,5 +190,5 @@ export function useGameData() {
     return null;
   };
 
-  return { data, updateData, addRewards, useEnergy, useTickets, recordTournamentScore, openBox, isLoaded };
+  return { data, updateData, addRewards, useEnergy, useTickets, useCoins, recordTournamentScore, openBox, isLoaded };
 }
