@@ -9,13 +9,13 @@ import { Zap } from "lucide-react";
 export default function SplashPage() {
   const router = useRouter();
   const [progress, setProgress] = useState(0);
-  const [status, setStatus] = useState("Loading platform...");
+  const [status, setStatus] = useState("Initializing...");
   const { isLoaded, data } = useGameData();
 
   const statuses = [
-    "Preparing quiz...",
+    "Preparing platform...",
     "Syncing scores...",
-    "Ready to start!",
+    "Ready!",
   ];
 
   useEffect(() => {
@@ -31,14 +31,14 @@ export default function SplashPage() {
             } else {
               router.push("/home");
             }
-          }, 500);
+          }, 400);
           return 100;
         }
         
         const statusIndex = Math.floor((prev / 100) * statuses.length);
         if (statuses[statusIndex]) setStatus(statuses[statusIndex]);
         
-        return prev + 2.5;
+        return prev + 3;
       });
     }, 40);
 
@@ -46,28 +46,28 @@ export default function SplashPage() {
   }, [isLoaded, data, router]);
 
   return (
-    <SceneContainer className="flex items-center justify-center dark">
-      <div className="flex flex-col items-center gap-12 text-center">
+    <SceneContainer className="flex items-center justify-center">
+      <div className="flex flex-col items-center gap-10 text-center">
         <div className="relative">
-          <div className="absolute -inset-16 bg-primary/10 blur-[100px] rounded-full animate-pulse" />
-          <div className="w-20 h-20 bg-primary rounded-3xl flex items-center justify-center shadow-[0_0_50px_rgba(251,191,36,0.3)] relative z-10">
-            <Zap className="w-10 h-10 text-black" />
+          <div className="absolute -inset-10 bg-primary/10 blur-[80px] rounded-full animate-pulse" />
+          <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center shadow-2xl relative z-10">
+            <Zap className="w-8 h-8 text-white fill-white" />
           </div>
         </div>
         
-        <div className="space-y-4">
-          <h1 className="text-5xl font-bold tracking-tight text-white uppercase italic">
-            IQ <span className="text-primary">Master</span>
+        <div className="space-y-2">
+          <h1 className="text-4xl font-black tracking-tight text-white uppercase italic">
+            IQ <span className="text-primary">ARENA</span>
           </h1>
-          <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-white/20">The Ultimate Knowledge Arena</p>
+          <p className="text-[8px] font-bold uppercase tracking-[0.4em] text-white/20">Knowledge Unleashed</p>
         </div>
 
-        <div className="w-64 space-y-4">
+        <div className="w-56 space-y-3">
           <div className="flex justify-between items-end px-1">
-            <span className="text-[10px] font-bold text-primary uppercase tracking-widest">{status}</span>
-            <span className="text-xs font-bold text-white/40">{Math.floor(progress)}%</span>
+            <span className="text-[9px] font-bold text-primary uppercase tracking-widest">{status}</span>
+            <span className="text-[10px] font-bold text-white/40">{Math.floor(progress)}%</span>
           </div>
-          <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+          <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
             <div 
               className="h-full bg-primary transition-all duration-100"
               style={{ width: `${progress}%` }}

@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 222 47% 11%;
+    --background: 222 47% 4%;
     --foreground: 210 40% 98%;
-    --card: 222 47% 11%;
+    --card: 222 47% 7%;
     --card-foreground: 210 40% 98%;
-    --popover: 222 47% 11%;
+    --popover: 222 47% 7%;
     --popover-foreground: 210 40% 98%;
-    --primary: 158 94% 45%;
-    --primary-foreground: 144 100% 11%;
-    --secondary: 217 33% 17%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 33% 15%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
+    --muted: 217 33% 15%;
     --muted-foreground: 215 20% 65%;
-    --accent: 158 94% 45%;
-    --accent-foreground: 144 100% 11%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 25%;
-    --input: 217 33% 25%;
-    --ring: 158 94% 45%;
-    --radius: 1.5rem;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 199 89% 48%;
+    --radius: 1.25rem;
   }
 }
 
@@ -49,14 +49,10 @@
   animation: shimmer 2s infinite;
 }
 
-.emerald-glow {
-  box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.2);
+.glass-panel {
+  @apply bg-card/80 backdrop-blur-xl border border-white/5;
 }
 
-.card-solid {
-  @apply bg-slate-900/80 border border-white/5 backdrop-blur-md;
-}
-
-.text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-br from-white to-white/60;
+.text-balance {
+  text-wrap: balance;
 }
