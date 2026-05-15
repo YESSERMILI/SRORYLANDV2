@@ -53,7 +53,6 @@ export default function HomePage() {
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-10 py-6 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           
           <div className="lg:col-span-8 flex flex-col gap-8 lg:gap-12">
-            {/* Play Hero */}
             <div className="p-8 lg:p-16 rounded-[2.5rem] lg:rounded-[4rem] bg-gradient-to-br from-emerald-950/40 via-slate-900 to-black border border-white/10 relative overflow-hidden group shadow-2xl min-h-[300px] flex flex-col justify-center">
               <div className="absolute inset-0 bg-primary/5 opacity-50" />
               <div className="absolute top-0 right-0 w-80 h-80 bg-primary/10 blur-[120px] -translate-y-1/2 translate-x-1/2" />

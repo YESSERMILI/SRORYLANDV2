@@ -31,9 +31,7 @@ export function NavBar() {
       <nav className={cn(
         "pointer-events-auto flex items-center justify-between gap-1 p-2 shadow-[0_0_50px_rgba(0,0,0,0.5)] transition-all duration-500",
         "bg-black/60 backdrop-blur-2xl border border-white/10",
-        // Mobile: Floating Bottom Pill
         "w-full max-w-md rounded-full h-16 sm:h-20 px-4 mb-2 sm:mb-4",
-        // Desktop: Vertical Floating Sidebar
         "lg:flex-col lg:w-20 lg:h-[85vh] lg:max-w-none lg:rounded-[3rem] lg:py-8 lg:px-2 lg:mb-0 lg:ml-2"
       )}>
         {NAV_ITEMS.map((item) => {
@@ -54,13 +52,11 @@ export function NavBar() {
               )}>
                 <Icon className={cn("w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110", isActive ? "stroke-[2.5px]" : "stroke-[1.5px]")} />
                 
-                {/* Emerald Active Glow Indicator */}
                 {isActive && (
                   <div className="absolute -bottom-1 lg:bottom-auto lg:-right-1 w-1 h-1 bg-primary rounded-full shadow-[0_0_10px_#10b981]" />
                 )}
               </div>
 
-              {/* Tooltip-style Label for Desktop */}
               <span className={cn(
                 "absolute left-24 hidden lg:block px-3 py-1.5 rounded-lg bg-black border border-white/10 text-[10px] font-black uppercase tracking-widest text-primary opacity-0 -translate-x-4 pointer-events-none transition-all group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap z-50 shadow-2xl"
               )}>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -40,7 +39,6 @@ export default function SplashPage() {
           return 100;
         }
         
-        // Update boot status text based on progress
         const statusIndex = Math.floor((prev / 100) * statuses.length);
         if (statuses[statusIndex]) setBootStatus(statuses[statusIndex]);
         
@@ -55,13 +53,11 @@ export default function SplashPage() {
     <SceneContainer>
       <div className="flex-1 flex flex-col items-center justify-center p-6 relative">
         
-        {/* Background Decorative Tech Elements */}
         <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
           <div className="w-[800px] h-[800px] border border-primary/20 rounded-full animate-spin [animation-duration:60s]" />
           <div className="absolute w-[600px] h-[600px] border border-secondary/10 rounded-full animate-reverse-spin [animation-duration:40s]" />
         </div>
 
-        {/* Center Identity HUD */}
         <div className="relative flex flex-col items-center gap-12 z-10">
           <div className="relative group">
             <div className="absolute -inset-4 bg-primary/10 blur-2xl rounded-full animate-pulse" />
@@ -73,7 +69,6 @@ export default function SplashPage() {
             </div>
           </div>
 
-          {/* Technical Readout HUD */}
           <div className="w-full max-w-[280px] space-y-6">
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between px-1">
@@ -84,7 +79,6 @@ export default function SplashPage() {
                 <span className="text-[7px] font-technical text-white/20 italic">{Math.floor(progress)}%</span>
               </div>
               
-              {/* Segmented Progress Bar */}
               <div className="flex gap-1 h-1.5 w-full">
                 {[...Array(12)].map((_, i) => {
                   const threshold = (i / 12) * 100;
@@ -104,7 +98,6 @@ export default function SplashPage() {
               </div>
             </div>
 
-            {/* Sub-System Icons Status */}
             <div className="grid grid-cols-4 gap-4 px-2">
               {[
                 { icon: Globe, label: 'NET', active: progress > 20 },
@@ -129,7 +122,6 @@ export default function SplashPage() {
           </div>
         </div>
 
-        {/* Global Footer Credits */}
         <div className="absolute bottom-12 w-full text-center px-8">
            <div className="flex flex-col items-center gap-3">
               <div className="h-px w-24 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
