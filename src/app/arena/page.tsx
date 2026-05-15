@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useCallback, useRef, Suspense } from "react";
@@ -132,11 +133,11 @@ function ArenaContent() {
 
   if (loading && questions.length <= currentQuestionIndex) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-8 gap-8">
-        <div className="w-16 h-16 border-t-2 border-primary animate-spin relative">
-           <div className="absolute inset-4 bg-primary/20 animate-pulse" />
+      <div className="flex-1 flex flex-col items-center justify-center p-8 gap-6">
+        <div className="w-12 h-12 border-t-2 border-primary animate-spin relative">
+           <div className="absolute inset-3 bg-primary/20 animate-pulse" />
         </div>
-        <p className="text-[11px] font-black uppercase tracking-[0.5em] text-primary animate-pulse italic">SYNCING_SESSION_DATA...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary animate-pulse italic">SYNCING_DATA...</p>
       </div>
     );
   }
@@ -144,75 +145,74 @@ function ArenaContent() {
   const currentQ = questions[currentQuestionIndex];
 
   return (
-    <div className="flex-1 flex flex-col p-4 lg:p-12 w-full max-w-6xl mx-auto gap-8 overflow-y-auto no-scrollbar pb-32">
+    <div className="flex-1 flex flex-col p-4 lg:p-8 w-full max-w-5xl mx-auto gap-6 overflow-y-auto no-scrollbar pb-32">
       
-      {/* Tactical Header */}
-      <div className="flex items-center justify-between p-4 bg-black/60 border border-white/10 relative">
+      {/* Tactical Header - Refined Size */}
+      <div className="flex items-center justify-between p-3 bg-black/60 border border-white/10 relative">
         <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
-        <Link href="/play" className="p-2 hover:bg-white/5 transition-all">
+        <Link href="/play" className="p-1.5 hover:bg-white/5 transition-all">
           <ChevronLeft className="w-5 h-5 text-white/30" />
         </Link>
         <div className="flex flex-col items-center">
-          <span className="text-[9px] font-black uppercase tracking-[0.5em] text-white/20 mb-1">PROTO_STAGE</span>
-          <span className="text-sm font-black text-white italic">
-            0{currentQuestionIndex + 1} // 0{QUESTION_LIMIT}
+          <span className="text-[8px] font-black uppercase tracking-[0.3em] text-white/20 mb-0.5">PROTOCOL</span>
+          <span className="text-xs font-black text-white italic">
+            0{currentQuestionIndex + 1} / 0{QUESTION_LIMIT}
           </span>
         </div>
         <div className={cn(
-          "flex items-center gap-3 px-5 py-2 border transition-all duration-300 font-black italic",
+          "flex items-center gap-2 px-4 py-1.5 border transition-all duration-300 font-black italic",
           timeLeft < 4 ? "border-destructive text-destructive bg-destructive/10 animate-pulse" : "border-primary/40 text-primary bg-primary/5"
         )}>
-          <Clock className="w-4 h-4" />
-          <span className="text-base tracking-tighter">{timeLeft}S</span>
+          <Clock className="w-3.5 h-3.5" />
+          <span className="text-sm tracking-tighter">{timeLeft}S</span>
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col gap-6">
-        {/* Kinetic Arena Area */}
-        <div className="flex-1 flex flex-col items-center justify-center text-center p-10 lg:p-24 border border-white/5 bg-black/40 relative overflow-hidden group min-h-[450px]">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/5 blur-[120px] pointer-events-none" />
-          <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary via-white/5 to-transparent" />
+      <div className="flex-1 flex flex-col gap-5">
+        {/* Kinetic Arena Area - Refined Text Sizes */}
+        <div className="flex-1 flex flex-col items-center justify-center text-center p-8 lg:p-16 border border-white/5 bg-black/40 relative overflow-hidden group min-h-[350px] lg:min-h-[420px]">
+          <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-primary/5 blur-[100px] pointer-events-none" />
           
-          <div className="flex items-center gap-3 px-4 py-1.5 border border-primary/30 bg-primary/5 mb-10">
-            <Target className="w-4 h-4 text-primary" />
-            <span className="text-[10px] font-black text-primary uppercase tracking-[0.4em] italic">{currentQ.category}</span>
+          <div className="flex items-center gap-2 px-3 py-1 border border-primary/20 bg-primary/5 mb-8">
+            <Target className="w-3.5 h-3.5 text-primary" />
+            <span className="text-[9px] font-black text-primary uppercase tracking-[0.3em] italic">{currentQ.category}</span>
           </div>
           
-          <div className="max-w-4xl">
+          <div className="max-w-3xl">
             {currentQ.type === 'word-scramble' ? (
-              <div className="space-y-10">
-                <p className="text-[11px] text-white/30 font-black uppercase tracking-[0.6em] italic">UNSCRAMBLE_INPUT:</p>
-                <span className="text-6xl lg:text-9xl font-black text-white tracking-[0.2em] block italic drop-shadow-[0_0_40px_rgba(255,102,0,0.2)]">{currentQ.scrambled}</span>
+              <div className="space-y-6">
+                <p className="text-[9px] text-white/30 font-black uppercase tracking-[0.4em] italic">UNSCRAMBLE:</p>
+                <span className="text-5xl lg:text-8xl font-black text-white tracking-[0.15em] block italic drop-shadow-md">{currentQ.scrambled}</span>
               </div>
             ) : currentQ.type === 'missing-letters' ? (
-              <div className="space-y-10">
-                <p className="text-[11px] text-white/30 font-black uppercase tracking-[0.6em] italic">COMPLETE_PATTERN:</p>
-                <span className="text-6xl lg:text-9xl font-black text-white tracking-[0.2em] block italic drop-shadow-[0_0_40px_rgba(255,102,0,0.2)]">{currentQ.display}</span>
+              <div className="space-y-6">
+                <p className="text-[9px] text-white/30 font-black uppercase tracking-[0.4em] italic">COMPLETE:</p>
+                <span className="text-5xl lg:text-8xl font-black text-white tracking-[0.15em] block italic drop-shadow-md">{currentQ.display}</span>
               </div>
             ) : currentQ.type === 'emoji-clue' ? (
-              <div className="space-y-10">
-                <p className="text-[11px] text-white/30 font-black uppercase tracking-[0.6em] italic">DECODE_SYMBOLISM:</p>
-                <span className="text-8xl lg:text-[12rem] block leading-none">{currentQ.question}</span>
+              <div className="space-y-6">
+                <p className="text-[9px] text-white/30 font-black uppercase tracking-[0.4em] italic">DECODE:</p>
+                <span className="text-7xl lg:text-9xl block leading-none">{currentQ.question}</span>
               </div>
             ) : (
-              <h2 className="text-3xl lg:text-7xl font-black tracking-tighter leading-[0.9] italic text-white uppercase max-w-5xl mx-auto">
+              <h2 className="text-2xl lg:text-6xl font-black tracking-tighter leading-[1] italic text-white uppercase max-w-3xl mx-auto">
                 {currentQ.question}
               </h2>
             )}
           </div>
         </div>
 
-        {/* Dynamic Action Console */}
-        <div className="flex flex-col gap-6">
+        {/* Dynamic Action Console - Refined Spacing */}
+        <div className="flex flex-col gap-4">
           {explanation && (
-            <div className="p-6 bg-black/60 border-l-4 border-primary rounded-none flex items-start gap-5 animate-in slide-in-from-left-4 duration-500">
-              <Zap className="w-6 h-6 text-primary shrink-0 mt-1" />
-              <p className="text-sm lg:text-base text-white/60 leading-relaxed font-black italic uppercase tracking-tight">{explanation}</p>
+            <div className="p-4 bg-black/60 border-l-3 border-primary flex items-start gap-4 animate-in slide-in-from-left-4">
+              <Zap className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+              <p className="text-xs lg:text-sm text-white/70 leading-relaxed font-black italic uppercase tracking-tight">{explanation}</p>
             </div>
           )}
 
           {['multiple-choice', 'true-false', 'odd-one-out', 'fact-check'].includes(currentQ.type) ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pb-8">
               {currentQ.options?.map((option, i) => {
                 const isSelected = selectedAnswer === option;
                 const isCorrectOption = isSelected && isCorrect === true;
@@ -225,40 +225,39 @@ function ArenaContent() {
                     onClick={() => handleAnswer(option)}
                     disabled={isCorrect !== null}
                     className={cn(
-                      "p-8 text-left border transition-all font-black text-xl italic uppercase tracking-tighter relative flex items-center justify-between group",
+                      "p-5 lg:p-7 text-left border transition-all font-black text-lg italic uppercase tracking-tighter relative flex items-center justify-between group",
                       !isSelected && !showTruth && "border-white/5 bg-white/5 hover:border-primary",
-                      isCorrectOption && "border-primary bg-primary/10 text-primary shadow-[0_0_40px_rgba(255,102,0,0.15)]",
+                      isCorrectOption && "border-primary bg-primary/10 text-primary shadow-[0_0_20px_rgba(16,185,129,0.1)]",
                       isWrongOption && "border-destructive bg-destructive/10 text-destructive",
                       showTruth && !isSelected && "border-primary/40 bg-black text-primary/60"
                     )}
                   >
-                    <span className="truncate pr-6">{option}</span>
-                    {isSelected && isCorrect === true && <CheckCircle2 className="w-6 h-6" />}
-                    {isSelected && isCorrect === false && <XCircle className="w-6 h-6" />}
+                    <span className="truncate pr-4">{option}</span>
+                    {isSelected && isCorrect === true && <CheckCircle2 className="w-5 h-5" />}
+                    {isSelected && isCorrect === false && <XCircle className="w-5 h-5" />}
                   </button>
                 );
               })}
             </div>
           ) : (
-            <div className="flex flex-col gap-4 pb-12">
+            <div className="flex flex-col gap-3 pb-8">
               <div className="relative group">
                 <Input 
                   value={wordInput}
                   onChange={(e) => setWordInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleAnswer(wordInput)}
                   disabled={isCorrect !== null}
-                  placeholder="ENTER_DATA_STRING..."
-                  className="h-24 text-4xl lg:text-6xl font-black text-center rounded-none border-white/10 bg-black/40 focus:border-primary transition-all text-white italic placeholder:text-white/10"
+                  placeholder="ENTER_DATA..."
+                  className="h-16 lg:h-20 text-3xl lg:text-5xl font-black text-center rounded-none border-white/10 bg-black/40 focus:border-primary text-white italic placeholder:text-white/5"
                   autoFocus
                 />
-                <div className="absolute bottom-0 left-0 h-1 bg-primary/20 w-full" />
               </div>
               <Button 
                 onClick={() => handleAnswer(wordInput)}
                 disabled={!wordInput || isCorrect !== null}
-                className="h-20 rounded-none text-lg font-black uppercase italic tracking-[0.4em] bg-primary text-black hover:bg-white transition-all shadow-2xl"
+                className="h-14 lg:h-16 rounded-none text-base font-black uppercase italic tracking-[0.2em] bg-primary text-black hover:bg-white transition-all shadow-xl"
               >
-                EXECUTE_COMMAND <Send className="w-5 h-5 ml-3" />
+                EXECUTE <Send className="w-4 h-4 ml-2" />
               </Button>
             </div>
           )}

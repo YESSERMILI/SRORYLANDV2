@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -13,24 +14,24 @@ import {
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { id: 'home', icon: Home, label: 'CMD_HUB', href: '/home' },
+  { id: 'home', icon: Home, label: 'HUB', href: '/home' },
   { id: 'play', icon: PlayCircle, label: 'ARENA', href: '/play' },
   { id: 'events', icon: Target, label: 'CIRCUIT', href: '/events' },
   { id: 'leaderboards', icon: Trophy, label: 'RANKS', href: '/leaderboards' },
   { id: 'rewards', icon: Gift, label: 'VAULT', href: '/rewards' },
-  { id: 'profile', icon: User, label: 'USER_ID', href: '/profile' },
+  { id: 'profile', icon: User, label: 'ID', href: '/profile' },
 ];
 
 export function NavBar() {
   const pathname = usePathname();
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 lg:bottom-auto lg:top-0 lg:left-0 lg:h-full z-[100] p-4 lg:p-6 pointer-events-none flex items-center justify-center lg:justify-start">
+    <div className="fixed bottom-0 left-0 right-0 lg:bottom-auto lg:top-0 lg:left-0 lg:h-full z-[100] p-3 lg:p-6 pointer-events-none flex items-center justify-center lg:justify-start">
       <nav className={cn(
-        "pointer-events-auto flex items-center justify-between gap-2 p-2 shadow-2xl transition-all duration-500 backdrop-blur-xl",
+        "pointer-events-auto flex items-center justify-between gap-1.5 p-1.5 shadow-2xl transition-all duration-500 backdrop-blur-xl",
         "bg-black border border-white/10",
-        "w-full max-w-[95vw] rounded-2xl h-18",
-        "lg:flex-col lg:w-20 lg:h-[90vh] lg:max-w-none lg:rounded-3xl lg:py-10 lg:px-2 lg:ml-2"
+        "w-full max-w-[98vw] rounded-xl h-16",
+        "lg:flex-col lg:w-16 lg:h-[85vh] lg:max-w-none lg:rounded-2xl lg:py-8 lg:px-1.5 lg:ml-1"
       )}>
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
@@ -45,19 +46,19 @@ export function NavBar() {
               )}
             >
               <div className={cn(
-                "w-12 h-12 lg:w-16 lg:h-16 rounded-xl transition-all duration-300 flex items-center justify-center relative",
-                isActive && "bg-primary/10 border border-primary/40 shadow-[0_0_25px_rgba(16,185,129,0.15)]"
+                "w-10 h-10 lg:w-12 lg:h-12 rounded-lg transition-all duration-300 flex items-center justify-center relative",
+                isActive && "bg-primary/10 border border-primary/40 shadow-[0_0_15px_rgba(16,185,129,0.1)]"
               )}>
-                <Icon className={cn("w-6 h-6", isActive ? "stroke-[2.5px]" : "stroke-[1.5px]")} />
+                <Icon className={cn("w-5 h-5", isActive ? "stroke-[2.5px]" : "stroke-[1.5px]")} />
                 
                 {isActive && (
-                  <div className="absolute bottom-1.5 lg:bottom-auto lg:-right-1 w-1 h-4 bg-primary rounded-full shadow-[0_0_15px_rgba(16,185,129,1)]" />
+                  <div className="absolute bottom-1 lg:bottom-auto lg:-right-1 w-0.5 h-3 bg-primary rounded-full shadow-[0_0_10px_rgba(16,185,129,1)]" />
                 )}
               </div>
 
               {/* Desktop Tooltip */}
               <span className={cn(
-                "absolute left-28 hidden lg:block px-4 py-2 rounded-lg bg-black border border-primary/40 text-[10px] font-black uppercase tracking-[0.3em] text-primary opacity-0 -translate-x-4 pointer-events-none transition-all group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap z-50 shadow-2xl"
+                "absolute left-20 hidden lg:block px-3 py-1.5 rounded-md bg-black border border-primary/40 text-[9px] font-black uppercase tracking-[0.2em] text-primary opacity-0 -translate-x-2 pointer-events-none transition-all group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap z-50 shadow-xl"
               )}>
                 {item.label}
               </span>
