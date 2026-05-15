@@ -1,7 +1,7 @@
 'use server';
 /**
- * @fileOverview This file defines a Genkit flow for generating adaptive quiz questions with multiple formats.
- * Supports: multiple-choice, word-scramble, missing-letters, true-false, and odd-one-out.
+ * @fileOverview This file defines a Genkit flow for generating diverse quiz questions.
+ * Supports: multiple-choice, word-scramble, missing-letters, true-false, odd-one-out, emoji-clue, and fact-check.
  */
 
 import {ai} from '@/ai/genkit';
@@ -21,34 +21,26 @@ const FALLBACK_QUESTIONS: AdaptiveQuizQuestionGenerationOutput[] = [
     options: ["True", "False"],
     correctAnswer: "False",
     category: "History"
-  },
-  {
-    type: "odd-one-out",
-    question: "Which of these is not a primary color?",
-    options: ["Red", "Blue", "Green", "Yellow"],
-    correctAnswer: "Green",
-    category: "Art"
   }
 ];
 
 // Input Schema
 const AdaptiveQuizQuestionGenerationInputSchema = z.object({
-  topicsStruggled: z.array(z.string()).describe('Topics where the user has struggled recently.').default([]),
-  difficultyLevel: z.enum(['easy', 'medium', 'hard', 'expert']).describe('The desired difficulty level.').default('medium'),
-  previousQuestions: z.array(z.string()).describe('A list of previous questions asked.').default([]),
+  difficultyLevel: z.enum(['easy', 'medium', 'hard']).default('medium'),
+  previousQuestions: z.array(z.string()).default([]),
   mode: z.enum(['casual', 'tournament', 'ranked', 'duel']).default('casual'),
 });
 export type AdaptiveQuizQuestionGenerationInput = z.infer<typeof AdaptiveQuizQuestionGenerationInputSchema>;
 
 // Output Schema
 const AdaptiveQuizQuestionGenerationOutputSchema = z.object({
-  type: z.enum(['multiple-choice', 'word-scramble', 'missing-letters', 'true-false', 'odd-one-out']).describe('The type of quiz question.'),
+  type: z.enum(['multiple-choice', 'word-scramble', 'missing-letters', 'true-false', 'odd-one-out', 'emoji-clue', 'fact-check']).describe('The type of quiz question.'),
   question: z.string().describe('The generated quiz question or prompt.'),
-  options: z.array(z.string()).optional().describe('Answer options (exactly 4 for multiple-choice and odd-one-out, exactly 2 for true-false).'),
+  options: z.array(z.string()).optional().describe('Answer options if applicable.'),
   scrambled: z.string().optional().describe('Scrambled string for word-scramble.'),
-  display: z.string().optional().describe('Display string with underscores for missing-letters.'),
-  correctAnswer: z.string().describe('The correct full answer.'),
-  category: z.string().describe('The category of the generated question.'),
+  display: z.string().optional().describe('Display string with blanks for missing-letters.'),
+  correctAnswer: z.string().describe('The correct answer.'),
+  category: z.string().describe('The category of the question.'),
 });
 export type AdaptiveQuizQuestionGenerationOutput = z.infer<typeof AdaptiveQuizQuestionGenerationOutputSchema>;
 
@@ -59,37 +51,32 @@ export async function adaptiveQuizQuestionGeneration(
   try {
     return await adaptiveQuizQuestionGenerationFlow(input);
   } catch (error: any) {
-    console.error("AI Generation failed, using fallback:", error.message);
-    const availableFallbacks = FALLBACK_QUESTIONS.filter(q => !input.previousQuestions.includes(q.question));
-    return availableFallbacks.length > 0 
-      ? availableFallbacks[Math.floor(Math.random() * availableFallbacks.length)]
-      : FALLBACK_QUESTIONS[0];
+    console.error("AI Generation failed:", error.message);
+    return FALLBACK_QUESTIONS[0];
   }
 }
 
-// Define the prompt
 const adaptiveQuizPrompt = ai.definePrompt({
   name: 'adaptiveQuizPrompt',
   input: {schema: AdaptiveQuizQuestionGenerationInputSchema},
   output: {schema: AdaptiveQuizQuestionGenerationOutputSchema},
-  prompt: `You are an expert quiz master. Generate a high-quality quiz question for a general audience.
+  prompt: `You are a friendly quiz master. Create an engaging and easy-to-understand question.
   
   Format options:
-  1. multiple-choice: A question with exactly 4 distinct options.
-  2. word-scramble: A prompt like "Unscramble this famous city" + a scrambled version + the correct answer.
-  3. missing-letters: A well-known word or short phrase with 2-4 letters replaced by underscores (e.g., "P_R_S") + the full correct word.
-  4. true-false: A statement that is either True or False. Options must be ["True", "False"].
-  5. odd-one-out: A question asking which item doesn't belong among 4 options, with an explanation.
+  1. multiple-choice: Question with 4 options.
+  2. word-scramble: A common word scrambled (set scrambled field).
+  3. missing-letters: A word with 1-3 letters missing (set display field like 'P_R_S').
+  4. true-false: A statement with options ["True", "False"].
+  5. odd-one-out: 4 items where 1 doesn't belong.
+  6. emoji-clue: Use 2-4 emojis to represent a movie, place, or thing.
+  7. fact-check: A "Fact or Fiction" style statement. Options: ["Fact", "Fiction"].
 
   Difficulty: {{{difficultyLevel}}}
-  Mode: {{{mode}}}
-  
-  Previous Questions (Avoid): {{#each previousQuestions}}- {{{this}}}{{/each}}
+  Avoid: {{#each previousQuestions}}- {{{this}}}{{/each}}
 
-  Use categories like Movies, Geography, Food, History, Science, or Pop Culture. Keep it fun and accessible!`,
+  Make categories fun like Animals, Movies, Food, Geography, or Everyday Life.`,
 });
 
-// Define the Genkit Flow
 const adaptiveQuizQuestionGenerationFlow = ai.defineFlow(
   {
     name: 'adaptiveQuizQuestionGenerationFlow',
@@ -98,7 +85,7 @@ const adaptiveQuizQuestionGenerationFlow = ai.defineFlow(
   },
   async (input) => {
     const {output} = await adaptiveQuizPrompt(input);
-    if (!output) throw new Error('Failed to generate quiz question.');
+    if (!output) throw new Error('Failed to generate question.');
     return output;
   }
 );
