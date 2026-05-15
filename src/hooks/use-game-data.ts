@@ -4,6 +4,12 @@ import { useState, useEffect } from 'react';
 
 export type UserRank = 'Bronze' | 'Silver' | 'Gold' | 'Platinum' | 'Diamond' | 'Master' | 'Legend';
 
+export interface TournamentEntry {
+  tournamentId: number;
+  bestScore: number;
+  completed: boolean;
+}
+
 export interface GameData {
   username: string;
   avatar: string;
@@ -18,6 +24,7 @@ export interface GameData {
   passLevel: number;
   passXp: number;
   clan: string | null;
+  tournaments: TournamentEntry[];
   inventory: {
     boxes: number;
     vouchers: number;
@@ -31,7 +38,7 @@ export interface GameData {
 }
 
 const DEFAULT_DATA: GameData = {
-  username: "OPERATOR",
+  username: "Player",
   avatar: "https://picsum.photos/seed/12/200/200",
   level: 1,
   xp: 0,
@@ -43,7 +50,8 @@ const DEFAULT_DATA: GameData = {
   isNewUser: true,
   passLevel: 1,
   passXp: 150,
-  clan: "Sector_Void",
+  clan: "Alpha Team",
+  tournaments: [],
   inventory: {
     boxes: 1,
     vouchers: 0
@@ -64,10 +72,18 @@ export function useGameData() {
     try {
       const saved = localStorage.getItem('iq_stealth_v1_data');
       if (saved) {
-        setData(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        // Migrate/Merge logic
+        setData({
+          ...DEFAULT_DATA,
+          ...parsed,
+          inventory: { ...DEFAULT_DATA.inventory, ...parsed.inventory },
+          stats: { ...DEFAULT_DATA.stats, ...parsed.stats },
+          tournaments: parsed.tournaments || []
+        });
       }
     } catch (e) {
-      console.warn("Failed to load command data", e);
+      console.warn("Failed to load game data", e);
     }
     setIsLoaded(true);
   }, []);
@@ -117,6 +133,31 @@ export function useGameData() {
     save(updated);
   };
 
+  const recordTournamentScore = (tournamentId: number, score: number) => {
+    const existing = data.tournaments.find(t => t.tournamentId === tournamentId);
+    let newTournaments;
+    
+    if (existing) {
+      newTournaments = data.tournaments.map(t => 
+        t.tournamentId === tournamentId 
+          ? { ...t, bestScore: Math.max(t.bestScore, score), completed: true } 
+          : t
+      );
+    } else {
+      newTournaments = [...data.tournaments, { tournamentId, bestScore: score, completed: true }];
+    }
+    
+    updateData({ tournaments: newTournaments });
+  };
+
+  const useTickets = (amount: number) => {
+    if (data.tickets >= amount) {
+      updateData({ tickets: data.tickets - amount });
+      return true;
+    }
+    return false;
+  };
+
   const useEnergy = (amount: number) => {
     if (data.energy >= amount) {
       updateData({ energy: data.energy - amount });
@@ -138,5 +179,5 @@ export function useGameData() {
     return null;
   };
 
-  return { data, updateData, addRewards, useEnergy, openBox, isLoaded };
+  return { data, updateData, addRewards, useEnergy, useTickets, recordTournamentScore, openBox, isLoaded };
 }
