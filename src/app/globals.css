@@ -4,25 +4,26 @@
 
 @layer base {
   :root {
-    --background: 224 71% 4%;
-    --foreground: 213 31% 91%;
-    --card: 224 71% 4%;
-    --card-foreground: 213 31% 91%;
-    --popover: 224 71% 4%;
-    --popover-foreground: 213 31% 91%;
-    --primary: 221 83% 53%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 263 70% 50%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 223 47% 11%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 47 95% 50%;
-    --accent-foreground: 224 71% 4%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 216 34% 17%;
-    --input: 216 34% 17%;
-    --ring: 221 83% 53%;
+    /* Tactical Emerald Palette */
+    --background: 160 50% 3%;
+    --foreground: 160 10% 95%;
+    --card: 160 50% 4%;
+    --card-foreground: 160 10% 95%;
+    --popover: 160 50% 4%;
+    --popover-foreground: 160 10% 95%;
+    --primary: 142 72% 50%;
+    --primary-foreground: 160 10% 5%;
+    --secondary: 160 84% 39%;
+    --secondary-foreground: 160 10% 98%;
+    --muted: 160 30% 12%;
+    --muted-foreground: 160 10% 65%;
+    --accent: 142 72% 50%;
+    --accent-foreground: 160 50% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 160 10% 98%;
+    --border: 160 30% 15%;
+    --input: 160 30% 15%;
+    --ring: 142 72% 50%;
     --radius: 1rem;
   }
 }
@@ -71,4 +72,9 @@
 
 .animate-float {
   animation: float 3s ease-in-out infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }

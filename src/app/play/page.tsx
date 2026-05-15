@@ -13,15 +13,15 @@ import { cn } from "@/lib/utils";
 const MODES = [
   {
     id: 'ranked',
-    title: 'Ranked Challenge',
-    desc: 'Compete for global ranking and rewards.',
+    title: 'Ranked Match',
+    desc: 'Compete for global ranking and high rewards.',
     icon: ShieldCheck,
     cost: 2,
     color: 'primary',
     category: 'Competitive'
   },
   {
-    id: 'sim',
+    id: 'casual',
     title: 'Casual Practice',
     desc: 'Learn at your own pace with no energy cost.',
     icon: Brain,
@@ -31,11 +31,11 @@ const MODES = [
   },
   {
     id: 'event',
-    title: 'Grand Tournament',
-    desc: 'Special events with premium prize pools.',
+    title: 'Pro Tournament',
+    desc: 'Elite events with specialized prize pools.',
     icon: Trophy,
     cost: 5,
-    color: 'yellow-500',
+    color: 'amber-500',
     category: 'Featured'
   }
 ];
@@ -66,12 +66,12 @@ export default function PlayPage() {
     <SceneContainer>
       <div className="flex-1 flex flex-col pb-28 lg:pb-0 lg:pl-28 w-full min-h-screen">
         <header className="p-6 lg:p-10 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-xl z-20 border-b border-white/5 w-full max-w-7xl mx-auto">
-          <Link href="/home" className="w-12 h-12 glass-panel rounded-2xl flex items-center justify-center hover:bg-white/10">
+          <Link href="/home" className="w-12 h-12 glass-panel rounded-2xl flex items-center justify-center hover:bg-white/10 transition-all">
             <ChevronLeft className="w-6 h-6" />
           </Link>
-          <div className="flex flex-col items-center">
-            <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight">Quiz Hub</h1>
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Select your game mode</p>
+          <div className="flex flex-col items-center text-center">
+            <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight italic uppercase">Quiz Hub</h1>
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Select your session type</p>
           </div>
           <div className="glass-panel px-4 py-2 rounded-2xl flex items-center gap-3">
             <Zap className="w-4 h-4 text-primary" />
@@ -91,9 +91,9 @@ export default function PlayPage() {
                 <ShieldCheck className="w-full h-full text-primary" />
               </div>
               <div className="space-y-2">
-                <span className="text-xs font-bold text-primary uppercase tracking-widest">Featured Game Mode</span>
-                <h3 className="text-4xl lg:text-5xl font-extrabold tracking-tight">RANKED MATCH</h3>
-                <p className="text-sm text-muted-foreground max-w-md mx-auto">Climb the global leaderboards and prove your knowledge mastery.</p>
+                <span className="text-xs font-bold text-primary uppercase tracking-widest">Featured Session</span>
+                <h3 className="text-4xl lg:text-5xl font-extrabold tracking-tight italic uppercase">RANKED MATCH</h3>
+                <p className="text-sm text-muted-foreground max-w-md mx-auto">Climb the global standings and prove your tactical mastery.</p>
               </div>
             </div>
           </div>
@@ -107,11 +107,11 @@ export default function PlayPage() {
                  className="glass-panel p-10 flex items-center gap-8 group cursor-pointer hover:border-white/20 rounded-[2.5rem] bg-white/[0.01]"
                >
                   <div className="w-24 h-24 glass-panel rounded-3xl flex items-center justify-center shrink-0 border border-white/10 group-hover:border-primary/30 p-6 shadow-inner transition-all">
-                     <mode.icon className={cn("w-full h-full text-muted-foreground group-hover:text-primary transition-colors duration-500", mode.color.includes('yellow') && 'group-hover:text-yellow-500')} />
+                     <mode.icon className={cn("w-full h-full text-muted-foreground group-hover:text-primary transition-colors duration-500", mode.id === 'event' && 'group-hover:text-amber-500')} />
                   </div>
                   <div className="space-y-1.5 flex-1">
                      <span className="text-[10px] font-bold text-primary uppercase tracking-wider">{mode.category}</span>
-                     <h3 className="text-2xl font-bold">{mode.title}</h3>
+                     <h3 className="text-2xl font-bold italic uppercase">{mode.title}</h3>
                      <p className="text-xs text-muted-foreground leading-relaxed">{mode.desc}</p>
                   </div>
                </div>
@@ -122,10 +122,10 @@ export default function PlayPage() {
 
       {/* Matchmaking Dialog */}
       <Dialog open={isSearching}>
-        <DialogContent className="max-w-md glass-panel p-16 rounded-[3rem] border-primary/20 outline-none flex flex-col items-center">
+        <DialogContent className="max-w-md glass-panel p-16 rounded-[3rem] border-primary/20 outline-none flex flex-col items-center bg-black/95">
           <DialogHeader className="sr-only">
-            <DialogTitle>Connecting to Hub</DialogTitle>
-            <DialogDescription>Please wait while we set up your quiz environment.</DialogDescription>
+            <DialogTitle>Establishing Link</DialogTitle>
+            <DialogDescription>Connecting to the global quiz environment.</DialogDescription>
           </DialogHeader>
           <div className="flex flex-col items-center text-center gap-10 py-4 w-full">
              <div className="relative">
@@ -137,8 +137,8 @@ export default function PlayPage() {
                 </div>
              </div>
              <div className="space-y-3">
-                <h2 className="text-3xl font-extrabold tracking-tight">Connecting...</h2>
-                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Initializing Quiz Protocol</p>
+                <h2 className="text-3xl font-extrabold tracking-tight italic uppercase">Connecting...</h2>
+                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Initializing Session Protocol</p>
              </div>
           </div>
         </DialogContent>
@@ -146,19 +146,18 @@ export default function PlayPage() {
 
       {/* Confirmation Dialog */}
       <Dialog open={showConfirm} onOpenChange={setShowConfirm}>
-        <DialogContent className="max-w-md glass-panel p-12 rounded-[2.5rem] outline-none">
+        <DialogContent className="max-w-md glass-panel p-12 rounded-[2.5rem] outline-none bg-black/95 border-white/10">
            <DialogHeader>
-              <DialogTitle className="text-lg font-bold text-center mb-10 tracking-tight">Game Confirmation</DialogTitle>
-              <DialogDescription className="sr-only">Confirm to start this match.</DialogDescription>
+              <DialogTitle className="text-lg font-bold text-center mb-10 tracking-tight italic uppercase">Session Authorization</DialogTitle>
            </DialogHeader>
            <div className="space-y-12 text-center">
               <div className="flex flex-col items-center gap-8">
-                 <div className="w-24 h-24 glass-panel rounded-[2rem] flex items-center justify-center border-primary/20 overflow-hidden bg-card">
+                 <div className="w-24 h-24 glass-panel rounded-[2rem] flex items-center justify-center border-primary/20 overflow-hidden bg-black/40">
                     <selectedMode.icon className="w-12 h-12 text-primary" />
                  </div>
                  <div className="space-y-3">
-                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Energy Cost</p>
-                    <div className="flex items-center justify-center gap-4 text-5xl font-extrabold">
+                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Entry Requirement</p>
+                    <div className="flex items-center justify-center gap-4 text-5xl font-extrabold italic">
                        {selectedMode.cost > 0 ? (
                          <>
                           <Zap className="w-8 h-8 text-primary fill-primary" /> {selectedMode.cost}
@@ -173,18 +172,18 @@ export default function PlayPage() {
               {selectedMode.cost > data.energy && (
                  <div className="flex items-center gap-4 p-5 bg-destructive/10 border border-destructive/20 rounded-2xl">
                     <AlertTriangle className="w-6 h-6 text-destructive shrink-0" />
-                    <span className="text-xs font-bold text-destructive text-left leading-tight">Insufficient energy to start this match.</span>
+                    <span className="text-xs font-bold text-destructive text-left leading-tight">Insufficient energy to authorize session.</span>
                  </div>
               )}
 
               <div className="grid grid-cols-2 gap-4">
-                 <button className="h-14 bg-white/5 hover:bg-white/10 rounded-2xl text-sm font-bold transition-all" onClick={() => setShowConfirm(false)}>Cancel</button>
+                 <button className="h-14 bg-white/5 hover:bg-white/10 rounded-2xl text-sm font-bold transition-all uppercase italic" onClick={() => setShowConfirm(false)}>Cancel</button>
                  <button 
-                  className="h-14 bg-primary text-white rounded-2xl text-sm font-bold transition-all disabled:opacity-30" 
+                  className="h-14 bg-primary text-black rounded-2xl text-sm font-bold transition-all disabled:opacity-30 uppercase italic" 
                   onClick={startMatch} 
                   disabled={selectedMode.cost > data.energy}
                 >
-                  Start Quiz
+                  Confirm Entry
                 </button>
               </div>
            </div>

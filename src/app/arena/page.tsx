@@ -134,7 +134,7 @@ function ArenaContent() {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-8 gap-4">
         <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm font-medium text-muted-foreground">Preparing question...</p>
+        <p className="text-technical text-[10px]">Processing_Question...</p>
       </div>
     );
   }
@@ -145,45 +145,45 @@ function ArenaContent() {
     <div className="flex-1 flex flex-col p-4 lg:p-10 w-full max-w-4xl mx-auto gap-6">
       
       {/* Header */}
-      <div className="flex items-center justify-between p-4 glass-panel rounded-2xl">
-        <Link href="/play" className="p-2 hover:bg-muted rounded-xl transition-colors">
+      <div className="flex items-center justify-between p-4 glass-panel rounded-2xl border-white/5">
+        <Link href="/play" className="p-2 hover:bg-white/5 rounded-xl transition-colors">
           <ChevronLeft className="w-5 h-5" />
         </Link>
         <div className="flex flex-col items-center">
-          <span className="text-[10px] font-bold uppercase text-muted-foreground">Question {currentQuestionIndex + 1} / {QUESTION_LIMIT}</span>
-          <span className="text-sm font-bold capitalize">{mode} Mode</span>
+          <span className="text-technical text-[8px] opacity-40">Progress // {currentQuestionIndex + 1} of {QUESTION_LIMIT}</span>
+          <span className="text-sm font-black uppercase italic tracking-widest">{mode} MODE</span>
         </div>
         <div className={cn(
-          "flex items-center gap-2 px-3 py-1 rounded-lg font-bold",
+          "flex items-center gap-2 px-3 py-1 rounded-lg font-black italic",
           timeLeft < 5 ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"
         )}>
           <Clock className="w-4 h-4" />
-          <span>{timeLeft}s</span>
+          <span>{timeLeft}S</span>
         </div>
       </div>
 
       <div className="flex-1 flex flex-col gap-6">
         {/* Question Area */}
-        <div className="flex-1 flex flex-col items-center justify-center text-center p-8 lg:p-16 glass-panel rounded-3xl relative overflow-hidden bg-gradient-to-b from-white to-zinc-50/50">
-          <div className="inline-flex px-3 py-1 rounded-full bg-muted text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-6">
+        <div className="flex-1 flex flex-col items-center justify-center text-center p-8 lg:p-16 glass-panel rounded-[3rem] relative overflow-hidden bg-gradient-to-b from-white/[0.02] to-transparent">
+          <div className="text-technical text-[8px] mb-6 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5">
             {currentQ.category}
           </div>
           
-          <h2 className="text-2xl lg:text-3xl font-bold leading-tight max-w-2xl">
+          <h2 className="text-2xl lg:text-4xl font-black italic uppercase tracking-tight max-w-2xl leading-tight">
             {currentQ.type === 'word-scramble' ? (
               <div className="space-y-4">
-                <p className="text-lg text-muted-foreground">Unscramble this word:</p>
-                <span className="text-5xl font-black text-primary tracking-widest uppercase">{currentQ.scrambled}</span>
+                <p className="text-[10px] text-white/40 font-bold uppercase tracking-[0.3em]">Unscramble Sequence:</p>
+                <span className="text-4xl lg:text-6xl font-black text-primary tracking-widest block">{currentQ.scrambled}</span>
               </div>
             ) : currentQ.type === 'missing-letters' ? (
               <div className="space-y-4">
-                <p className="text-lg text-muted-foreground">Fill in the blanks:</p>
-                <span className="text-5xl font-black text-primary tracking-widest">{currentQ.display}</span>
+                <p className="text-[10px] text-white/40 font-bold uppercase tracking-[0.3em]">Fill Data Gap:</p>
+                <span className="text-4xl lg:text-6xl font-black text-primary tracking-widest block">{currentQ.display}</span>
               </div>
             ) : currentQ.type === 'emoji-clue' ? (
               <div className="space-y-4">
-                <p className="text-lg text-muted-foreground">Guess from emojis:</p>
-                <span className="text-6xl">{currentQ.question}</span>
+                <p className="text-[10px] text-white/40 font-bold uppercase tracking-[0.3em]">Decrypt Visuals:</p>
+                <span className="text-6xl lg:text-8xl block">{currentQ.question}</span>
               </div>
             ) : (
               currentQ.question
@@ -194,14 +194,14 @@ function ArenaContent() {
         {/* Answer Area */}
         <div className="grid grid-cols-1 gap-4">
           {explanation && (
-            <div className="p-4 bg-primary/5 border border-primary/10 rounded-2xl flex items-start gap-4 animate-in slide-in-from-bottom-2">
+            <div className="p-5 glass-panel border-primary/20 rounded-2xl flex items-start gap-4 animate-in slide-in-from-bottom-2 bg-primary/5">
               <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-              <p className="text-sm text-muted-foreground leading-relaxed">{explanation}</p>
+              <p className="text-sm text-white/60 leading-relaxed italic">{explanation}</p>
             </div>
           )}
 
           {['multiple-choice', 'true-false', 'odd-one-out', 'fact-check'].includes(currentQ.type) ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pb-8">
               {currentQ.options?.map((option, i) => {
                 const isSelected = selectedAnswer === option;
                 const isCorrectOption = isSelected && isCorrect === true;
@@ -214,11 +214,11 @@ function ArenaContent() {
                     onClick={() => handleAnswer(option)}
                     disabled={isCorrect !== null}
                     className={cn(
-                      "p-5 text-left rounded-2xl border-2 transition-all font-bold text-lg relative flex items-center justify-between",
-                      !isSelected && !showTruth && "border-transparent bg-white shadow-sm hover:border-primary/20",
-                      isCorrectOption && "border-primary bg-primary/5 text-primary",
-                      isWrongOption && "border-destructive bg-destructive/5 text-destructive",
-                      showTruth && !isSelected && "border-primary/40 bg-primary/5 text-primary/60"
+                      "p-6 text-left rounded-2xl border-2 transition-all font-black italic uppercase text-lg relative flex items-center justify-between group",
+                      !isSelected && !showTruth && "border-white/5 bg-black/40 hover:border-primary/40",
+                      isCorrectOption && "border-primary bg-primary/10 text-primary",
+                      isWrongOption && "border-destructive bg-destructive/10 text-destructive",
+                      showTruth && !isSelected && "border-primary/20 bg-primary/5 text-primary/40"
                     )}
                   >
                     <span>{option}</span>
@@ -229,22 +229,22 @@ function ArenaContent() {
               })}
             </div>
           ) : (
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 pb-8">
               <Input 
                 value={wordInput}
                 onChange={(e) => setWordInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAnswer(wordInput)}
                 disabled={isCorrect !== null}
-                placeholder="Type your answer..."
-                className="h-16 text-xl font-bold text-center rounded-2xl border-2 focus:border-primary"
+                placeholder="SUBMIT_RESPONSE..."
+                className="h-20 text-2xl font-black italic uppercase tracking-wider text-center rounded-2xl border-2 border-white/5 bg-black/40 focus:border-primary transition-all"
                 autoFocus
               />
               <Button 
                 onClick={() => handleAnswer(wordInput)}
                 disabled={!wordInput || isCorrect !== null}
-                className="h-16 rounded-2xl text-lg font-bold"
+                className="h-20 rounded-2xl text-lg font-black italic uppercase tracking-widest bg-primary text-black hover:scale-[1.02] transition-all"
               >
-                Submit Answer
+                Execute Command
               </Button>
             </div>
           )}
