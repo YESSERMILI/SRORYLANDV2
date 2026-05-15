@@ -4,22 +4,22 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { useGameData } from "@/hooks/use-game-data";
-import { Terminal, Cpu, ShieldCheck, Globe, Zap } from "lucide-react";
+import { Sparkles, Stars, Moon, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function SplashPage() {
   const router = useRouter();
   const [progress, setProgress] = useState(0);
-  const [bootStatus, setBootStatus] = useState("INITIALIZING_CORE");
+  const [status, setStatus] = useState("Aligning Stars...");
   const { isLoaded, data } = useGameData();
 
   const statuses = [
-    "ENCRYPTING_CHANNEL",
-    "SYNCING_NEURAL_LINK",
-    "ESTABLISHING_GRID_PROTOCOLS",
-    "VALIDATING_OPERATOR_STATUS",
-    "DECRYPTING_VAULT_ACCESS",
-    "READY_FOR_DEPLOYMENT"
+    "Searching Galaxies...",
+    "Igniting Supernova...",
+    "Capturing Photons...",
+    "Calibrating Aura...",
+    "Dreaming Big...",
+    "Welcome to the Cosmos"
   ];
 
   useEffect(() => {
@@ -35,14 +35,14 @@ export default function SplashPage() {
             } else {
               router.push("/home");
             }
-          }, 800);
+          }, 1000);
           return 100;
         }
         
         const statusIndex = Math.floor((prev / 100) * statuses.length);
-        if (statuses[statusIndex]) setBootStatus(statuses[statusIndex]);
+        if (statuses[statusIndex]) setStatus(statuses[statusIndex]);
         
-        return prev + 1.5;
+        return prev + 1.2;
       });
     }, 30);
 
@@ -53,95 +53,45 @@ export default function SplashPage() {
     <SceneContainer>
       <div className="flex-1 flex flex-col items-center justify-center p-6 relative">
         
-        <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
-          <div className="w-[800px] h-[800px] border border-primary/20 rounded-full animate-spin [animation-duration:60s]" />
-          <div className="absolute w-[600px] h-[600px] border border-secondary/10 rounded-full animate-reverse-spin [animation-duration:40s]" />
-        </div>
-
-        <div className="relative flex flex-col items-center gap-12 z-10">
-          <div className="relative group">
-            <div className="absolute -inset-4 bg-primary/10 blur-2xl rounded-full animate-pulse" />
-            <div className="text-6xl font-black font-headline tracking-tighter text-white animate-glitch relative z-10">
-              IQ
-            </div>
-            <div className="text-[10px] font-technical tracking-[0.6em] text-center mt-2 text-primary/60 italic uppercase">
-              Arena
+        <div className="relative flex flex-col items-center gap-16 z-10">
+          <div className="relative">
+            <div className="absolute -inset-10 bg-primary/20 blur-[100px] animate-pulse rounded-full" />
+            <div className="flex flex-col items-center">
+              <div className="w-24 h-24 rounded-[2.5rem] bg-gradient-to-br from-primary to-secondary p-1 rotate-12 animate-float">
+                <div className="w-full h-full bg-background rounded-[2.25rem] flex items-center justify-center">
+                   <Sparkles className="w-12 h-12 text-primary" />
+                </div>
+              </div>
+              <h1 className="text-7xl font-black tracking-tighter mt-8 bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent animate-shimmer">
+                IQ
+              </h1>
+              <span className="text-xs font-bold uppercase tracking-[0.8em] text-white/30 ml-2">Cosmos</span>
             </div>
           </div>
 
-          <div className="w-full max-w-[280px] space-y-6">
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center justify-between px-1">
-                <div className="flex items-center gap-2">
-                  <Terminal className="w-3 h-3 text-primary animate-pulse" />
-                  <span className="text-[7px] font-technical text-primary/40 uppercase tracking-widest">{bootStatus}</span>
-                </div>
-                <span className="text-[7px] font-technical text-white/20 italic">{Math.floor(progress)}%</span>
-              </div>
-              
-              <div className="flex gap-1 h-1.5 w-full">
-                {[...Array(12)].map((_, i) => {
-                  const threshold = (i / 12) * 100;
-                  const isActive = progress > threshold;
-                  return (
-                    <div 
-                      key={i}
-                      className={cn(
-                        "h-full flex-1 transition-all duration-300 rounded-[1px]",
-                        isActive 
-                          ? "bg-primary shadow-[0_0_10px_rgba(167,139,250,0.5)]" 
-                          : "bg-white/5"
-                      )}
-                    />
-                  );
-                })}
-              </div>
+          <div className="w-full max-w-[320px] space-y-8">
+            <div className="flex flex-col items-center gap-4">
+               <p className="text-[10px] font-bold text-primary/60 uppercase tracking-widest animate-pulse">{status}</p>
+               <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden relative">
+                  <div 
+                    className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary transition-all duration-300"
+                    style={{ width: `${progress}%` }}
+                  />
+               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-4 px-2">
-              {[
-                { icon: Globe, label: 'NET', active: progress > 20 },
-                { icon: Cpu, label: 'CORE', active: progress > 45 },
-                { icon: ShieldCheck, label: 'SEC', active: progress > 70 },
-                { icon: Zap, label: 'LINK', active: progress > 90 }
-              ].map((sub, i) => (
-                <div key={i} className="flex flex-col items-center gap-1.5 opacity-60">
-                   <div className={cn(
-                     "w-8 h-8 rounded border flex items-center justify-center transition-all duration-500",
-                     sub.active ? "border-primary/40 bg-primary/5 text-primary" : "border-white/5 text-white/10"
-                   )}>
-                      <sub.icon className={cn("w-3.5 h-3.5", sub.active && "animate-pulse")} />
-                   </div>
-                   <span className={cn(
-                     "text-[6px] font-technical uppercase tracking-widest",
-                     sub.active ? "text-primary/60" : "text-white/10"
-                   )}>{sub.label}</span>
-                </div>
-              ))}
+            <div className="flex justify-center gap-8 opacity-40">
+               <Stars className={cn("w-5 h-5 transition-all duration-500", progress > 30 ? "text-primary scale-110" : "text-white/10")} />
+               <Moon className={cn("w-5 h-5 transition-all duration-500", progress > 60 ? "text-secondary scale-110" : "text-white/10")} />
+               <Zap className={cn("w-5 h-5 transition-all duration-500", progress > 90 ? "text-accent scale-110" : "text-white/10")} />
             </div>
           </div>
         </div>
 
-        <div className="absolute bottom-12 w-full text-center px-8">
-           <div className="flex flex-col items-center gap-3">
-              <div className="h-px w-24 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
-              <div className="space-y-1">
-                <p className="text-[8px] font-black tracking-[0.5em] text-white/20 uppercase italic">Operator_Link_Authorized</p>
-                <p className="text-[7px] font-technical text-primary/30 uppercase tracking-[0.3em]">Powered by Advanced Neural Intelligence</p>
-              </div>
-           </div>
+        <div className="absolute bottom-12 text-center">
+           <p className="text-[9px] font-bold text-white/10 uppercase tracking-[0.4em]">Celestial Knowledge Network // 2.0</p>
         </div>
       </div>
-
-      <style jsx global>{`
-        @keyframes reverse-spin {
-          from { transform: rotate(360deg); }
-          to { transform: rotate(0deg); }
-        }
-        .animate-reverse-spin {
-          animation: reverse-spin 1s linear infinite;
-        }
-      `}</style>
     </SceneContainer>
   );
 }

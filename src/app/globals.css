@@ -4,27 +4,27 @@
 
 @layer base {
   :root {
-    /* Cyber Emerald Palette */
-    --background: 160 50% 3%;
-    --foreground: 160 10% 95%;
-    --card: 160 50% 4%;
-    --card-foreground: 160 10% 95%;
-    --popover: 160 50% 4%;
-    --popover-foreground: 160 10% 95%;
-    --primary: 142 72% 50%;
-    --primary-foreground: 160 10% 5%;
-    --secondary: 160 84% 39%;
-    --secondary-foreground: 160 10% 98%;
-    --muted: 160 30% 12%;
-    --muted-foreground: 160 10% 65%;
-    --accent: 142 72% 50%;
-    --accent-foreground: 160 50% 4%;
+    /* Cosmic Aurora Palette */
+    --background: 260 40% 2%;
+    --foreground: 260 10% 98%;
+    --card: 260 40% 4%;
+    --card-foreground: 260 10% 98%;
+    --popover: 260 40% 4%;
+    --popover-foreground: 260 10% 98%;
+    --primary: 270 90% 65%;
+    --primary-foreground: 260 10% 2%;
+    --secondary: 320 80% 60%;
+    --secondary-foreground: 260 10% 98%;
+    --muted: 260 30% 12%;
+    --muted-foreground: 260 10% 65%;
+    --accent: 45 90% 60%;
+    --accent-foreground: 260 40% 4%;
     --destructive: 0 84% 60%;
-    --destructive-foreground: 160 10% 98%;
-    --border: 160 30% 15%;
-    --input: 160 30% 15%;
-    --ring: 142 72% 50%;
-    --radius: 1rem;
+    --destructive-foreground: 260 10% 98%;
+    --border: 260 30% 15%;
+    --input: 260 30% 15%;
+    --ring: 270 90% 65%;
+    --radius: 1.5rem;
   }
 }
 
@@ -50,7 +50,7 @@
     @apply font-mono uppercase tracking-[0.2em] italic text-primary/70 leading-none;
   }
   .glass-panel {
-    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-lg;
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] shadow-lg hover:border-white/20 transition-all duration-300;
   }
 }
 
@@ -75,7 +75,16 @@
   animation: float 3s ease-in-out infinite;
 }
 
-/* Base adaptive typography */
+/* Cosmic specific animations */
+@keyframes nebula {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+.animate-nebula {
+  animation: nebula 10s ease-in-out infinite;
+}
+
 html {
   font-size: 16px;
 }
@@ -86,7 +95,6 @@ html {
   }
 }
 
-/* Smooth scaling for interactive elements */
 button, a {
   @apply active:scale-95 transition-transform;
 }
