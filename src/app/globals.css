@@ -4,65 +4,62 @@
 
 @layer base {
   :root {
-    --background: 220 20% 4%;
+    --background: 220 25% 6%;
     --foreground: 210 20% 98%;
-    --card: 220 20% 6%;
+    --card: 220 25% 8%;
     --card-foreground: 210 20% 98%;
-    --popover: 220 20% 6%;
+    --popover: 220 25% 8%;
     --popover-foreground: 210 20% 98%;
-    --primary: 199 89% 48%;
+    --primary: 210 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 262 83% 58%;
+    --secondary: 260 80% 60%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 220 20% 10%;
-    --muted-foreground: 215 15% 65%;
-    --accent: 199 89% 48%;
+    --muted: 220 20% 12%;
+    --muted-foreground: 215 15% 70%;
+    --accent: 210 100% 50%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 20% 12%;
-    --input: 220 20% 12%;
-    --ring: 199 89% 48%;
-    --radius: 1.25rem;
+    --border: 220 20% 15%;
+    --input: 220 20% 15%;
+    --ring: 210 100% 50%;
+    --radius: 1rem;
   }
 }
 
 @layer base {
   * {
-    @apply border-border/60;
+    @apply border-border/40;
   }
   body {
     @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
     background-image: 
-      radial-gradient(circle at 10% 10%, hsla(199, 89%, 48%, 0.03) 0%, transparent 40%),
-      radial-gradient(circle at 90% 90%, hsla(262, 83%, 58%, 0.02) 0%, transparent 40%);
+      radial-gradient(circle at 15% 15%, hsla(210, 100%, 50%, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 85% 85%, hsla(260, 80%, 60%, 0.03) 0%, transparent 40%);
     background-attachment: fixed;
   }
 }
 
 @layer components {
   .glass-panel {
-    @apply bg-white/[0.03] backdrop-blur-2xl border border-white/[0.08] shadow-xl transition-all duration-300;
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] shadow-lg transition-all duration-300;
   }
   .hud-panel {
     @apply bg-white/[0.02] border border-white/[0.05] backdrop-blur-md transition-all duration-300;
   }
   .section-title {
-    @apply text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground mb-4;
+    @apply text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-4;
   }
-  .premium-text {
-    @apply font-headline font-extrabold tracking-tight;
-  }
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-100%) skewX(-15deg); }
-  100% { transform: translateX(200%) skewX(-15deg); }
-}
-
-.animate-shimmer {
-  animation: shimmer 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}

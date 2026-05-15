@@ -3,7 +3,7 @@
 import { useSearchParams, useRouter } from "next/navigation";
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { GameButton } from "@/components/game/GameButton";
-import { Trophy, Coins, Zap, Share2, RotateCcw, Home, Star, TrendingUp, ChevronLeft } from "lucide-react";
+import { Trophy, Coins, Zap, Share2, RotateCcw, Home, ChevronLeft } from "lucide-react";
 import { useGameData } from "@/hooks/use-game-data";
 import { useEffect, useState, Suspense } from "react";
 import { cn } from "@/lib/utils";
@@ -21,120 +21,112 @@ function ResultsContent() {
   }, []);
 
   const isVictory = score > 0;
-  const xpGained = score + 500;
-  const coinsGained = Math.floor(score / 5);
+  const xpGained = score + 200;
+  const coinsGained = Math.floor(score / 4);
 
   if (!mounted) return null;
 
   return (
-    <div className="flex-1 flex flex-col w-full max-w-2xl mx-auto px-6 py-12 lg:py-20 overflow-y-auto">
+    <div className="flex-1 flex flex-col w-full max-w-2xl mx-auto px-6 py-12 lg:py-16 overflow-y-auto no-scrollbar">
       
-      {/* Top Navigation Emergency Escape */}
-      <div className="flex items-center justify-between mb-12 w-full">
-         <Link href="/home" className="w-10 h-10 glass-panel rounded-xl flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all">
+      <div className="flex items-center justify-between mb-12">
+         <Link href="/home" className="w-10 h-10 glass-panel rounded-xl flex items-center justify-center hover:bg-white/10">
             <ChevronLeft className="w-5 h-5 text-white/40" />
          </Link>
-         <span className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] italic">Session_Summary</span>
-         <div className="w-10" /> {/* Spacer */}
+         <span className="text-[10px] font-bold text-white/20 uppercase tracking-widest">Round Finished</span>
+         <div className="w-10" />
       </div>
 
-      <div className="flex flex-col items-center gap-10 animate-in zoom-in-95 duration-700">
+      <div className="flex flex-col items-center gap-8 animate-in zoom-in-95 duration-500">
          
-         {/* Hero Badge - Scaled for visibility */}
-         <div className="relative group">
+         <div className="relative">
             <div className={cn(
-               "absolute inset-0 blur-[80px] animate-pulse rounded-full",
-               isVictory ? "bg-yellow-400/20" : "bg-destructive/10"
+               "absolute inset-0 blur-[60px] opacity-20 rounded-full",
+               isVictory ? "bg-primary" : "bg-destructive"
             )} />
             <div className={cn(
-               "w-36 h-36 lg:w-48 lg:h-48 rounded-[3rem] flex items-center justify-center rotate-45 relative z-10 border-[4px] lg:border-[8px] shadow-2xl transition-transform group-hover:scale-105 duration-700",
-               isVictory ? "border-yellow-400 bg-yellow-400/10 shadow-yellow-400/20" : "border-destructive bg-destructive/10 shadow-destructive/20"
+               "w-32 h-32 lg:w-40 lg:h-40 rounded-full flex items-center justify-center relative z-10 border-4 shadow-2xl",
+               isVictory ? "border-primary bg-primary/10" : "border-destructive bg-destructive/10"
             )}>
                <Trophy className={cn(
-                  "w-16 h-16 lg:w-24 lg:h-24 -rotate-45 drop-shadow-2xl",
-                  isVictory ? "text-yellow-400" : "text-destructive"
+                  "w-16 h-16 lg:w-20 lg:h-20",
+                  isVictory ? "text-primary" : "text-destructive"
                )} />
             </div>
          </div>
 
-         {/* Victory/Defeat Callout */}
-         <div className="text-center space-y-3">
-            <h1 className={cn(
-               "text-6xl lg:text-8xl font-black font-headline uppercase tracking-tighter italic leading-none",
-               isVictory ? "text-white" : "text-destructive"
-            )}>
-              {isVictory ? 'Victory' : 'Defeat'}
+         <div className="text-center space-y-2">
+            <h1 className="text-5xl lg:text-7xl font-bold tracking-tight">
+              {isVictory ? 'Great Job!' : 'Nice Try!'}
             </h1>
-            <p className="text-white/40 uppercase tracking-[0.5em] font-black text-[9px] italic">Protocol Finalized</p>
+            <p className="text-white/40 uppercase tracking-widest font-bold text-[9px]">Session Summary</p>
          </div>
 
-         {/* Rewards HUD Grid */}
-         <div className="w-full grid grid-cols-2 gap-4 lg:gap-6">
-            <div className="glass-panel rounded-[2rem] p-6 space-y-4 border-primary/20 flex flex-col items-center text-center">
-               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
-                  <Zap className="w-5 h-5 text-primary" />
-               </div>
-               <div className="space-y-1">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-white/30">XP Gain</span>
-                  <h4 className="text-2xl lg:text-4xl font-black font-headline italic tracking-tighter text-primary">+{xpGained}</h4>
+         <div className="w-full grid grid-cols-2 gap-4">
+            <div className="glass-panel rounded-3xl p-6 flex flex-col items-center text-center gap-3 border-primary/20 bg-primary/5">
+               <Zap className="w-5 h-5 text-primary" />
+               <div className="space-y-0.5">
+                  <span className="text-[9px] font-bold uppercase text-white/30 tracking-wider">Experience</span>
+                  <h4 className="text-2xl font-bold text-primary">+{xpGained}</h4>
                </div>
             </div>
 
-            <div className="glass-panel rounded-[2rem] p-6 space-y-4 border-yellow-400/20 flex flex-col items-center text-center">
-               <div className="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center border border-yellow-400/20">
-                  <Coins className="w-5 h-5 text-yellow-400" />
-               </div>
-               <div className="space-y-1">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-white/30">Coins</span>
-                  <h4 className="text-2xl lg:text-4xl font-black font-headline italic tracking-tighter text-yellow-400">+{coinsGained}</h4>
+            <div className="glass-panel rounded-3xl p-6 flex flex-col items-center text-center gap-3 border-yellow-500/20 bg-yellow-500/5">
+               <Coins className="w-5 h-5 text-yellow-500" />
+               <div className="space-y-0.5">
+                  <span className="text-[9px] font-bold uppercase text-white/30 tracking-wider">Coins Earned</span>
+                  <h4 className="text-2xl font-bold text-yellow-500">+{coinsGained}</h4>
                </div>
             </div>
          </div>
 
-         {/* Progression Stats HUD */}
-         <div className="w-full glass-panel rounded-[2.5rem] p-8 border-white/5 space-y-8 shadow-2xl relative overflow-hidden">
-            <div className="flex items-center justify-between relative z-10">
-               <div className="flex items-center gap-5">
-                  <div className="w-16 h-16 rounded-2xl border border-primary/20 p-1 bg-black/40 overflow-hidden">
-                     <img src={data.avatar} alt="Avatar" className="w-full h-full object-cover rounded-xl" />
+         <div className="w-full glass-panel rounded-[2rem] p-8 border-white/5 space-y-6 bg-black/20">
+            <div className="flex items-center justify-between">
+               <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl border border-white/10 overflow-hidden">
+                     <img src={data.avatar} alt="Profile" className="w-full h-full object-cover" />
                   </div>
                   <div className="flex flex-col">
-                     <span className="text-lg lg:text-xl font-black italic uppercase tracking-tight">{data.username}</span>
-                     <span className="text-[8px] font-black text-white/30 uppercase tracking-[0.4em]">{data.rank} Division</span>
+                     <span className="text-lg font-bold">{data.username}</span>
+                     <span className="text-[9px] font-bold text-white/30 uppercase tracking-widest">Level {data.level} Player</span>
                   </div>
                </div>
                <div className="text-right">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-primary/60">Season Rank</span>
-                  <p className="text-2xl lg:text-3xl font-black italic tracking-tighter text-white">#42</p>
+                  <span className="text-[9px] font-bold text-primary/60 uppercase">Total Score</span>
+                  <p className="text-2xl font-bold">{score.toLocaleString()}</p>
                </div>
             </div>
 
-            <div className="space-y-3 pt-6 border-t border-white/5">
-               <div className="flex justify-between items-end">
-                  <span className="text-[8px] font-black uppercase tracking-[0.4em] text-white/40 italic">Mastery Progress</span>
-                  <span className="text-[8px] font-black text-primary italic">LVL {data.level} // {(data.xp % 1000)} / 1000 XP</span>
+            <div className="space-y-2">
+               <div className="flex justify-between text-[9px] font-bold uppercase text-white/40">
+                  <span>Level Progress</span>
+                  <span>{data.xp % 1000} / 1000 XP</span>
                </div>
-               <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+               <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                   <div 
-                    className="h-full bg-primary transition-all duration-1000 shadow-[0_0_15px_rgba(0,242,255,0.4)]" 
+                    className="h-full bg-primary transition-all duration-1000" 
                     style={{ width: `${(data.xp % 1000) / 10}%` }} 
                   />
                </div>
             </div>
          </div>
 
-         {/* Action HUD - Fixed vertical arrangement for better mobile accessibility */}
-         <div className="w-full flex flex-col gap-4 pt-4">
-            <GameButton className="w-full h-20 text-xl italic rounded-[2rem]" variant="primary" onClick={() => router.push("/play")} glow>
-              <RotateCcw className="w-6 h-6 mr-3" /> Start New Match
+         <div className="w-full flex flex-col gap-3 pt-4">
+            <GameButton className="w-full h-16 text-lg rounded-2xl" variant="primary" onClick={() => router.push("/play")} glow>
+              <RotateCcw className="w-5 h-5 mr-3" /> Play Again
             </GameButton>
-            <div className="grid grid-cols-2 gap-4">
-               <GameButton variant="outline" className="h-16 text-sm rounded-[1.5rem]" onClick={() => router.push("/home")}>
-                  <Home className="w-4 h-4 mr-2" /> Hub
-               </GameButton>
-               <GameButton variant="outline" className="h-16 text-sm rounded-[1.5rem]">
-                  <Share2 className="w-4 h-4 mr-2" /> Share
-               </GameButton>
+            <div className="grid grid-cols-2 gap-3">
+               <button 
+                onClick={() => router.push("/home")}
+                className="h-14 bg-white/5 hover:bg-white/10 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-2"
+               >
+                  <Home className="w-4 h-4" /> Go Home
+               </button>
+               <button 
+                className="h-14 bg-white/5 hover:bg-white/10 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-2"
+               >
+                  <Share2 className="w-4 h-4" /> Share
+               </button>
             </div>
          </div>
       </div>
@@ -145,7 +137,7 @@ function ResultsContent() {
 export default function ResultsPage() {
   return (
     <SceneContainer>
-      <Suspense fallback={<div className="flex-1 flex items-center justify-center font-black uppercase tracking-[0.5em] text-white/20 italic animate-pulse">Syncing Standings...</div>}>
+      <Suspense fallback={<div className="flex-1 flex items-center justify-center font-bold uppercase tracking-widest text-white/20 animate-pulse">Loading Results...</div>}>
         <ResultsContent />
       </Suspense>
     </SceneContainer>
