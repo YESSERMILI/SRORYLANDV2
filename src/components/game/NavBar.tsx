@@ -27,10 +27,10 @@ export function NavBar() {
 
   return (
     <>
-      {/* Desktop Sidebar Rail */}
-      <nav className="fixed left-6 top-1/2 -translate-y-1/2 w-20 hidden lg:flex flex-col items-center py-8 gap-6 bg-card/40 backdrop-blur-xl border border-white/5 rounded-full z-[100] shadow-2xl">
-        <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center mb-4">
-          <Zap className="w-6 h-6 text-black" />
+      {/* Desktop Sidebar Rail - Modern Pill Design */}
+      <nav className="fixed left-8 top-1/2 -translate-y-1/2 w-20 hidden lg:flex flex-col items-center py-10 gap-8 bg-slate-400/20 backdrop-blur-3xl border border-white/40 rounded-[3rem] z-[100] shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
+        <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-primary/20 transition-transform hover:scale-110">
+          <Zap className="w-6 h-6 text-black fill-black" />
         </div>
         
         {NAV_ITEMS.map((item) => {
@@ -41,14 +41,14 @@ export function NavBar() {
               key={item.id} 
               href={item.href}
               className={cn(
-                "p-3 rounded-full transition-all relative group",
+                "p-4 rounded-[1.5rem] transition-all relative group",
                 isActive 
-                  ? "bg-primary text-black" 
-                  : "text-slate-400 hover:text-white hover:bg-white/5"
+                  ? "bg-primary text-black shadow-md" 
+                  : "text-slate-500 hover:text-black hover:bg-slate-200/50"
               )}
             >
-              <Icon className="w-5 h-5" />
-              <span className="absolute left-16 px-3 py-1 bg-black text-white text-[10px] font-bold rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+              <Icon className={cn("w-5 h-5", isActive ? "stroke-[2.5px]" : "stroke-[2px]")} />
+              <span className="absolute left-20 px-4 py-2 bg-black text-white text-[11px] font-bold rounded-xl opacity-0 group-hover:opacity-100 transition-all translate-x-[-10px] group-hover:translate-x-0 whitespace-nowrap pointer-events-none shadow-xl">
                 {item.label}
               </span>
             </Link>
@@ -56,8 +56,8 @@ export function NavBar() {
         })}
       </nav>
 
-      {/* Mobile Bottom Bar */}
-      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm h-16 bg-card/60 backdrop-blur-2xl border border-white/5 rounded-full z-[100] flex lg:hidden items-center justify-around px-4 shadow-2xl">
+      {/* Mobile Bottom Bar - Modern Floating Pill */}
+      <nav className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-sm h-18 bg-white/80 backdrop-blur-2xl border border-slate-200 rounded-full z-[100] flex lg:hidden items-center justify-around px-6 shadow-[0_20px_50px_rgba(0,0,0,0.15)]">
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -66,11 +66,11 @@ export function NavBar() {
               key={item.id} 
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center transition-all",
-                isActive ? "text-primary scale-110" : "text-slate-500"
+                "flex flex-col items-center justify-center w-12 h-12 rounded-2xl transition-all",
+                isActive ? "bg-primary text-black scale-110 shadow-lg shadow-primary/20" : "text-slate-400"
               )}
             >
-              <Icon className={cn("w-5 h-5", isActive ? "stroke-[2.5px]" : "stroke-[1.5px]")} />
+              <Icon className={cn("w-5 h-5", isActive ? "stroke-[2.5px]" : "stroke-[2px]")} />
             </Link>
           );
         })}
