@@ -17,7 +17,7 @@ const QUESTION_LIMIT = 5;
 function ArenaContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const mode = searchParams.get("mode") || "casual";
+  const mode = searchParams.get("mode") || "practice";
   
   const { addRewards } = useGameData();
   
@@ -102,7 +102,7 @@ function ArenaContent() {
     try {
       const explainRes = await personalizedAnswerExplanation({
         question: currentQ.question,
-        userAnswer: answer || "Time Expired",
+        userAnswer: answer || "Time Up",
         correctAnswer: currentQ.correctAnswer
       });
       setExplanation(explainRes.explanation);
@@ -126,9 +126,9 @@ function ArenaContent() {
 
   if (loading && questions.length <= currentQuestionIndex) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-10 gap-6">
-        <div className="w-12 h-12 border-2 border-t-primary border-white/10 rounded-full animate-spin glow-sm" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Fetching Question...</p>
+      <div className="flex-1 flex flex-col items-center justify-center p-10 gap-8">
+        <div className="w-16 h-16 border-4 border-t-primary border-white/5 rounded-full animate-spin glow-indigo" />
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">New question incoming...</p>
       </div>
     );
   }
@@ -136,74 +136,74 @@ function ArenaContent() {
   const currentQ = questions[currentQuestionIndex];
 
   return (
-    <div className="flex-1 flex flex-col max-w-5xl mx-auto w-full p-6 lg:p-12 gap-8">
+    <div className="flex-1 flex flex-col max-w-4xl mx-auto w-full p-6 lg:p-12 gap-10">
       
-      {/* Quiz Control Bar */}
-      <div className="flex items-center justify-between p-6 bg-slate-900/60 backdrop-blur-xl rounded-[2rem] border border-white/5 shadow-2xl">
-        <Link href="/play" className="p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/5">
+      {/* Quiz Progress Bar */}
+      <div className="flex items-center justify-between p-6 prism-card rounded-[2rem]">
+        <Link href="/play" className="w-12 h-12 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/5 flex items-center justify-center">
           <ChevronLeft className="w-5 h-5 text-white/60" />
         </Link>
         <div className="flex flex-col items-center">
           <span className="text-[10px] font-black uppercase tracking-widest text-primary mb-1 italic">Progress</span>
-          <span className="text-xl font-black italic text-white leading-none">
-            {currentQuestionIndex + 1} OF {QUESTION_LIMIT}
+          <span className="text-2xl font-black italic text-white leading-none">
+            {currentQuestionIndex + 1} <span className="text-white/20">/</span> {QUESTION_LIMIT}
           </span>
         </div>
         <div className={cn(
-          "flex items-center gap-3 px-5 py-2 rounded-2xl font-black text-sm border transition-all shadow-xl",
-          timeLeft < 5 ? "bg-red-500/10 text-red-500 border-red-500/20" : "bg-primary/10 text-primary border-primary/20 glow-sm"
+          "flex items-center gap-3 px-6 py-2.5 rounded-2xl font-black text-sm transition-all shadow-xl",
+          timeLeft < 5 ? "bg-red-500/20 text-red-500" : "bg-primary/20 text-primary glow-indigo"
         )}>
-          <Clock className="w-4 h-4" />
+          <Clock className="w-5 h-5" />
           <span>{timeLeft}S</span>
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col gap-8">
-        {/* Question Surface */}
-        <div className="bg-slate-900/40 border border-white/5 p-10 lg:p-20 rounded-[3rem] shadow-2xl text-center flex flex-col items-center justify-center min-h-[350px] relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[100px] rounded-full" />
+      <div className="flex-1 flex flex-col gap-10">
+        {/* Question Area */}
+        <div className="prism-card p-10 lg:p-20 rounded-[3rem] text-center flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 blur-[120px] rounded-full" />
           
-          <div className="px-4 py-1.5 bg-primary/10 rounded-full border border-primary/20 mb-10 glow-sm">
+          <div className="px-5 py-2 bg-primary/10 rounded-full border border-primary/20 mb-12">
             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">{currentQ.category}</span>
           </div>
           
-          <div className="max-w-3xl w-full">
+          <div className="max-w-2xl w-full">
             {currentQ.type === 'word-scramble' ? (
-              <div className="space-y-6">
-                <p className="text-xs font-black text-white/30 uppercase tracking-[0.3em]">Unscramble the sequence:</p>
+              <div className="space-y-8">
+                <p className="text-xs font-black text-white/20 uppercase tracking-[0.4em]">Unscramble this word:</p>
                 <h2 className="text-5xl lg:text-7xl font-black italic uppercase tracking-tighter text-white drop-shadow-2xl">{currentQ.scrambled}</h2>
               </div>
             ) : currentQ.type === 'missing-letters' ? (
-              <div className="space-y-6">
-                <p className="text-xs font-black text-white/30 uppercase tracking-[0.3em]">Complete the sequence:</p>
+              <div className="space-y-8">
+                <p className="text-xs font-black text-white/20 uppercase tracking-[0.4em]">Complete the word:</p>
                 <h2 className="text-5xl lg:text-7xl font-black italic uppercase tracking-tighter text-white drop-shadow-2xl">{currentQ.display}</h2>
               </div>
             ) : currentQ.type === 'emoji-clue' ? (
-              <div className="space-y-6">
-                <p className="text-xs font-black text-white/30 uppercase tracking-[0.3em]">Identify the context:</p>
-                <div className="text-7xl lg:text-9xl drop-shadow-2xl">{currentQ.question}</div>
+              <div className="space-y-8">
+                <p className="text-xs font-black text-white/20 uppercase tracking-[0.4em]">Identify from emojis:</p>
+                <div className="text-8xl drop-shadow-2xl">{currentQ.question}</div>
               </div>
             ) : (
-              <h2 className="text-2xl lg:text-4xl font-black italic uppercase tracking-tight leading-[1.1] text-white text-balance drop-shadow-2xl">
+              <h2 className="text-3xl lg:text-5xl font-black italic uppercase tracking-tight leading-tight text-white text-balance drop-shadow-2xl">
                 {currentQ.question}
               </h2>
             )}
           </div>
         </div>
 
-        {/* Answer Interaction Panel */}
+        {/* Answer Selection */}
         <div className="max-w-3xl mx-auto w-full space-y-8">
           {explanation && (
-            <div className="p-6 bg-slate-900/80 backdrop-blur-xl rounded-[2rem] border border-white/10 flex items-start gap-4 animate-in fade-in slide-in-from-bottom-4 shadow-2xl">
-              <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center shrink-0 border border-primary/20 glow-sm">
-                <Lightbulb className="w-5 h-5 text-primary" />
+            <div className="p-8 bg-slate-900/80 backdrop-blur-2xl rounded-[2.5rem] border border-white/10 flex items-start gap-5 animate-in fade-in slide-in-from-bottom-4 shadow-2xl">
+              <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center shrink-0 glow-indigo">
+                <Lightbulb className="w-6 h-6 text-primary" />
               </div>
               <p className="text-sm font-medium text-white/80 leading-relaxed">{explanation}</p>
             </div>
           )}
 
           {['multiple-choice', 'true-false', 'odd-one-out', 'fact-check'].includes(currentQ.type) ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-20">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pb-24">
               {currentQ.options?.map((option, i) => {
                 const isSelected = selectedAnswer === option;
                 const showCorrect = isCorrect !== null && option.toUpperCase() === currentQ.correctAnswer.toUpperCase();
@@ -215,36 +215,36 @@ function ArenaContent() {
                     onClick={() => handleAnswer(option)}
                     disabled={isCorrect !== null}
                     className={cn(
-                      "p-7 text-left rounded-3xl font-black italic uppercase text-xs transition-all border-2 flex items-center justify-between group shadow-xl",
-                      !isSelected && !showCorrect && "bg-slate-900/40 border-white/5 hover:border-primary/40 text-white/80 hover:scale-[1.02]",
+                      "p-8 text-left rounded-3xl font-black italic uppercase text-xs transition-all border-2 flex items-center justify-between group shadow-xl",
+                      !isSelected && !showCorrect && "prism-card hover:border-primary/50 text-white/60 hover:text-white hover:scale-[1.02]",
                       showCorrect && "bg-emerald-500/20 border-emerald-500 text-emerald-400 glow-sm",
                       showWrong && "bg-red-500/20 border-red-500 text-red-400"
                     )}
                   >
                     <span>{option}</span>
-                    {showCorrect && <CheckCircle2 className="w-5 h-5" />}
-                    {showWrong && <XCircle className="w-5 h-5" />}
+                    {showCorrect && <CheckCircle2 className="w-6 h-6" />}
+                    {showWrong && <XCircle className="w-6 h-6" />}
                   </button>
                 );
               })}
             </div>
           ) : (
-            <div className="flex flex-col gap-4 pb-20">
+            <div className="flex flex-col gap-5 pb-24">
               <Input 
                 value={wordInput}
                 onChange={(e) => setWordInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAnswer(wordInput)}
                 disabled={isCorrect !== null}
-                placeholder="Type your answer..."
-                className="h-16 text-2xl font-black italic text-center rounded-[2rem] border-white/10 bg-slate-900/40 text-white focus:border-primary shadow-2xl uppercase glow-sm"
+                placeholder="Type your answer here..."
+                className="h-20 text-3xl font-black italic text-center rounded-[2.5rem] border-white/10 bg-slate-900/40 text-white focus:border-primary shadow-2xl uppercase glow-indigo"
                 autoFocus
               />
               <Button 
                 onClick={() => handleAnswer(wordInput)}
                 disabled={!wordInput || isCorrect !== null}
-                className="h-14 rounded-2xl text-xs font-black uppercase tracking-[0.2em] bg-primary text-black hover:scale-[1.02] transition-all shadow-2xl glow-md"
+                className="h-16 rounded-2xl text-xs font-black uppercase tracking-[0.2em] bg-primary text-white hover:scale-[1.02] transition-all shadow-2xl glow-indigo"
               >
-                Submit Response <Send className="w-4 h-4 ml-3" />
+                Submit Answer <Send className="w-4 h-4 ml-4" />
               </Button>
             </div>
           )}

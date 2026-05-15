@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 222 47% 2%;
+    --background: 222 47% 4%;
     --foreground: 210 40% 98%;
-    --card: 222 47% 4%;
+    --card: 222 47% 6%;
     --card-foreground: 210 40% 98%;
-    --popover: 222 47% 4%;
+    --popover: 222 47% 6%;
     --popover-foreground: 210 40% 98%;
-    --primary: 150 100% 50%;
-    --primary-foreground: 222 47% 2%;
-    --secondary: 217 33% 10%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 10%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 199 89% 48%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 222 47% 12%;
     --muted-foreground: 215 20% 65%;
-    --accent: 150 100% 50%;
-    --accent-foreground: 222 47% 2%;
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 12%;
-    --input: 217 33% 12%;
-    --ring: 150 100% 50%;
-    --radius: 1.5rem;
+    --border: 222 47% 15%;
+    --input: 222 47% 15%;
+    --ring: 239 84% 67%;
+    --radius: 1.25rem;
   }
 }
 
@@ -32,7 +32,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-white;
+    @apply bg-background text-foreground antialiased selection:bg-primary/30;
     font-family: 'Inter', sans-serif;
   }
 }
@@ -46,21 +46,21 @@
 }
 
 .animate-shimmer {
-  animation: shimmer 2s infinite;
+  animation: shimmer 2.5s infinite;
 }
 
-.glass-panel {
-  @apply bg-slate-900/80 backdrop-blur-2xl border border-white/10;
+.prism-card {
+  @apply bg-slate-900/40 backdrop-blur-xl border border-white/5 shadow-2xl transition-all duration-300 hover:border-primary/30;
 }
 
 .text-balance {
   text-wrap: balance;
 }
 
-.glow-sm {
-  box-shadow: 0 0 15px -5px rgba(16, 185, 129, 0.5);
+.glow-indigo {
+  box-shadow: 0 0 20px -5px hsla(239, 84%, 67%, 0.3);
 }
 
-.glow-md {
-  box-shadow: 0 0 30px -10px rgba(16, 185, 129, 0.4);
+.glow-cyan {
+  box-shadow: 0 0 20px -5px hsla(199, 89%, 48%, 0.3);
 }
