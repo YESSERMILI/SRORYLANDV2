@@ -6,7 +6,7 @@ import { SceneContainer } from "@/components/game/SceneContainer";
 import { adaptiveQuizQuestionGeneration, AdaptiveQuizQuestionGenerationOutput } from "@/ai/flows/adaptive-quiz-question-generation";
 import { personalizedAnswerExplanation } from "@/ai/flows/personalized-answer-explanation";
 import { useGameData } from "@/hooks/use-game-data";
-import { Zap, Shield, SkipForward, CheckCircle2, XCircle, Clock, ChevronLeft, Info, Target, Type, Puzzle } from "lucide-react";
+import { Zap, Shield, SkipForward, CheckCircle2, XCircle, Clock, ChevronLeft, Info, Target, Type, HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
@@ -138,16 +138,14 @@ function ArenaContent() {
         setCurrentQuestionIndex(prev => prev + 1);
         fetchQuestion();
       }
-    }, 3000);
+    }, 3500);
   };
 
   if (loading && questions.length <= currentQuestionIndex) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-8 gap-6">
         <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-        <div className="text-center">
-          <p className="text-sm font-bold text-primary uppercase tracking-widest animate-pulse">Loading Question...</p>
-        </div>
+        <p className="text-sm font-bold text-primary uppercase tracking-widest animate-pulse">Loading Question...</p>
       </div>
     );
   }
@@ -155,25 +153,25 @@ function ArenaContent() {
   const currentQ = questions[currentQuestionIndex];
 
   return (
-    <div className="flex-1 flex flex-col p-6 lg:p-12 w-full max-w-6xl mx-auto gap-8 overflow-hidden">
+    <div className="flex-1 flex flex-col p-6 lg:p-12 w-full max-w-6xl mx-auto gap-6 overflow-hidden">
       
-      {/* Quiz Header */}
-      <div className="glass-panel p-6 rounded-3xl flex items-center justify-between border-white/10 shadow-xl">
-        <div className="flex items-center gap-6">
-          <Link href="/play" className="w-10 h-10 glass-panel rounded-xl flex items-center justify-center hover:bg-white/5 active:scale-90">
+      {/* Header HUD */}
+      <div className="glass-panel p-5 rounded-3xl flex items-center justify-between border-white/5 bg-black/20">
+        <div className="flex items-center gap-4">
+          <Link href="/play" className="w-10 h-10 glass-panel rounded-xl flex items-center justify-center hover:bg-white/5">
             <ChevronLeft className="w-5 h-5 text-white/40" />
           </Link>
           <div className="flex flex-col">
-             <span className="text-[10px] font-bold text-primary uppercase tracking-widest">{mode === 'tournament' ? 'Tournament Match' : 'Quiz Session'}</span>
-             <span className="text-xl font-bold">Round {currentQuestionIndex + 1} / {QUESTION_LIMIT}</span>
+             <span className="text-[9px] font-bold text-primary uppercase tracking-widest">{mode} Session</span>
+             <span className="text-lg font-bold">Question {currentQuestionIndex + 1} of {QUESTION_LIMIT}</span>
           </div>
         </div>
 
         <div className="flex items-center gap-8">
            <div className="flex flex-col items-center">
-              <span className="text-[9px] font-bold text-white/20 uppercase">Timer</span>
+              <span className="text-[8px] font-bold text-white/20 uppercase">Remaining</span>
               <div className={cn(
-                "text-2xl font-bold transition-all",
+                "text-xl font-bold",
                 timeLeft < 5 ? "text-destructive" : "text-white"
               )}>
                 00:{timeLeft < 10 ? `0${timeLeft}` : timeLeft}
@@ -181,55 +179,55 @@ function ArenaContent() {
            </div>
            
            <div className="flex flex-col items-end">
-              <span className="text-[9px] font-bold text-white/20 uppercase">Score</span>
-              <span className="text-2xl font-bold text-primary">{score.toLocaleString()}</span>
+              <span className="text-[8px] font-bold text-white/20 uppercase">Score</span>
+              <span className="text-xl font-bold text-primary">{score.toLocaleString()}</span>
            </div>
         </div>
       </div>
 
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
          
          <div className="lg:col-span-8 flex flex-col gap-6">
-            <div className="flex-1 min-h-[300px] glass-panel p-10 lg:p-16 rounded-[2.5rem] flex flex-col items-center justify-center text-center relative overflow-hidden bg-black/20">
+            <div className="flex-1 min-h-[350px] glass-panel p-10 lg:p-16 rounded-[2.5rem] flex flex-col items-center justify-center text-center relative overflow-hidden bg-white/[0.02]">
               <div className="absolute top-0 right-0 p-10 opacity-[0.03] pointer-events-none">
-                <Target className="w-64 h-64" />
+                <HelpCircle className="w-64 h-64" />
               </div>
               
-              <div className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8 flex items-center gap-2">
+              <div className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8">
                 <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">{currentQ.category}</span>
               </div>
 
-              <h3 className={cn(
-                "text-2xl lg:text-4xl font-bold leading-tight transition-colors duration-500",
+              <div className={cn(
+                "text-2xl lg:text-4xl font-bold leading-tight transition-all duration-500",
                 isCorrect === false && "text-destructive",
                 isCorrect === true && "text-primary"
               )}>
                 {currentQ.type === 'word-scramble' ? (
                   <div className="space-y-6">
-                    <p className="text-lg text-white/60">{currentQ.question}</p>
+                    <p className="text-lg text-white/60 mb-2">{currentQ.question}</p>
                     <span className="text-4xl lg:text-6xl text-primary tracking-widest uppercase font-black">{currentQ.scrambled}</span>
                   </div>
                 ) : currentQ.type === 'missing-letters' ? (
                   <div className="space-y-6">
-                    <p className="text-lg text-white/60">{currentQ.question}</p>
+                    <p className="text-lg text-white/60 mb-2">{currentQ.question}</p>
                     <span className="text-4xl lg:text-6xl text-primary tracking-wider font-black">{currentQ.display}</span>
                   </div>
                 ) : (
                   currentQ.question
                 )}
-              </h3>
+              </div>
             </div>
 
             <div className={cn(
-               "glass-panel p-6 rounded-2xl transition-all duration-700 bg-white/[0.02]",
-               explanation ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"
+               "glass-panel p-6 rounded-2xl transition-all duration-700 bg-white/[0.01]",
+               explanation ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
             )}>
-                 <div className="flex items-start gap-5">
+                 <div className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
                        <Info className="w-5 h-5 text-primary" />
                     </div>
-                    <div className="space-y-1">
-                       <h4 className="text-[10px] font-bold text-primary uppercase tracking-widest">Answer Explanation</h4>
+                    <div className="space-y-0.5">
+                       <h4 className="text-[9px] font-bold text-primary uppercase tracking-widest">Fact Check</h4>
                        <p className="text-sm text-white/60 leading-relaxed">{explanation}</p>
                     </div>
                  </div>
@@ -237,8 +235,8 @@ function ArenaContent() {
          </div>
 
          <div className="lg:col-span-4 flex flex-col gap-6">
-            <div className="flex-1 flex flex-col justify-start">
-              {currentQ.type === 'multiple-choice' ? (
+            <div className="flex-1">
+              {(currentQ.type === 'multiple-choice' || currentQ.type === 'true-false' || currentQ.type === 'odd-one-out') ? (
                 <div className="grid grid-cols-1 gap-3">
                   {currentQ.options?.map((option, i) => {
                     const isSelected = selectedAnswer === option;
@@ -275,30 +273,30 @@ function ArenaContent() {
                         onChange={(e) => setWordInput(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleAnswer(wordInput)}
                         disabled={isCorrect !== null}
-                        placeholder="Enter word..."
-                        className="h-20 bg-white/[0.03] border-white/10 rounded-2xl text-2xl font-bold uppercase text-center focus:border-primary/50 transition-all"
+                        placeholder="Type here..."
+                        className="h-20 bg-white/[0.03] border-white/10 rounded-2xl text-2xl font-bold uppercase text-center focus:border-primary/50"
                         autoFocus
                       />
                    </div>
                    <button 
                      onClick={() => handleAnswer(wordInput)}
                      disabled={!wordInput || isCorrect !== null}
-                     className="w-full h-16 bg-primary text-white font-bold uppercase tracking-widest rounded-2xl hover:bg-primary/90 transition-all disabled:opacity-20"
+                     className="w-full h-16 bg-primary text-primary-foreground font-bold uppercase tracking-widest rounded-2xl hover:opacity-90 transition-all disabled:opacity-20"
                    >
-                     Submit Answer
+                     Submit
                    </button>
                 </div>
               )}
             </div>
 
-            <div className="flex justify-center gap-6 mt-6 border-t border-white/5 pt-6">
+            <div className="flex justify-center gap-6 mt-4 border-t border-white/5 pt-6">
                {[
                  { icon: Shield, label: 'Safety', color: 'text-secondary' },
-                 { icon: Zap, label: 'Bonus', color: 'text-primary' },
+                 { icon: Zap, label: 'Boost', color: 'text-primary' },
                  { icon: SkipForward, label: 'Skip', color: 'text-orange-400' }
                ].map((pwr, i) => (
                  <button key={i} className="flex flex-col items-center gap-2 group">
-                    <div className="w-12 h-12 glass-panel rounded-2xl flex items-center justify-center border-white/10 hover:bg-white/10 transition-all">
+                    <div className="w-12 h-12 glass-panel rounded-2xl flex items-center justify-center border-white/10 hover:bg-white/10">
                        <pwr.icon className={cn("w-5 h-5", pwr.color)} />
                     </div>
                     <span className="text-[8px] font-bold text-white/20 uppercase tracking-widest">{pwr.label}</span>
