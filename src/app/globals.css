@@ -35,6 +35,7 @@
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/30;
     font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
   }
 }
 
@@ -46,7 +47,7 @@
     @apply bg-white/[0.02] border border-white/[0.05] backdrop-blur-md transition-all duration-300;
   }
   .text-technical {
-    @apply font-mono uppercase tracking-[0.2em] italic text-primary/70;
+    @apply font-mono uppercase tracking-[0.2em] italic text-primary/70 leading-none;
   }
   .glass-panel {
     @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-lg;
@@ -74,7 +75,18 @@
   animation: float 3s ease-in-out infinite;
 }
 
-@keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+/* Base adaptive typography */
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Smooth scaling for interactive elements */
+button, a {
+  @apply active:scale-95 transition-transform;
 }
