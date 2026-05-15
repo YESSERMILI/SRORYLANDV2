@@ -4,27 +4,26 @@
 
 @layer base {
   :root {
-    /* Tactical Emerald Palette */
-    --background: 240 10% 3.9%;
+    --background: 240 10% 4%;
     --foreground: 0 0% 98%;
     --card: 240 10% 6%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
+    --popover: 240 10% 4%;
     --popover-foreground: 0 0% 98%;
-    --primary: 160 100% 45%; /* High-Vis Emerald */
+    --primary: 160 100% 45%; 
     --primary-foreground: 240 5.9% 10%;
     --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
+    --muted: 240 3.7% 10%;
     --muted-foreground: 240 5% 64.9%;
     --accent: 160 100% 45%;
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
+    --border: 240 3.7% 12%;
+    --input: 240 3.7% 12%;
     --ring: 160 100% 45%;
-    --radius: 1rem;
+    --radius: 0.75rem;
   }
 }
 
@@ -39,11 +38,22 @@
 }
 
 @layer components {
-  .glass-panel {
-    @apply bg-white/[0.02] backdrop-blur-2xl border border-white/5 shadow-2xl hover:border-primary/20 transition-all duration-300;
+  .hud-panel {
+    @apply bg-card/90 backdrop-blur-md border border-white/10 shadow-2xl relative overflow-hidden transition-all duration-300;
   }
-  .hud-border {
-    @apply border border-white/10 relative overflow-hidden;
+  .hud-panel-solid {
+    @apply bg-[#0e0e11] border border-white/10 shadow-2xl relative overflow-hidden;
+  }
+  .tactical-border {
+    @apply border border-primary/30 relative;
+  }
+  .tactical-border::before {
+    content: '';
+    @apply absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-primary z-10;
+  }
+  .tactical-border::after {
+    content: '';
+    @apply absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-primary z-10;
   }
   .text-technical {
     @apply font-mono uppercase tracking-[0.3em] italic text-primary/80;
@@ -62,9 +72,10 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent, rgba(16, 185, 129, 0.05), transparent);
-  animation: scanline 6s linear infinite;
+  background: linear-gradient(to bottom, transparent, rgba(16, 185, 129, 0.03), transparent);
+  animation: scanline 8s linear infinite;
   pointer-events: none;
+  z-index: 50;
 }
 
 button, a {
