@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -10,15 +9,18 @@ export interface GameData {
   avatar: string;
   level: number;
   xp: number;
-  coins: number;    // Soft Currency
-  tickets: number;  // Hard Currency
-  energy: number;   // Max 10
+  coins: number;
+  tickets: number;
+  energy: number;
   rank: UserRank;
   streak: number;
   isNewUser: boolean;
-  isPremium: boolean;
+  passLevel: number;
+  passXp: number;
+  clan: string | null;
   inventory: {
     boxes: number;
+    vouchers: number;
   };
   stats: {
     battles: number;
@@ -29,7 +31,7 @@ export interface GameData {
 }
 
 const DEFAULT_DATA: GameData = {
-  username: "Recruit",
+  username: "OPERATOR",
   avatar: "https://picsum.photos/seed/12/200/200",
   level: 1,
   xp: 0,
@@ -39,9 +41,12 @@ const DEFAULT_DATA: GameData = {
   rank: 'Bronze',
   streak: 0,
   isNewUser: true,
-  isPremium: false,
+  passLevel: 1,
+  passXp: 150,
+  clan: "Sector_Void",
   inventory: {
-    boxes: 1
+    boxes: 1,
+    vouchers: 0
   },
   stats: {
     battles: 0,
@@ -57,25 +62,12 @@ export function useGameData() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('iq_arena_v1_data');
+      const saved = localStorage.getItem('iq_stealth_v1_data');
       if (saved) {
-        const parsed = JSON.parse(saved);
-        // Merge with DEFAULT_DATA to handle schema updates
-        setData({
-          ...DEFAULT_DATA,
-          ...parsed,
-          inventory: {
-            ...DEFAULT_DATA.inventory,
-            ...(parsed.inventory || {})
-          },
-          stats: {
-            ...DEFAULT_DATA.stats,
-            ...(parsed.stats || {})
-          }
-        });
+        setData(JSON.parse(saved));
       }
     } catch (e) {
-      console.warn("Failed to load game data", e);
+      console.warn("Failed to load command data", e);
     }
     setIsLoaded(true);
   }, []);
@@ -83,7 +75,7 @@ export function useGameData() {
   const save = (newData: GameData) => {
     setData(newData);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('iq_arena_v1_data', JSON.stringify(newData));
+      localStorage.setItem('iq_stealth_v1_data', JSON.stringify(newData));
     }
   };
 
@@ -92,7 +84,7 @@ export function useGameData() {
     save(updated);
   };
 
-  const addRewards = (rewards: { xp?: number, coins?: number, tickets?: number, boxes?: number }) => {
+  const addRewards = (rewards: { xp?: number, coins?: number, tickets?: number, boxes?: number, passXp?: number }) => {
     let newXP = data.xp + (rewards.xp || 0);
     let newLevel = data.level;
     const xpThreshold = data.level * 1000;
@@ -102,10 +94,19 @@ export function useGameData() {
       newLevel += 1;
     }
 
+    let newPassXp = data.passXp + (rewards.passXp || 0);
+    let newPassLevel = data.passLevel;
+    if (newPassXp >= 1000) {
+      newPassXp -= 1000;
+      newPassLevel += 1;
+    }
+
     const updated: GameData = {
       ...data,
       xp: newXP,
       level: newLevel,
+      passLevel: newPassLevel,
+      passXp: newPassXp,
       coins: data.coins + (rewards.coins || 0),
       tickets: data.tickets + (rewards.tickets || 0),
       inventory: {
@@ -129,6 +130,7 @@ export function useGameData() {
       const rewards = {
         coins: Math.floor(Math.random() * 500) + 100,
         xp: Math.floor(Math.random() * 200) + 50,
+        passXp: Math.floor(Math.random() * 100) + 50,
       };
       addRewards({ ...rewards, boxes: -1 });
       return rewards;
@@ -136,12 +138,5 @@ export function useGameData() {
     return null;
   };
 
-  return { 
-    data, 
-    updateData, 
-    addRewards, 
-    useEnergy, 
-    openBox,
-    isLoaded 
-  };
+  return { data, updateData, addRewards, useEnergy, openBox, isLoaded };
 }
