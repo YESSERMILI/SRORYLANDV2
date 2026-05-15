@@ -19,12 +19,12 @@ function ArenaContent() {
   const searchParams = useSearchParams();
   const mode = searchParams.get("mode") || "casual";
   
-  const { addRewards, recordTournamentScore } = useGameData();
+  const { addRewards } = useGameData();
   
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [questions, setQuestions] = useState<AdaptiveQuizQuestionGenerationOutput[]>([]);
   const [loading, setLoading] = useState(true);
-  const [timeLeft, setTimeLeft] = useState(12);
+  const [timeLeft, setTimeLeft] = useState(15);
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [wordInput, setWordInput] = useState("");
@@ -39,7 +39,7 @@ function ArenaContent() {
     setSelectedAnswer(null);
     setWordInput("");
     setIsCorrect(null);
-    setTimeLeft(12);
+    setTimeLeft(15);
     
     try {
       const res = await adaptiveQuizQuestionGeneration({
@@ -96,7 +96,7 @@ function ArenaContent() {
     setIsCorrect(correct);
     
     if (correct) {
-      setScore(prev => prev + 250 + (timeLeft * 20));
+      setScore(prev => prev + 250 + (timeLeft * 10));
     }
 
     try {
@@ -121,14 +121,14 @@ function ArenaContent() {
         setCurrentQuestionIndex(prev => prev + 1);
         fetchQuestion();
       }
-    }, 4000);
+    }, 3500);
   };
 
   if (loading && questions.length <= currentQuestionIndex) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-10 gap-6">
-        <div className="w-12 h-12 border-4 border-t-primary border-slate-200 rounded-full animate-spin" />
-        <p className="text-sm font-bold text-slate-500">Loading Question...</p>
+      <div className="flex-1 flex flex-col items-center justify-center p-10 gap-8">
+        <div className="w-16 h-16 border-4 border-t-primary border-white/5 rounded-full animate-spin shadow-[0_0_40px_rgba(251,191,36,0.1)]" />
+        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/20">Loading Question...</p>
       </div>
     );
   }
@@ -136,22 +136,22 @@ function ArenaContent() {
   const currentQ = questions[currentQuestionIndex];
 
   return (
-    <div className="flex-1 flex flex-col max-w-4xl mx-auto w-full p-6 lg:p-12 gap-8">
+    <div className="flex-1 flex flex-col max-w-4xl mx-auto w-full p-6 lg:p-12 gap-8 dark">
       
       {/* Header Info */}
-      <div className="flex items-center justify-between p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm">
-        <Link href="/play" className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
-          <ChevronLeft className="w-6 h-6 text-slate-400" />
+      <div className="flex items-center justify-between p-4 bg-card/40 backdrop-blur-xl border border-white/5 rounded-3xl shadow-2xl">
+        <Link href="/play" className="p-2 hover:bg-white/5 rounded-xl transition-all">
+          <ChevronLeft className="w-6 h-6 text-white/40" />
         </Link>
         <div className="flex flex-col items-center">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Question</span>
-          <span className="text-lg font-bold">
-            {currentQuestionIndex + 1} of {QUESTION_LIMIT}
+          <span className="text-[9px] font-black uppercase tracking-[0.3em] text-white/20">Question</span>
+          <span className="text-lg font-black italic">
+            {currentQuestionIndex + 1} / {QUESTION_LIMIT}
           </span>
         </div>
         <div className={cn(
-          "flex items-center gap-2 px-4 py-1.5 rounded-full font-bold text-sm",
-          timeLeft < 5 ? "bg-red-50 text-red-500" : "bg-blue-50 text-blue-500"
+          "flex items-center gap-2 px-4 py-2 rounded-2xl font-black text-sm italic",
+          timeLeft < 5 ? "bg-red-500/10 text-red-500" : "bg-primary/10 text-primary"
         )}>
           <Clock className="w-4 h-4" />
           <span>{timeLeft}s</span>
@@ -160,29 +160,31 @@ function ArenaContent() {
 
       <div className="flex-1 flex flex-col gap-8">
         {/* Question Area */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 lg:p-16 rounded-[2.5rem] shadow-sm text-center space-y-8 flex flex-col items-center justify-center min-h-[350px]">
-          <div className="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{currentQ.category}</span>
+        <div className="bg-card/40 backdrop-blur-xl border border-white/5 p-10 lg:p-16 rounded-[3rem] shadow-2xl text-center space-y-8 flex flex-col items-center justify-center min-h-[350px] relative overflow-hidden">
+          <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/5 blur-[60px] rounded-full" />
+          
+          <div className="px-3 py-1 bg-white/5 rounded-full relative z-10">
+            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-primary">{currentQ.category}</span>
           </div>
           
-          <div className="max-w-2xl w-full">
+          <div className="max-w-2xl w-full relative z-10">
             {currentQ.type === 'word-scramble' ? (
               <div className="space-y-4">
-                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Unscramble the word:</p>
-                <h2 className="text-5xl lg:text-7xl font-extrabold tracking-tighter text-primary">{currentQ.scrambled}</h2>
+                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">Unscramble the word:</p>
+                <h2 className="text-5xl lg:text-7xl font-black italic uppercase tracking-tighter text-primary">{currentQ.scrambled}</h2>
               </div>
             ) : currentQ.type === 'missing-letters' ? (
               <div className="space-y-4">
-                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Complete the word:</p>
-                <h2 className="text-5xl lg:text-7xl font-extrabold tracking-tighter text-primary">{currentQ.display}</h2>
+                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">Complete the word:</p>
+                <h2 className="text-5xl lg:text-7xl font-black italic uppercase tracking-tighter text-primary">{currentQ.display}</h2>
               </div>
             ) : currentQ.type === 'emoji-clue' ? (
               <div className="space-y-4">
-                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">What is this?</p>
-                <div className="text-7xl lg:text-8xl">{currentQ.question}</div>
+                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">What is this?</p>
+                <div className="text-7xl lg:text-8xl drop-shadow-2xl">{currentQ.question}</div>
               </div>
             ) : (
-              <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              <h2 className="text-2xl lg:text-4xl font-black italic uppercase tracking-tight leading-tight">
                 {currentQ.question}
               </h2>
             )}
@@ -192,9 +194,9 @@ function ArenaContent() {
         {/* Interaction Console */}
         <div className="space-y-6">
           {explanation && (
-            <div className="p-5 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900/40 rounded-2xl flex items-start gap-4 animate-in slide-in-from-bottom-2">
-              <Lightbulb className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
-              <p className="text-sm font-medium text-blue-900 dark:text-blue-200">{explanation}</p>
+            <div className="p-6 bg-primary/5 border border-primary/20 rounded-[2rem] flex items-start gap-4 animate-in slide-in-from-bottom-2 duration-500">
+              <Lightbulb className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+              <p className="text-sm font-bold text-primary/80 leading-relaxed">{explanation}</p>
             </div>
           )}
 
@@ -211,10 +213,10 @@ function ArenaContent() {
                     onClick={() => handleAnswer(option)}
                     disabled={isCorrect !== null}
                     className={cn(
-                      "p-6 text-left rounded-2xl font-bold text-lg transition-all border flex items-center justify-between group",
-                      !isSelected && !showCorrect && "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-primary hover:bg-slate-50",
-                      showCorrect && "bg-emerald-50 dark:bg-emerald-900/20 border-emerald-500 text-emerald-700 dark:text-emerald-400",
-                      showWrong && "bg-red-50 dark:bg-red-900/20 border-red-500 text-red-700 dark:text-red-400"
+                      "p-6 text-left rounded-[2rem] font-black italic uppercase text-sm transition-all border flex items-center justify-between group",
+                      !isSelected && !showCorrect && "bg-card/40 border-white/5 hover:border-primary/40 hover:bg-white/5",
+                      showCorrect && "bg-emerald-500/10 border-emerald-500 text-emerald-500",
+                      showWrong && "bg-red-500/10 border-red-500 text-red-500"
                     )}
                   >
                     <span>{option}</span>
@@ -232,15 +234,15 @@ function ArenaContent() {
                   onChange={(e) => setWordInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleAnswer(wordInput)}
                   disabled={isCorrect !== null}
-                  placeholder="Type your answer here..."
-                  className="h-20 text-3xl font-bold text-center rounded-2xl border-2 focus:border-primary bg-white dark:bg-slate-900 shadow-sm"
+                  placeholder="Type your answer..."
+                  className="h-20 text-3xl font-black italic text-center rounded-[2rem] border-white/10 bg-card/40 focus:border-primary/50 shadow-2xl uppercase"
                   autoFocus
                 />
               </div>
               <Button 
                 onClick={() => handleAnswer(wordInput)}
                 disabled={!wordInput || isCorrect !== null}
-                className="h-14 rounded-xl text-lg font-bold"
+                className="h-16 rounded-2xl text-xs font-black uppercase italic tracking-widest bg-primary text-black"
               >
                 Submit Answer <Send className="w-4 h-4 ml-2" />
               </Button>
@@ -254,7 +256,7 @@ function ArenaContent() {
 
 export default function ArenaPage() {
   return (
-    <SceneContainer className="bg-slate-50 dark:bg-slate-950">
+    <SceneContainer className="bg-background">
       <Suspense fallback={null}>
         <ArenaContent />
       </Suspense>

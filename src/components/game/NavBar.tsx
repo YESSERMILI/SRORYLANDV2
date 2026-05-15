@@ -27,42 +27,12 @@ export function NavBar() {
 
   return (
     <>
-      {/* Desktop Top Nav */}
-      <header className="fixed top-0 left-0 right-0 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 z-[100] hidden lg:flex items-center justify-center">
-        <div className="w-full max-w-7xl px-8 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <Zap className="w-5 h-5 text-white" />
-            </div>
-            <span className="font-bold text-lg tracking-tight">QuizMind</span>
-          </div>
-          
-          <nav className="flex items-center gap-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.href;
-              const Icon = item.icon;
-              return (
-                <Link 
-                  key={item.id} 
-                  href={item.href}
-                  className={cn(
-                    "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all",
-                    isActive 
-                      ? "bg-primary text-white shadow-sm" 
-                      : "text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800"
-                  )}
-                >
-                  <Icon className="w-4 h-4" />
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+      {/* Desktop Sidebar Rail */}
+      <nav className="fixed left-6 top-1/2 -translate-y-1/2 w-20 hidden lg:flex flex-col items-center py-8 gap-6 bg-card/40 backdrop-blur-xl border border-white/5 rounded-full z-[100] shadow-2xl">
+        <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center mb-4">
+          <Zap className="w-6 h-6 text-black" />
         </div>
-      </header>
-
-      {/* Mobile Bottom Nav */}
-      <nav className="fixed bottom-0 left-0 right-0 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-[100] flex lg:hidden items-center justify-around px-2">
+        
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -71,17 +41,36 @@ export function NavBar() {
               key={item.id} 
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 flex-1 transition-all",
-                isActive ? "text-primary" : "text-slate-400 hover:text-slate-600"
+                "p-3 rounded-full transition-all relative group",
+                isActive 
+                  ? "bg-primary text-black" 
+                  : "text-slate-400 hover:text-white hover:bg-white/5"
               )}
             >
-              <div className={cn(
-                "p-1.5 rounded-lg transition-all",
-                isActive && "bg-primary/10"
-              )}>
-                <Icon className={cn("w-5 h-5", isActive ? "stroke-[2.5px]" : "stroke-[1.5px]")} />
-              </div>
-              <span className="text-[10px] font-bold">{item.label}</span>
+              <Icon className="w-5 h-5" />
+              <span className="absolute left-16 px-3 py-1 bg-black text-white text-[10px] font-bold rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                {item.label}
+              </span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* Mobile Bottom Bar */}
+      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm h-16 bg-card/60 backdrop-blur-2xl border border-white/5 rounded-full z-[100] flex lg:hidden items-center justify-around px-4 shadow-2xl">
+        {NAV_ITEMS.map((item) => {
+          const isActive = pathname === item.href;
+          const Icon = item.icon;
+          return (
+            <Link 
+              key={item.id} 
+              href={item.href}
+              className={cn(
+                "flex flex-col items-center justify-center transition-all",
+                isActive ? "text-primary scale-110" : "text-slate-500"
+              )}
+            >
+              <Icon className={cn("w-5 h-5", isActive ? "stroke-[2.5px]" : "stroke-[1.5px]")} />
             </Link>
           );
         })}
