@@ -1,15 +1,14 @@
-
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { SceneContainer } from "@/components/game/SceneContainer";
-import { GameButton } from "@/components/game/GameButton";
-import { Trophy, Coins, Zap, Share2, RotateCcw, Home, ChevronLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Trophy, Coins, Zap, RotateCcw, Home, Share2 } from "lucide-react";
 import { useGameData } from "@/hooks/use-game-data";
 import { useEffect, useState, Suspense } from "react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { SegmentedProgress } from "@/components/game/SegmentedProgress";
+import { Progress } from "@/components/ui/progress";
 
 function ResultsContent() {
   const router = useRouter();
@@ -23,118 +22,86 @@ function ResultsContent() {
     setMounted(true);
   }, []);
 
-  const isVictory = score > 600;
-  const xpGained = score + 500;
-  const coinsGained = Math.floor(score / 2);
-
   if (!mounted) return null;
 
+  const isVictory = score > 600;
+
   return (
-    <div className="flex-1 flex flex-col w-full max-w-2xl mx-auto px-6 py-10 lg:py-12 overflow-y-auto no-scrollbar pb-32">
-      
-      <header className="flex items-center justify-between mb-10">
-         <Link href="/home" className="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all">
-            <ChevronLeft className="w-5 h-5 text-white/30" />
-         </Link>
-         <div className="text-center">
-            <p className="text-[9px] font-black uppercase tracking-[0.4em] text-primary mb-0.5 italic">TERMINATED</p>
-            <span className="text-[10px] font-black italic uppercase tracking-[0.2em] text-white/20">{mode} protocol</span>
-         </div>
-         <div className="w-10" />
+    <div className="flex-1 flex flex-col w-full max-w-2xl mx-auto px-6 py-12 space-y-12">
+      <header className="text-center space-y-2">
+        <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight">Quiz Complete!</h1>
+        <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">{mode} session finished</p>
       </header>
 
-      <div className="flex flex-col items-center gap-10 animate-in zoom-in-95 duration-500">
-         
-         <div className="relative group">
-            <div className={cn(
-               "absolute inset-0 blur-[80px] opacity-10 rounded-full",
-               isVictory ? "bg-primary" : "bg-white/10"
-            )} />
-            <div className={cn(
-               "w-40 h-40 lg:w-56 lg:h-56 flex items-center justify-center relative z-10 border-2 bg-black shadow-xl",
-               isVictory ? "border-primary" : "border-white/10"
-            )}>
-               <Trophy className={cn(
-                  "w-20 h-20 lg:w-28 lg:h-28",
-                  isVictory ? "text-primary drop-shadow-[0_0_20px_rgba(16,185,129,0.3)]" : "text-white/20"
-               )} />
-            </div>
-         </div>
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-10 flex flex-col items-center gap-10 shadow-lg text-center">
+        <div className="relative">
+          <div className={cn(
+            "w-24 h-24 rounded-full flex items-center justify-center transition-all duration-1000",
+            isVictory ? "bg-amber-100 dark:bg-amber-900/20" : "bg-slate-100 dark:bg-slate-800"
+          )}>
+            <Trophy className={cn("w-12 h-12", isVictory ? "text-amber-500" : "text-slate-300")} />
+          </div>
+          {isVictory && (
+            <div className="absolute inset-0 bg-amber-400 blur-3xl opacity-20 animate-pulse rounded-full" />
+          )}
+        </div>
 
-         <div className="text-center space-y-2">
-            <h1 className="text-5xl lg:text-7xl font-black uppercase tracking-tighter italic leading-none text-white">
-              {isVictory ? 'DOMINATED' : 'COMPLETE'}
-            </h1>
-            <p className="text-[10px] font-black uppercase tracking-[0.6em] text-white/20 italic">SCORE: {score.toLocaleString()}</p>
-         </div>
+        <div className="space-y-1">
+          <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Your Final Score</p>
+          <h2 className="text-6xl font-black text-slate-900 dark:text-white tracking-tighter">{score.toLocaleString()}</h2>
+        </div>
 
-         <div className="w-full grid grid-cols-2 gap-4">
-            <div className="p-6 bg-black/40 border border-primary/20 text-center space-y-3 relative">
-               <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
-               <div className="w-8 h-8 bg-primary/10 flex items-center justify-center mx-auto">
-                 <Zap className="w-4 h-4 text-primary" />
-               </div>
-               <div className="space-y-0.5">
-                  <span className="text-[8px] font-black text-white/30 uppercase tracking-[0.2em]">INTELLIGENCE_XP</span>
-                  <h4 className="text-3xl font-black tracking-tighter text-white italic">+{xpGained}</h4>
-               </div>
+        <div className="w-full grid grid-cols-2 gap-4">
+          <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-2xl flex flex-col items-center gap-2">
+            <Zap className="w-6 h-6 text-primary" />
+            <div className="text-center">
+              <p className="text-[10px] font-bold text-slate-400 uppercase">XP Gained</p>
+              <p className="text-2xl font-black">+{score + 500}</p>
             </div>
+          </div>
+          <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-2xl flex flex-col items-center gap-2">
+            <Coins className="w-6 h-6 text-amber-500" />
+            <div className="text-center">
+              <p className="text-[10px] font-bold text-slate-400 uppercase">Credits</p>
+              <p className="text-2xl font-black">+{Math.floor(score / 2)}</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-            <div className="p-6 bg-black/40 border border-white/10 text-center space-y-3 relative">
-               <div className="w-8 h-8 bg-white/5 flex items-center justify-center mx-auto">
-                 <Coins className="w-4 h-4 text-white/60" />
-               </div>
-               <div className="space-y-0.5">
-                  <span className="text-[8px] font-black text-white/30 uppercase tracking-[0.2em]">CURRENCY</span>
-                  <h4 className="text-3xl font-black tracking-tighter text-white italic">+{coinsGained}</h4>
-               </div>
-            </div>
-         </div>
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl space-y-6">
+        <div className="flex items-center gap-4">
+          <img src={data.avatar} alt="Avatar" className="w-14 h-14 rounded-full border-2 border-primary" />
+          <div className="flex-1">
+            <h4 className="text-lg font-bold">{data.username}</h4>
+            <p className="text-xs font-bold text-slate-400 uppercase">Level {data.level} Operative</p>
+          </div>
+          <div className="text-right">
+            <p className="text-2xl font-black text-primary">{data.rank}</p>
+            <p className="text-[10px] font-bold text-slate-400 uppercase">Current Rank</p>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <div className="flex justify-between text-xs font-bold text-slate-400">
+            <span>XP Progress</span>
+            <span>{data.xp % 1000}/1000</span>
+          </div>
+          <Progress value={(data.xp % 1000) / 10} className="h-2" />
+        </div>
+      </div>
 
-         <div className="w-full p-8 bg-black/60 border border-white/5 space-y-6 shadow-xl relative">
-            <div className="flex items-center justify-between">
-               <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 border border-white/10 p-1 bg-black relative">
-                     <img src={data.avatar} alt="Profile" className="w-full h-full object-cover" />
-                  </div>
-                  <div className="flex flex-col">
-                     <span className="text-xl font-black uppercase tracking-tight italic text-white leading-none mb-1">{data.username}</span>
-                     <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.1em] italic">LVL {data.level} OPERATIVE</span>
-                  </div>
-               </div>
-               <div className="text-right">
-                  <span className="text-[8px] font-black text-primary uppercase italic tracking-widest">RANK</span>
-                  <p className="text-2xl font-black tracking-tighter text-white italic">{data.rank.toUpperCase()}</p>
-               </div>
-            </div>
-
-            <div className="space-y-3">
-               <div className="flex justify-between text-[9px] font-black uppercase text-white/20 italic tracking-[0.2em]">
-                  <span>XP_PROGRESS</span>
-                  <span>{data.xp % 1000}/1000 XP</span>
-               </div>
-               <SegmentedProgress value={(data.xp % 1000) / 10} segments={15} className="h-1.5" />
-            </div>
-         </div>
-
-         <div className="w-full flex flex-col gap-4 mt-4">
-            <GameButton className="w-full h-16 text-lg rounded-none italic" variant="primary" onClick={() => router.push("/play")} glow>
-              <RotateCcw className="w-5 h-5 mr-3" /> RESTART_SESSION
-            </GameButton>
-            <div className="grid grid-cols-2 gap-4">
-               <button 
-                onClick={() => router.push("/home")}
-                className="h-14 border border-white/10 text-[10px] font-black uppercase tracking-[0.2em] italic transition-all flex items-center justify-center gap-3 hover:bg-white/5 text-white/30 hover:text-white"
-               >
-                  <Home className="w-4 h-4" /> HUB
-               </button>
-               <button 
-                className="h-14 border border-white/10 text-[10px] font-black uppercase tracking-[0.2em] italic transition-all flex items-center justify-center gap-3 hover:bg-white/5 text-white/30 hover:text-white"
-               >
-                  <Share2 className="w-4 h-4" /> SIGNAL
-               </button>
-            </div>
-         </div>
+      <div className="flex flex-col gap-4">
+        <Button className="h-16 text-lg font-bold rounded-2xl" onClick={() => router.push("/play")}>
+          <RotateCcw className="w-5 h-5 mr-3" /> Play Again
+        </Button>
+        <div className="grid grid-cols-2 gap-4">
+          <Button variant="outline" className="h-14 rounded-2xl font-bold" onClick={() => router.push("/home")}>
+            <Home className="w-4 h-4 mr-2" /> Back Home
+          </Button>
+          <Button variant="outline" className="h-14 rounded-2xl font-bold">
+            <Share2 className="w-4 h-4 mr-2" /> Share Result
+          </Button>
+        </div>
       </div>
     </div>
   );
@@ -142,8 +109,8 @@ function ResultsContent() {
 
 export default function ResultsPage() {
   return (
-    <SceneContainer>
-      <Suspense fallback={<div className="flex-1 flex items-center justify-center text-[10px] font-black text-white/10 uppercase tracking-[0.5em] animate-pulse italic">DECRYPTING...</div>}>
+    <SceneContainer className="bg-slate-50 dark:bg-slate-950">
+      <Suspense fallback={null}>
         <ResultsContent />
       </Suspense>
     </SceneContainer>

@@ -6,7 +6,7 @@ import { SceneContainer } from "@/components/game/SceneContainer";
 import { adaptiveQuizQuestionGeneration, AdaptiveQuizQuestionGenerationOutput } from "@/ai/flows/adaptive-quiz-question-generation";
 import { personalizedAnswerExplanation } from "@/ai/flows/personalized-answer-explanation";
 import { useGameData } from "@/hooks/use-game-data";
-import { Clock, ChevronLeft, Zap, CheckCircle2, XCircle, Target, Send } from "lucide-react";
+import { Clock, ChevronLeft, CheckCircle2, XCircle, Lightbulb, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
@@ -18,20 +18,18 @@ function ArenaContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const mode = searchParams.get("mode") || "casual";
-  const tournamentId = searchParams.get("id");
   
   const { addRewards, recordTournamentScore } = useGameData();
   
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [questions, setQuestions] = useState<AdaptiveQuizQuestionGenerationOutput[]>([]);
   const [loading, setLoading] = useState(true);
-  const [timeLeft, setTimeLeft] = useState(mode === 'tournament' ? 8 : 12);
+  const [timeLeft, setTimeLeft] = useState(12);
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [wordInput, setWordInput] = useState("");
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [explanation, setExplanation] = useState<string | null>(null);
-  const [gameOver, setGameOver] = useState(false);
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -41,11 +39,11 @@ function ArenaContent() {
     setSelectedAnswer(null);
     setWordInput("");
     setIsCorrect(null);
-    setTimeLeft(mode === 'tournament' ? 8 : 12);
+    setTimeLeft(12);
     
     try {
       const res = await adaptiveQuizQuestionGeneration({
-        difficultyLevel: mode === 'tournament' ? 'hard' : 'medium',
+        difficultyLevel: 'medium',
         previousQuestions: questions.map(q => q.question),
         mode: mode as any
       });
@@ -61,7 +59,7 @@ function ArenaContent() {
   }, []);
 
   useEffect(() => {
-    if (loading || gameOver || selectedAnswer || isCorrect !== null) {
+    if (loading || selectedAnswer || isCorrect !== null) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
     }
@@ -76,10 +74,10 @@ function ArenaContent() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [loading, gameOver, selectedAnswer, isCorrect]);
+  }, [loading, selectedAnswer, isCorrect]);
 
   useEffect(() => {
-    if (timeLeft === 0 && !selectedAnswer && !loading && !gameOver && isCorrect === null) {
+    if (timeLeft === 0 && !selectedAnswer && !loading && isCorrect === null) {
       handleAnswer("");
     }
   }, [timeLeft]);
@@ -98,26 +96,22 @@ function ArenaContent() {
     setIsCorrect(correct);
     
     if (correct) {
-      setScore(prev => prev + 250 + (timeLeft * 25));
+      setScore(prev => prev + 250 + (timeLeft * 20));
     }
 
     try {
       const explainRes = await personalizedAnswerExplanation({
         question: currentQ.question,
-        userAnswer: answer || "EXPIRED",
+        userAnswer: answer || "Time Expired",
         correctAnswer: currentQ.correctAnswer
       });
       setExplanation(explainRes.explanation);
     } catch (e) {
-      setExplanation(`SYSTEM_LOG: Correct answer was "${currentQ.correctAnswer}"`);
+      setExplanation(`The correct answer was "${currentQ.correctAnswer}".`);
     }
 
     setTimeout(() => {
       if (currentQuestionIndex + 1 >= QUESTION_LIMIT) {
-        setGameOver(true);
-        if (mode === 'tournament' && tournamentId) {
-          recordTournamentScore(parseInt(tournamentId), score);
-        }
         addRewards({
            xp: score + 500,
            coins: Math.floor(score / 2),
@@ -127,16 +121,14 @@ function ArenaContent() {
         setCurrentQuestionIndex(prev => prev + 1);
         fetchQuestion();
       }
-    }, 4500);
+    }, 4000);
   };
 
   if (loading && questions.length <= currentQuestionIndex) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-10 gap-8">
-        <div className="w-16 h-16 border-4 border-t-primary border-white/5 rounded-full animate-spin relative">
-           <div className="absolute inset-4 bg-primary/20 rounded-full animate-pulse" />
-        </div>
-        <p className="text-xs font-black uppercase tracking-[0.5em] text-primary animate-pulse italic">SYNCING_ARENA_DATA...</p>
+      <div className="flex-1 flex flex-col items-center justify-center p-10 gap-6">
+        <div className="w-12 h-12 border-4 border-t-primary border-slate-200 rounded-full animate-spin" />
+        <p className="text-sm font-bold text-slate-500">Loading Question...</p>
       </div>
     );
   }
@@ -144,69 +136,65 @@ function ArenaContent() {
   const currentQ = questions[currentQuestionIndex];
 
   return (
-    <div className="flex-1 flex flex-col p-6 lg:p-12 w-full max-w-6xl mx-auto gap-8 overflow-y-auto no-scrollbar pb-32">
+    <div className="flex-1 flex flex-col max-w-4xl mx-auto w-full p-6 lg:p-12 gap-8">
       
-      {/* HUD Header */}
-      <div className="flex items-center justify-between p-4 glass-panel rounded-2xl relative overflow-hidden border-white/5">
-        <div className="absolute top-0 left-0 w-1.5 h-full bg-primary" />
-        <Link href="/play" className="p-2 hover:bg-white/5 transition-all rounded-xl">
-          <ChevronLeft className="w-6 h-6 text-white/30" />
+      {/* Header Info */}
+      <div className="flex items-center justify-between p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm">
+        <Link href="/play" className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+          <ChevronLeft className="w-6 h-6 text-slate-400" />
         </Link>
         <div className="flex flex-col items-center">
-          <span className="text-[9px] font-black uppercase tracking-[0.4em] text-white/20 mb-1">ARENA_PROTOCOL</span>
-          <span className="text-lg font-black text-white italic leading-none">
-            0{currentQuestionIndex + 1} / 0{QUESTION_LIMIT}
+          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Question</span>
+          <span className="text-lg font-bold">
+            {currentQuestionIndex + 1} of {QUESTION_LIMIT}
           </span>
         </div>
         <div className={cn(
-          "flex items-center gap-3 px-5 py-2 glass-panel rounded-xl transition-all duration-300 font-black italic",
-          timeLeft < 4 ? "border-destructive text-destructive bg-destructive/10 animate-pulse" : "border-primary/20 text-primary bg-primary/5"
+          "flex items-center gap-2 px-4 py-1.5 rounded-full font-bold text-sm",
+          timeLeft < 5 ? "bg-red-50 text-red-500" : "bg-blue-50 text-blue-500"
         )}>
           <Clock className="w-4 h-4" />
-          <span className="text-base tracking-tighter">{timeLeft}S</span>
+          <span>{timeLeft}s</span>
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col gap-6">
-        {/* Arena Visualization Area */}
-        <div className="flex-1 flex flex-col items-center justify-center text-center p-10 lg:p-20 glass-panel rounded-[3rem] border-white/5 relative overflow-hidden group min-h-[400px] lg:min-h-[480px]">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/5 blur-[120px] pointer-events-none" />
-          
-          <div className="flex items-center gap-3 px-4 py-1.5 glass-panel rounded-full border-primary/20 bg-primary/5 mb-10 shadow-inner">
-            <Target className="w-4 h-4 text-primary" />
-            <span className="text-[10px] font-black text-primary uppercase tracking-[0.4em] italic leading-none">{currentQ.category}</span>
+      <div className="flex-1 flex flex-col gap-8">
+        {/* Question Area */}
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 lg:p-16 rounded-[2.5rem] shadow-sm text-center space-y-8 flex flex-col items-center justify-center min-h-[350px]">
+          <div className="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{currentQ.category}</span>
           </div>
           
-          <div className="max-w-4xl">
+          <div className="max-w-2xl w-full">
             {currentQ.type === 'word-scramble' ? (
-              <div className="space-y-8">
-                <p className="text-[10px] text-white/30 font-black uppercase tracking-[0.5em] italic leading-none">DECRYPT_STRING:</p>
-                <span className="text-6xl lg:text-9xl font-black text-white tracking-[0.2em] block italic drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">{currentQ.scrambled}</span>
+              <div className="space-y-4">
+                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Unscramble the word:</p>
+                <h2 className="text-5xl lg:text-7xl font-extrabold tracking-tighter text-primary">{currentQ.scrambled}</h2>
               </div>
             ) : currentQ.type === 'missing-letters' ? (
-              <div className="space-y-8">
-                <p className="text-[10px] text-white/30 font-black uppercase tracking-[0.5em] italic leading-none">COMPLETE_PATTERN:</p>
-                <span className="text-6xl lg:text-9xl font-black text-white tracking-[0.2em] block italic drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">{currentQ.display}</span>
+              <div className="space-y-4">
+                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Complete the word:</p>
+                <h2 className="text-5xl lg:text-7xl font-extrabold tracking-tighter text-primary">{currentQ.display}</h2>
               </div>
             ) : currentQ.type === 'emoji-clue' ? (
-              <div className="space-y-8">
-                <p className="text-[10px] text-white/30 font-black uppercase tracking-[0.5em] italic leading-none">VISUAL_DECODE:</p>
-                <span className="text-8xl lg:text-[10rem] block leading-none filter drop-shadow-xl">{currentQ.question}</span>
+              <div className="space-y-4">
+                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">What is this?</p>
+                <div className="text-7xl lg:text-8xl">{currentQ.question}</div>
               </div>
             ) : (
-              <h2 className="text-3xl lg:text-7xl font-black tracking-tighter leading-[0.9] italic text-white uppercase max-w-4xl mx-auto drop-shadow-sm">
+              <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tight leading-tight">
                 {currentQ.question}
               </h2>
             )}
           </div>
         </div>
 
-        {/* Dynamic Action Console */}
-        <div className="flex flex-col gap-6">
+        {/* Interaction Console */}
+        <div className="space-y-6">
           {explanation && (
-            <div className="p-6 glass-panel rounded-2xl border-l-4 border-primary flex items-start gap-5 animate-in slide-in-from-left-6 bg-black/60 shadow-xl">
-              <Zap className="w-6 h-6 text-primary shrink-0 mt-1" />
-              <p className="text-sm lg:text-base text-white/70 leading-relaxed font-black italic uppercase tracking-tight">{explanation}</p>
+            <div className="p-5 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900/40 rounded-2xl flex items-start gap-4 animate-in slide-in-from-bottom-2">
+              <Lightbulb className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
+              <p className="text-sm font-medium text-blue-900 dark:text-blue-200">{explanation}</p>
             </div>
           )}
 
@@ -214,9 +202,8 @@ function ArenaContent() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-12">
               {currentQ.options?.map((option, i) => {
                 const isSelected = selectedAnswer === option;
-                const isCorrectOption = isSelected && isCorrect === true;
-                const isWrongOption = isSelected && isCorrect === false;
-                const showTruth = isCorrect !== null && option.toUpperCase() === currentQ.correctAnswer.toUpperCase();
+                const showCorrect = isCorrect !== null && option.toUpperCase() === currentQ.correctAnswer.toUpperCase();
+                const showWrong = isSelected && isCorrect === false;
                 
                 return (
                   <button 
@@ -224,39 +211,38 @@ function ArenaContent() {
                     onClick={() => handleAnswer(option)}
                     disabled={isCorrect !== null}
                     className={cn(
-                      "p-6 lg:p-10 text-left glass-panel rounded-[2rem] transition-all font-black text-xl italic uppercase tracking-tighter relative flex items-center justify-between group overflow-hidden",
-                      !isSelected && !showTruth && "border-white/5 bg-white/5 hover:border-primary/50",
-                      isCorrectOption && "border-primary bg-primary/10 text-primary shadow-[0_0_30px_rgba(16,185,129,0.2)]",
-                      isWrongOption && "border-destructive bg-destructive/10 text-destructive",
-                      showTruth && !isSelected && "border-primary/40 bg-black text-primary/70"
+                      "p-6 text-left rounded-2xl font-bold text-lg transition-all border flex items-center justify-between group",
+                      !isSelected && !showCorrect && "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-primary hover:bg-slate-50",
+                      showCorrect && "bg-emerald-50 dark:bg-emerald-900/20 border-emerald-500 text-emerald-700 dark:text-emerald-400",
+                      showWrong && "bg-red-50 dark:bg-red-900/20 border-red-500 text-red-700 dark:text-red-400"
                     )}
                   >
-                    <span className="truncate pr-6">{option}</span>
-                    {isSelected && isCorrect === true && <CheckCircle2 className="w-7 h-7" />}
-                    {isSelected && isCorrect === false && <XCircle className="w-7 h-7" />}
+                    <span>{option}</span>
+                    {showCorrect && <CheckCircle2 className="w-5 h-5" />}
+                    {showWrong && <XCircle className="w-5 h-5" />}
                   </button>
                 );
               })}
             </div>
           ) : (
             <div className="flex flex-col gap-4 pb-12">
-              <div className="relative group">
+              <div className="relative">
                 <Input 
                   value={wordInput}
                   onChange={(e) => setWordInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleAnswer(wordInput)}
                   disabled={isCorrect !== null}
-                  placeholder="AWAITING_INPUT_DATA..."
-                  className="h-20 lg:h-28 text-4xl lg:text-7xl font-black text-center rounded-[2rem] border-white/10 bg-black/60 focus:border-primary text-white italic placeholder:text-white/5 shadow-inner"
+                  placeholder="Type your answer here..."
+                  className="h-20 text-3xl font-bold text-center rounded-2xl border-2 focus:border-primary bg-white dark:bg-slate-900 shadow-sm"
                   autoFocus
                 />
               </div>
               <Button 
                 onClick={() => handleAnswer(wordInput)}
                 disabled={!wordInput || isCorrect !== null}
-                className="h-16 lg:h-20 rounded-[1.5rem] text-lg font-black uppercase italic tracking-[0.3em] bg-primary text-black hover:bg-white transition-all shadow-[0_0_40px_rgba(16,185,129,0.3)]"
+                className="h-14 rounded-xl text-lg font-bold"
               >
-                EXECUTE_SYNC <Send className="w-5 h-5 ml-3" />
+                Submit Answer <Send className="w-4 h-4 ml-2" />
               </Button>
             </div>
           )}
@@ -268,7 +254,7 @@ function ArenaContent() {
 
 export default function ArenaPage() {
   return (
-    <SceneContainer>
+    <SceneContainer className="bg-slate-50 dark:bg-slate-950">
       <Suspense fallback={null}>
         <ArenaContent />
       </Suspense>
