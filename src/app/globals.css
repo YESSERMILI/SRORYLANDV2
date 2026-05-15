@@ -23,7 +23,7 @@
     --border: 222 47% 15%;
     --input: 222 47% 15%;
     --ring: 239 84% 67%;
-    --radius: 1.25rem;
+    --radius: 1.5rem;
   }
 }
 
@@ -53,14 +53,14 @@
   @apply bg-slate-900/40 backdrop-blur-xl border border-white/5 shadow-2xl transition-all duration-300 hover:border-primary/30;
 }
 
-.text-balance {
-  text-wrap: balance;
-}
-
 .glow-indigo {
-  box-shadow: 0 0 20px -5px hsla(239, 84%, 67%, 0.3);
+  box-shadow: 0 0 30px -5px hsla(239, 84%, 67%, 0.2);
 }
 
 .glow-cyan {
-  box-shadow: 0 0 20px -5px hsla(199, 89%, 48%, 0.3);
+  box-shadow: 0 0 30px -5px hsla(199, 89%, 48%, 0.2);
+}
+
+.text-balance {
+  text-wrap: balance;
 }

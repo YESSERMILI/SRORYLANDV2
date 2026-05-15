@@ -27,13 +27,13 @@ export function NavBar() {
 
   return (
     <>
-      {/* Desktop Navigation - Top Floating Header */}
-      <nav className="fixed top-6 left-1/2 -translate-x-1/2 w-full max-w-5xl hidden lg:flex items-center justify-between px-8 py-4 bg-slate-900/60 backdrop-blur-2xl border border-white/5 rounded-full z-[100] shadow-2xl">
+      {/* Desktop Navigation - Top Fixed Header */}
+      <nav className="fixed top-0 left-0 w-full h-20 hidden lg:flex items-center justify-between px-12 bg-slate-950/60 backdrop-blur-2xl border-b border-white/5 z-[100] shadow-2xl">
         <Link href="/home" className="flex items-center gap-3 group">
           <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center glow-indigo group-hover:scale-105 transition-transform">
             <Zap className="w-5 h-5 text-white fill-white/20" />
           </div>
-          <span className="font-black text-lg tracking-tight uppercase italic text-white">Quiz<span className="text-primary">Mind</span></span>
+          <span className="font-black text-xl tracking-tight uppercase italic text-white">Quiz<span className="text-primary">Mind</span></span>
         </Link>
         
         <div className="flex items-center gap-2">
@@ -45,7 +45,7 @@ export function NavBar() {
                 key={item.id} 
                 href={item.href}
                 className={cn(
-                  "px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2",
+                  "px-6 py-2.5 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2.5",
                   isActive 
                     ? "bg-primary text-white shadow-lg shadow-primary/20" 
                     : "text-white/40 hover:text-white hover:bg-white/5"
@@ -59,8 +59,8 @@ export function NavBar() {
         </div>
       </nav>
 
-      {/* Mobile Navigation - Bottom Bar */}
-      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md h-16 bg-slate-900/90 backdrop-blur-3xl border border-white/10 rounded-2xl z-[100] flex lg:hidden items-center justify-around px-2 shadow-2xl">
+      {/* Mobile Navigation - Bottom Bar Pill */}
+      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md h-16 bg-slate-900/90 backdrop-blur-3xl border border-white/10 rounded-3xl z-[100] flex lg:hidden items-center justify-around px-2 shadow-2xl">
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -69,12 +69,12 @@ export function NavBar() {
               key={item.id} 
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center w-12 h-12 rounded-xl transition-all",
+                "flex flex-col items-center justify-center w-12 h-12 rounded-2xl transition-all",
                 isActive ? "text-primary scale-110" : "text-white/30"
               )}
             >
               <Icon className="w-5 h-5" />
-              <span className="text-[8px] font-bold mt-1 uppercase tracking-tighter">{item.label}</span>
+              <span className="text-[8px] font-black mt-1 uppercase tracking-tighter">{item.label}</span>
             </Link>
           );
         })}
