@@ -1,4 +1,3 @@
-
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -22,7 +21,7 @@ export function SegmentedProgress({ value, segments = 10, className, colorClassN
             className={cn(
               "h-full flex-1 transition-all duration-300 rounded-[1px]",
               isActive 
-                ? (colorClassName || "bg-gradient-to-b from-primary to-primary/60") 
+                ? (colorClassName || "bg-primary shadow-[0_0_10px_rgba(16,185,129,0.5)]") 
                 : "bg-white/5"
             )}
           />

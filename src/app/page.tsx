@@ -56,7 +56,7 @@ export default function SplashPage() {
           <div className="relative flex flex-col items-center">
             <div className="absolute -inset-24 bg-primary/10 blur-[120px] rounded-full" />
             
-            <div className="w-20 h-20 bg-primary flex items-center justify-center shadow-[0_0_60px_rgba(255,102,0,0.4)] relative">
+            <div className="w-20 h-20 bg-primary flex items-center justify-center shadow-[0_0_60px_rgba(16,185,129,0.4)] relative">
               <Activity className="w-10 h-10 text-black" />
               <div className="absolute -top-1 -right-1 w-3 h-3 bg-white" />
               <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-white" />

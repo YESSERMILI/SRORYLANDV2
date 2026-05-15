@@ -11,17 +11,17 @@ interface GameButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export function GameButton({ children, variant = 'primary', glow = false, className, ...props }: GameButtonProps) {
   const variants = {
-    primary: "bg-primary text-white shadow-[0_0_30px_rgba(37,99,235,0.3)]",
-    secondary: "bg-secondary text-white shadow-[0_0_30px_rgba(14,165,233,0.3)]",
-    gold: "bg-accent text-black shadow-[0_0_30px_rgba(245,158,11,0.3)]",
-    outline: "bg-transparent border-2 border-white/10 text-white hover:border-primary/40",
+    primary: "bg-primary text-black shadow-[0_0_30px_rgba(16,185,129,0.3)]",
+    secondary: "bg-white/5 border border-white/10 text-white hover:bg-white/10",
+    gold: "bg-yellow-400 text-black shadow-[0_0_30px_rgba(250,204,21,0.3)]",
+    outline: "bg-transparent border border-primary/40 text-primary hover:bg-primary/10",
     destructive: "bg-destructive text-white shadow-[0_0_30px_rgba(220,38,38,0.3)]"
   };
 
   return (
     <button
       className={cn(
-        "relative py-4 px-10 rounded-2xl font-black uppercase tracking-widest text-xs transition-all duration-300 active:scale-95 group overflow-hidden select-none",
+        "relative py-4 px-10 rounded-2xl font-black uppercase tracking-widest text-[10px] transition-all duration-300 active:scale-95 group overflow-hidden select-none italic",
         variants[variant],
         className
       )}
