@@ -16,24 +16,24 @@
     --secondary-foreground: 0 0% 0%;
     --muted: 0 0% 12%;
     --muted-foreground: 0 0% 60%;
-    --accent: 0 0% 15%;
+    --accent: 345 100% 50%; /* Tactical Crimson */
     --accent-foreground: 0 0% 98%;
     --destructive: 0 100% 50%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 15%;
     --input: 0 0% 12%;
     --ring: 66 100% 50%;
-    --radius: 1rem;
+    --radius: 1.25rem;
   }
 }
 
 @layer base {
   * { @apply border-border; }
-  body { @apply bg-background text-foreground antialiased selection:bg-primary selection:text-black font-sans; }
+  body { @apply bg-background text-foreground antialiased selection:bg-primary selection:text-black font-sans overflow-x-hidden; }
 }
 
 .hud-glass {
-  @apply bg-zinc-950/60 backdrop-blur-xl border border-white/10 shadow-2xl;
+  @apply bg-black/60 backdrop-blur-2xl border border-white/10 shadow-2xl;
 }
 
 .hud-border {
@@ -57,21 +57,13 @@
   animation: scan-line 6s linear infinite;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(230, 255, 0, 0.4)); }
+  50% { filter: drop-shadow(0 0 25px rgba(230, 255, 0, 0.7)); }
 }
 
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-.glow-primary {
-  box-shadow: 0 0 30px rgba(230, 255, 0, 0.2);
-}
-
-.glow-text-primary {
-  text-shadow: 0 0 20px rgba(230, 255, 0, 0.4);
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
 }
 
 /* Hide scrollbar */
