@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 222 47% 2%;
+    --background: 0 0% 0%;
     --foreground: 0 0% 100%;
-    --card: 222 47% 3%;
+    --card: 266 100% 64%;
     --card-foreground: 0 0% 100%;
-    --popover: 222 47% 2%;
+    --popover: 0 0% 0%;
     --popover-foreground: 0 0% 100%;
-    --primary: 239 84% 67%;
+    --primary: 266 100% 64%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 188 90% 50%;
+    --secondary: 84 100% 59%;
     --secondary-foreground: 222 47% 4%;
-    --muted: 222 47% 10%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 188 90% 50%;
-    --accent-foreground: 222 47% 4%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 84 100% 59%;
+    --accent-foreground: 0 0% 0%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 222 47% 12%;
-    --input: 222 47% 12%;
-    --ring: 188 90% 50%;
-    --radius: 0rem;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 84 100% 59%;
+    --radius: 2rem;
   }
 }
 
@@ -32,7 +32,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-slate-950 text-white antialiased selection:bg-secondary/30 selection:text-white overflow-x-hidden;
+    @apply bg-black text-white antialiased selection:bg-secondary/30 selection:text-white overflow-x-hidden;
     font-family: 'Inter', sans-serif;
   }
 }
@@ -40,54 +40,34 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-.modular-border {
-  @apply border border-white/5 relative bg-slate-900/20 transition-all duration-300;
-}
-
-.modular-border::before {
-  content: '';
-  @apply absolute -top-[1px] -left-[1px] w-2 h-2 border-t border-l border-secondary/60;
-}
-
-.modular-border::after {
-  content: '';
-  @apply absolute -bottom-[1px] -right-[1px] w-2 h-2 border-b border-r border-secondary/60;
-}
-
-.grid-bg {
-  background-image: linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
-  background-size: 60px 60px;
+.bento-card {
+  @apply rounded-[2.5rem] overflow-hidden relative transition-all duration-500 hover:scale-[1.01] active:scale-[0.99];
 }
 
 .glow-text-secondary {
-  text-shadow: 0 0 30px hsla(188, 90% , 50%, 0.5);
+  text-shadow: 0 0 30px hsla(84, 100%, 59%, 0.4);
 }
 
 .glow-text-primary {
-  text-shadow: 0 0 30px hsla(239, 84%, 67%, 0.5);
+  text-shadow: 0 0 30px hsla(266, 100%, 64%, 0.4);
 }
 
-.terminal-scanline {
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    transparent 50%,
-    rgba(6, 182, 212, 0.03) 50%,
-    rgba(6, 182, 212, 0.03)
-  );
-  background-size: 100% 4px;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-@keyframes ticker {
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+@keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
-@keyframes shimmer {
-  0% { transform: translateX(-100%) skewX(-15deg); }
-  100% { transform: translateX(200%) skewX(-15deg); }
+.animate-marquee {
+  animation: marquee 20s linear infinite;
 }
 
-.animate-ticker { animation: ticker 30s linear infinite; }
-.animate-shimmer { animation: shimmer 2s infinite linear; }
+.text-impact {
+  @apply font-black italic uppercase tracking-tighter leading-[0.85];
+}

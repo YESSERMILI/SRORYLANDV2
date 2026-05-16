@@ -4,19 +4,12 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { useGameData } from "@/hooks/use-game-data";
-import { Cpu, Terminal } from "lucide-react";
+import { Cpu } from "lucide-react";
 
 export default function SplashPage() {
   const router = useRouter();
   const [progress, setProgress] = useState(0);
-  const [status, setStatus] = useState("LOADING...");
   const { isLoaded, data } = useGameData();
-
-  const statuses = [
-    "LOADING...",
-    "CONNECTING...",
-    "READY!",
-  ];
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -34,55 +27,42 @@ export default function SplashPage() {
           }, 800);
           return 100;
         }
-        
-        const statusIndex = Math.floor((prev / 100) * statuses.length);
-        if (statuses[statusIndex]) setStatus(statuses[statusIndex]);
-        
         return prev + 2;
       });
-    }, 30);
+    }, 20);
 
     return () => clearInterval(interval);
   }, [isLoaded, data, router]);
 
   return (
-    <SceneContainer className="flex items-center justify-center bg-black overflow-hidden">
-      <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden opacity-5 terminal-scanline" />
-
-      <div className="flex flex-col items-center gap-12 text-center relative z-10 max-w-sm w-full p-8 animate-in zoom-in-95 duration-1000">
-        <div className="relative">
-          <div className="absolute -inset-10 bg-secondary/10 blur-[60px] rounded-full animate-pulse" />
-          <div className="w-16 h-16 modular-border flex items-center justify-center bg-slate-950 relative z-10 border-white/10">
-            <Cpu className="w-6 h-6 text-secondary animate-pulse" />
+    <SceneContainer className="flex items-center justify-center bg-black">
+      <div className="flex flex-col items-center gap-12 text-center animate-in zoom-in-95 duration-1000">
+        
+        {/* Animated Hero Logo */}
+        <div className="relative group">
+          <div className="absolute -inset-10 bg-primary/20 blur-[60px] rounded-full animate-pulse group-hover:bg-primary/40 transition-all" />
+          <div className="w-24 h-24 rounded-[2rem] bg-primary flex items-center justify-center relative z-10 animate-float">
+            <Cpu className="w-10 h-10 text-white" />
           </div>
         </div>
         
         <div className="space-y-4">
-          <h1 className="text-4xl lg:text-5xl font-black tracking-tighter text-white uppercase italic leading-none glow-text-secondary">
-            QUIZ <span className="text-secondary">MIND</span>
+          <h1 className="text-6xl lg:text-8xl text-impact text-white glow-text-primary">
+            QUIZ MIND
           </h1>
-          <div className="flex items-center justify-center gap-3">
-            <Terminal className="w-4 h-4 text-secondary/40" />
-            <p className="text-[9px] font-black uppercase tracking-[0.4em] text-white/30 italic">VERSION 2.0</p>
-          </div>
+          <p className="text-[10px] font-black text-white/30 uppercase tracking-[0.5em] italic">SYSTEM INITIALIZING</p>
         </div>
 
-        <div className="w-full space-y-6 pt-8">
+        <div className="w-64 space-y-4">
           <div className="flex justify-between items-end px-1">
-            <span className="text-[10px] font-black text-secondary/80 uppercase tracking-widest italic">{status}</span>
-            <span className="text-sm font-black text-secondary italic">{Math.floor(progress)}%</span>
+            <span className="text-[10px] font-black text-secondary uppercase tracking-widest italic">LOADING...</span>
+            <span className="text-sm font-black text-white italic">{Math.floor(progress)}%</span>
           </div>
-          <div className="h-2 w-full bg-white/5 modular-border border-white/5 overflow-hidden p-[1px]">
+          <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden p-[1px]">
             <div 
-              className="h-full bg-secondary transition-all duration-300 relative"
+              className="h-full bg-secondary transition-all duration-300 rounded-full"
               style={{ width: `${progress}%` }}
-            >
-              <div className="absolute inset-0 bg-white/20 animate-shimmer" />
-            </div>
-          </div>
-          <div className="flex justify-between px-2">
-             <span className="text-[7px] font-bold text-white/10 uppercase italic">ONLINE</span>
-             <span className="text-[7px] font-bold text-white/10 uppercase italic">SYNCED</span>
+            />
           </div>
         </div>
       </div>

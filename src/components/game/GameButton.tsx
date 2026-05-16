@@ -2,37 +2,34 @@
 
 import { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 
 interface GameButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
-  glow?: boolean;
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'black';
+  showIcon?: boolean;
 }
 
-export function GameButton({ children, variant = 'primary', glow = false, className, ...props }: GameButtonProps) {
+export function GameButton({ children, variant = 'primary', showIcon = true, className, ...props }: GameButtonProps) {
   const variants = {
-    primary: "bg-secondary text-slate-950 border-none hover:bg-white hover:text-black",
-    secondary: "bg-white text-black border-none hover:bg-secondary hover:text-black",
-    outline: "bg-transparent border border-white/10 text-white hover:border-secondary hover:text-secondary",
-    ghost: "bg-transparent text-white/30 hover:text-white"
+    primary: "bg-primary text-white hover:bg-white hover:text-black",
+    secondary: "bg-secondary text-black hover:bg-white",
+    outline: "bg-transparent border-2 border-white/20 text-white hover:border-secondary hover:text-secondary",
+    ghost: "bg-transparent text-white/40 hover:text-white",
+    black: "bg-black text-white hover:bg-secondary hover:text-black"
   };
 
   return (
     <button
       className={cn(
-        "relative py-4 px-8 font-black uppercase tracking-[0.2em] text-[10px] transition-all duration-300 active:scale-95 group overflow-hidden italic modular-border",
+        "group relative flex items-center justify-between px-8 py-5 rounded-full font-black uppercase italic text-[11px] tracking-widest transition-all duration-300 active:scale-95",
         variants[variant],
-        glow && "shadow-[0_0_30px_rgba(6,182,212,0.35)]",
         className
       )}
       {...props}
     >
-      <span className="relative z-10 flex items-center justify-center gap-4">
-        {children}
-      </span>
-      {glow && (
-        <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity animate-shimmer" />
-      )}
+      <span>{children}</span>
+      {showIcon && <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 ml-4" />}
     </button>
   );
 }
