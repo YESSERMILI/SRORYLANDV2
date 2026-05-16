@@ -64,8 +64,8 @@
   text-shadow: 0 0 30px hsla(188, 90% , 50%, 0.5);
 }
 
-.glow-indigo {
-  filter: drop-shadow(0 0 15px hsla(239, 84%, 67%, 0.4));
+.glow-text-primary {
+  text-shadow: 0 0 30px hsla(239, 84%, 67%, 0.5);
 }
 
 .terminal-scanline {
@@ -89,12 +89,5 @@
   100% { transform: translateX(200%) skewX(-15deg); }
 }
 
-@keyframes glitch {
-  0%, 100% { transform: translate(0); }
-  33% { transform: translate(-2px, 2px); }
-  66% { transform: translate(2px, -2px); }
-}
-
 .animate-ticker { animation: ticker 30s linear infinite; }
 .animate-shimmer { animation: shimmer 2s infinite linear; }
-.animate-glitch { animation: glitch 0.3s infinite; }

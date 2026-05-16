@@ -1,4 +1,3 @@
-
 "use client";
 
 import { SceneContainer } from "@/components/game/SceneContainer";
@@ -52,8 +51,8 @@ export default function HomePage() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-3">
                     <h1 className="text-2xl font-black uppercase tracking-tighter text-white italic leading-none">{data.username}</h1>
-                    <button onClick={logout} className="p-1 hover:text-destructive transition-colors opacity-30 hover:opacity-100">
-                      <LogOut className="w-3.5 h-3.5" />
+                    <button onClick={logout} title="Log Out" className="p-1 hover:text-destructive transition-colors opacity-30 hover:opacity-100">
+                      <LogOut className="w-4 h-4" />
                     </button>
                   </div>
                   <div className="flex items-center gap-3">
@@ -130,7 +129,7 @@ export default function HomePage() {
              
              <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
                 <span className="text-[8px] font-black text-white/20 uppercase tracking-widest italic">V2.0</span>
-                <MousePointer2 className="w-4 h-4 text-secondary group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                <MousePointer2 className="w-5 h-5 text-secondary group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
              </div>
           </Link>
         </div>
@@ -160,7 +159,7 @@ export default function HomePage() {
                     <div className="flex items-center gap-6 pt-6">
                        <div className="h-14 px-10 bg-secondary text-black font-black uppercase italic text-[11px] tracking-widest hover:bg-white transition-all modular-border border-none flex items-center justify-center">JOIN GAME</div>
                        <div className="flex items-center gap-2.5">
-                          <Ticket className="w-4 h-4 text-secondary" />
+                          <Ticket className="w-5 h-5 text-secondary" />
                           <span className="text-xl font-black italic">3</span>
                        </div>
                     </div>
@@ -255,7 +254,7 @@ export default function HomePage() {
                   <span>NEXT REWARD</span>
                   <span className="text-white/60">{data.passXp} / 1000 XP</span>
                 </div>
-                <div className="h-1.5 w-full bg-slate-950 border border-white/5 overflow-hidden p-[1px]">
+                <div className="h-2 w-full bg-slate-950 border border-white/5 overflow-hidden p-[1px]">
                    <div 
                     className="h-full bg-secondary shadow-[0_0_10px_rgba(6,182,212,0.3)] transition-all duration-500"
                     style={{ width: `${data.passXp / 10}%` }}
