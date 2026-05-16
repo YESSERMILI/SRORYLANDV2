@@ -39,11 +39,11 @@ export interface GameData {
 }
 
 const DEFAULT_DATA: GameData = {
-  username: "Commander",
+  username: "COMMANDER",
   avatar: "https://picsum.photos/seed/12/200/200",
   level: 1,
   xp: 0,
-  coins: 999999999,
+  coins: 999999999, // Testing Credits
   tickets: 99,
   energy: 10,
   rank: 'Bronze',
@@ -52,7 +52,7 @@ const DEFAULT_DATA: GameData = {
   isPro: false,
   passLevel: 1,
   passXp: 150,
-  clan: "Alpha Team",
+  clan: "QUANTUM_NODE",
   tournaments: [],
   inventory: {
     boxes: 5,
@@ -61,7 +61,7 @@ const DEFAULT_DATA: GameData = {
   stats: {
     battles: 0,
     duels: 0,
-    accuracy: 85,
+    accuracy: 95,
     winRate: 0
   }
 };
@@ -72,7 +72,7 @@ export function useGameData() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('iq_platform_v2_data');
+      const saved = localStorage.getItem('quantum_bento_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
         setData({
@@ -92,7 +92,7 @@ export function useGameData() {
   const save = (newData: GameData) => {
     setData(newData);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('iq_platform_v2_data', JSON.stringify(newData));
+      localStorage.setItem('quantum_bento_v1', JSON.stringify(newData));
     }
   };
 
@@ -103,13 +103,13 @@ export function useGameData() {
 
   const logout = () => {
     if (typeof window !== 'undefined') {
-      localStorage.removeItem('iq_platform_v2_data');
+      localStorage.removeItem('quantum_bento_v1');
       window.location.href = "/";
     }
   };
 
   const upgradeToPro = () => {
-    updateData({ isPro: true, energy: 99 });
+    updateData({ isPro: true, energy: 999 });
   };
 
   const addRewards = (rewards: { xp?: number, coins?: number, tickets?: number, boxes?: number, passXp?: number }) => {
@@ -189,9 +189,9 @@ export function useGameData() {
   const openBox = () => {
     if ((data.inventory?.boxes || 0) > 0) {
       const rewards = {
-        coins: Math.floor(Math.random() * 500) + 100,
-        xp: Math.floor(Math.random() * 200) + 50,
-        passXp: Math.floor(Math.random() * 100) + 50,
+        coins: Math.floor(Math.random() * 1000) + 500,
+        xp: Math.floor(Math.random() * 500) + 200,
+        passXp: Math.floor(Math.random() * 200) + 100,
       };
       addRewards({ ...rewards, boxes: -1 });
       return rewards;
