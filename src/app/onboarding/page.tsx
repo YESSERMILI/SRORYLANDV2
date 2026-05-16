@@ -6,7 +6,7 @@ import { SceneContainer } from "@/components/game/SceneContainer";
 import { GameButton } from "@/components/game/GameButton";
 import { useGameData } from "@/hooks/use-game-data";
 import { Input } from "@/components/ui/input";
-import { Terminal, PackageOpen, Ticket, Coins, Check, User } from "lucide-react";
+import { PackageOpen, Ticket, Coins, Check, User } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
