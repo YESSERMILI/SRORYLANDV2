@@ -26,8 +26,8 @@ export default function OnboardingPage() {
       username,
       avatar: selectedAvatar,
       isNewUser: false,
-      coins: 999999999,
-      tickets: 99,
+      coins: 1000,
+      tickets: 5,
       xp: 0,
       level: 1,
     });
@@ -35,13 +35,13 @@ export default function OnboardingPage() {
   };
 
   return (
-    <SceneContainer className="flex items-center justify-center p-6 min-h-screen">
+    <SceneContainer className="flex items-center justify-center p-6">
       <div className="w-full max-w-2xl flex flex-col items-center gap-12 text-center">
         
         {step === 1 && (
           <div className="w-full space-y-12 animate-in fade-in slide-in-from-bottom-8 duration-700">
             <div className="space-y-6">
-              <div className="w-20 h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto">
+              <div className="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto">
                 <User className="w-10 h-10 text-primary" />
               </div>
               <h1 className="text-6xl text-impact text-white">IDENTITY</h1>
@@ -125,11 +125,11 @@ export default function OnboardingPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-md mx-auto">
                <div className="hud-glass p-8 rounded-3xl border border-white/10 flex flex-col items-center gap-4">
                   <span className="text-technical">Initial_Credits</span>
-                  <span className="text-3xl font-black italic text-white tracking-tighter">999,999,999</span>
+                  <span className="text-3xl font-black italic text-white tracking-tighter">1,000</span>
                </div>
                <div className="hud-glass p-8 rounded-3xl border border-white/10 flex flex-col items-center gap-4">
                   <span className="text-technical">Neural_Passes</span>
-                  <span className="text-3xl font-black italic text-white">99</span>
+                  <span className="text-3xl font-black italic text-white">5</span>
                </div>
             </div>
 

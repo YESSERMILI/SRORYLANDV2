@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
+    --background: 0 0% 2%;
     --foreground: 0 0% 98%;
-    --card: 240 10% 6%;
+    --card: 0 0% 4%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
+    --popover: 0 0% 2%;
     --popover-foreground: 0 0% 98%;
-    --primary: 65 100% 50%; /* Hyper Yellow */
-    --primary-foreground: 240 10% 4%;
+    --primary: 66 100% 50%; /* Hyper Yellow */
+    --primary-foreground: 0 0% 0%;
     --secondary: 184 100% 50%; /* Electric Cyan */
-    --secondary-foreground: 240 10% 4%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 142 70% 45%; 
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 100% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 65 100% 50%;
-    --radius: 0.75rem;
+    --border: 0 0% 15%;
+    --input: 0 0% 12%;
+    --ring: 66 100% 50%;
+    --radius: 1rem;
   }
 }
 
@@ -33,7 +33,7 @@
 }
 
 .hud-glass {
-  @apply bg-zinc-950/40 backdrop-blur-xl border border-white/5 shadow-2xl;
+  @apply bg-zinc-950/40 backdrop-blur-2xl border border-white/5 shadow-2xl;
 }
 
 .hud-border {
@@ -41,11 +41,11 @@
 }
 
 .text-impact {
-  @apply font-black tracking-tighter uppercase italic;
+  @apply font-black tracking-tighter uppercase italic leading-none;
 }
 
 .text-technical {
-  @apply font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground;
+  @apply font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground;
 }
 
 @keyframes scan-line {
@@ -64,4 +64,23 @@
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+.glow-primary {
+  box-shadow: 0 0 30px rgba(230, 255, 0, 0.2);
+}
+
+.glow-text-primary {
+  text-shadow: 0 0 20px rgba(230, 255, 0, 0.4);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }

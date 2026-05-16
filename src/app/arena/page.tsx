@@ -136,7 +136,7 @@ function ArenaContent() {
           </Link>
           <div className="flex flex-col">
             <span className="text-technical text-primary/60">ARENA_NODE_{currentQuestionIndex + 1}/5</span>
-            <h1 className="text-2xl font-black italic uppercase text-white tracking-tighter">PRISM_ARENA</h1>
+            <h1 className="text-2xl font-black italic uppercase text-white tracking-tighter">NEURAL_ARENA</h1>
           </div>
         </div>
         
@@ -151,7 +151,7 @@ function ArenaContent() {
         </div>
       </div>
 
-      <div className="flex-1 max-w-4xl mx-auto w-full px-6 py-12 flex flex-col gap-10">
+      <div className="flex-1 max-w-4xl mx-auto w-full px-6 py-12 flex flex-col gap-10 justify-center">
         
         {/* QUESTION PANEL */}
         <div className="hud-glass p-12 md:p-24 rounded-[3rem] border border-white/10 relative overflow-hidden bg-primary/5">
@@ -255,7 +255,6 @@ function ArenaContent() {
           )}
         </div>
       </div>
-      <div className="h-20 md:hidden" /> {/* MOBILE SPACING */}
     </div>
   );
 }

@@ -55,70 +55,70 @@ export default function RewardsPage() {
     <SceneContainer className="md:pl-24 pb-24 md:pb-0">
       <NavBar />
       
-      {/* SOLARIS HEADER */}
-      <header className="p-8 lg:p-12 flex items-center justify-between sticky top-0 z-50 bg-slate-950 border-b-4 border-primary/20 w-full">
+      {/* HUD HEADER */}
+      <header className="p-6 md:p-8 flex items-center justify-between sticky top-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-white/5 w-full">
         <div className="flex items-center gap-6">
-          <Link href="/home" className="w-12 h-12 bg-white/5 border-2 border-white/10 flex items-center justify-center hover:bg-primary hover:text-black transition-all">
-            <ChevronLeft className="w-6 h-6" />
+          <Link href="/home" className="w-10 h-10 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+            <ChevronLeft className="w-5 h-5" />
           </Link>
           <div>
-            <span className="text-technical text-primary">Neural_Vault</span>
-            <p className="text-3xl font-black uppercase text-white">ASSETS</p>
+            <span className="text-technical text-primary">Neural_Vault_System</span>
+            <p className="text-lg font-black italic uppercase text-white">Asset_Vault</p>
           </div>
         </div>
-        <div className="flex items-center gap-6">
-           <div className="flex items-center gap-3 px-6 py-3 bg-black border-2 border-primary/20">
-              <Coins className="w-5 h-5 text-primary" />
-              <span className="text-2xl font-black italic text-white">{data.coins.toLocaleString()}</span>
+        <div className="flex items-center gap-4">
+           <div className="flex items-center gap-3 px-5 py-2 rounded-xl bg-black/40 border border-primary/20 shadow-lg">
+              <Coins className="w-4 h-4 text-primary" />
+              <span className="text-lg font-black italic text-white">{data.coins.toLocaleString()}</span>
            </div>
-           <div className="flex items-center gap-3 px-6 py-3 bg-black border-2 border-secondary/20">
-              <Ticket className="w-5 h-5 text-secondary" />
-              <span className="text-2xl font-black italic text-white">{data.tickets}</span>
+           <div className="flex items-center gap-3 px-5 py-2 rounded-xl bg-black/40 border border-secondary/20 shadow-lg">
+              <Ticket className="w-4 h-4 text-secondary" />
+              <span className="text-lg font-black italic text-white">{data.tickets}</span>
            </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto p-8 lg:p-12 flex flex-col gap-16 w-full mb-20">
+      <main className="max-w-7xl mx-auto p-6 lg:p-12 flex flex-col gap-10 w-full mb-20">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
            
            {/* BOX EXTRACTOR */}
-           <div className="lg:col-span-4 flex flex-col gap-8">
-              <div className="solaris-card p-12 relative overflow-hidden bg-primary/5 border-primary/20 text-center flex flex-col items-center gap-10">
+           <div className="lg:col-span-4 flex flex-col gap-6">
+              <div className="hud-glass p-10 rounded-[2.5rem] relative overflow-hidden bg-primary/5 border-primary/20 text-center flex flex-col items-center gap-8">
                 <div className={cn(
-                  "w-40 h-40 flex items-center justify-center relative transition-all duration-1000",
+                  "w-32 h-32 flex items-center justify-center relative transition-all duration-1000",
                   opening ? "scale-110 rotate-12" : ""
                 )}>
-                  <Package className="w-full h-full text-primary drop-shadow-[0_0_20px_rgba(245,158,11,0.3)]" />
+                  <Package className="w-full h-full text-primary drop-shadow-[0_0_20px_rgba(230,255,0,0.3)]" />
                   {opening && <div className="absolute inset-0 bg-primary/20 rounded-full animate-ping" />}
                 </div>
 
-                <div className="space-y-2">
-                   <h3 className="text-5xl font-black uppercase text-white tracking-tighter">
+                <div className="space-y-1">
+                   <h3 className="text-4xl font-black italic uppercase text-white tracking-tighter">
                      {data.inventory?.boxes || 0} NODES
                    </h3>
                    <p className="text-technical">EXTRACTABLE_ASSETS</p>
                 </div>
 
                 {loot && (
-                  <div className="absolute inset-0 bg-slate-950/95 z-50 flex flex-col items-center justify-center p-12 animate-in fade-in zoom-in duration-500">
-                    <Sparkles className="w-16 h-16 text-primary mb-8 animate-bounce" />
-                    <h4 className="text-technical text-primary mb-10 tracking-[0.5em]">EXTRACTION_SUCCESS</h4>
-                    <div className="grid grid-cols-2 gap-10 w-full">
-                      <div className="flex flex-col items-center gap-2">
-                        <Coins className="w-8 h-8 text-primary" />
-                        <span className="text-4xl font-black italic text-white">+{loot.coins}</span>
-                        <span className="text-[10px] font-mono text-white/40 uppercase">CREDITS</span>
+                  <div className="absolute inset-0 bg-zinc-950/95 z-50 flex flex-col items-center justify-center p-8 animate-in fade-in zoom-in duration-500">
+                    <Sparkles className="w-12 h-12 text-primary mb-6 animate-bounce" />
+                    <h4 className="text-technical text-primary mb-8 tracking-[0.5em]">EXTRACTION_SUCCESS</h4>
+                    <div className="grid grid-cols-2 gap-8 w-full">
+                      <div className="flex flex-col items-center gap-1">
+                        <Coins className="w-6 h-6 text-primary" />
+                        <span className="text-3xl font-black italic text-white">+{loot.coins}</span>
+                        <span className="text-[9px] font-mono text-white/40 uppercase">CREDITS</span>
                       </div>
-                      <div className="flex flex-col items-center gap-2">
-                        <Zap className="w-8 h-8 text-secondary" />
-                        <span className="text-4xl font-black italic text-white">+{loot.xp}</span>
-                        <span className="text-[10px] font-mono text-white/40 uppercase">XP_UNITS</span>
+                      <div className="flex flex-col items-center gap-1">
+                        <Zap className="w-6 h-6 text-secondary" />
+                        <span className="text-3xl font-black italic text-white">+{loot.xp}</span>
+                        <span className="text-[9px] font-mono text-white/40 uppercase">XP_UNITS</span>
                       </div>
                     </div>
                     <button 
                       onClick={() => setLoot(null)} 
-                      className="mt-12 bg-primary text-black px-10 py-4 font-black uppercase italic hover:bg-white transition-all"
+                      className="mt-10 bg-primary text-black px-8 py-3 rounded-xl font-black uppercase italic hover:bg-white transition-all"
                     >
                       ACKNOWLEDGE
                     </button>
@@ -128,36 +128,36 @@ export default function RewardsPage() {
                 <button 
                   onClick={handleOpenBox}
                   disabled={(data.inventory?.boxes || 0) === 0 || opening}
-                  className="w-full h-20 bg-primary text-black font-black uppercase text-2xl tracking-tighter hover:bg-white disabled:opacity-30 transition-all shadow-[8px_8px_0px_rgba(255,255,255,0.05)]"
+                  className="w-full h-16 bg-primary text-black rounded-2xl font-black uppercase italic text-lg tracking-widest hover:scale-[1.02] disabled:opacity-30 transition-all shadow-[0_0_30px_rgba(230,255,0,0.2)]"
                 >
                   {opening ? "EXTRACTING..." : "START_EXTRACTION"}
                 </button>
               </div>
 
-              <section className="space-y-6">
+              <section className="space-y-4">
                  <div className="flex items-center gap-3">
-                    <ShoppingBag className="w-5 h-5 text-primary" />
+                    <ShoppingBag className="w-4 h-4 text-primary" />
                     <h3 className="text-technical">Protocol_Shop</h3>
                  </div>
-                 <div className="flex flex-col gap-4">
+                 <div className="flex flex-col gap-3">
                     {[
-                       { name: 'Solar Boost', cost: 1500, icon: Zap, color: 'text-primary' },
-                       { name: 'Ember Core', cost: 600, icon: Cpu, color: 'text-secondary' },
+                       { name: 'Neural Boost', cost: 1500, icon: Zap, color: 'text-primary' },
+                       { name: 'Core Sync', cost: 600, icon: Cpu, color: 'text-secondary' },
                        { name: 'Stream Link', cost: 900, icon: Wifi, color: 'text-white' },
                     ].map((perk, i) => (
                        <button 
                         key={i} 
                         onClick={() => handleBuyPerk(perk.name, perk.cost)}
-                        className="solaris-card p-6 flex items-center justify-between group"
+                        className="hud-glass p-5 rounded-2xl flex items-center justify-between group hover:border-primary/40 transition-all"
                        >
                           <div className="flex items-center gap-4">
-                             <div className="w-12 h-12 bg-slate-900 flex items-center justify-center group-hover:bg-primary transition-all">
-                                <perk.icon className={cn("w-6 h-6", perk.color, "group-hover:text-black")} />
+                             <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-primary transition-all">
+                                <perk.icon className={cn("w-5 h-5", perk.color, "group-hover:text-black")} />
                              </div>
-                             <span className="text-lg font-black uppercase italic text-white">{perk.name}</span>
+                             <span className="text-sm font-black uppercase italic text-white">{perk.name}</span>
                           </div>
-                          <div className="flex items-center gap-2 text-primary font-black">
-                             <Coins className="w-4 h-4" /> {perk.cost}
+                          <div className="flex items-center gap-2 text-primary font-black italic">
+                             <Coins className="w-3.5 h-3.5" /> {perk.cost}
                           </div>
                        </button>
                     ))}
@@ -166,44 +166,44 @@ export default function RewardsPage() {
            </div>
 
            {/* RAFFLE TERMINAL */}
-           <div className="lg:col-span-8 flex flex-col gap-10">
-              <section className="space-y-8">
+           <div className="lg:col-span-8 flex flex-col gap-8">
+              <section className="space-y-6">
                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                       <Trophy className="w-6 h-6 text-primary" />
+                    <div className="flex items-center gap-3">
+                       <Trophy className="w-4 h-4 text-primary" />
                        <h3 className="text-technical italic">Elite_Asset_Deployment</h3>
                     </div>
-                    <div className="flex items-center gap-2 text-secondary px-4 py-1 bg-secondary/10 border border-secondary/40">
+                    <div className="flex items-center gap-2 text-secondary px-3 py-1 rounded bg-secondary/10 border border-secondary/40">
                        <Lock className="w-3 h-3" />
-                       <span className="text-[10px] font-mono uppercase font-black">MASTER_LEVEL_ONLY</span>
+                       <span className="text-[9px] font-mono uppercase font-black">MASTER_LEVEL_ONLY</span>
                     </div>
                  </div>
                  
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {PRIZES.map((prize) => (
-                       <div key={prize.id} className="solaris-card overflow-hidden group">
-                          <div className="aspect-[16/10] relative overflow-hidden border-b-4 border-white/5">
+                       <div key={prize.id} className="hud-glass rounded-[2rem] overflow-hidden group hover:border-primary/20 transition-all">
+                          <div className="aspect-[16/10] relative overflow-hidden border-b border-white/5">
                              <Image 
                                src={prize.imageUrl} 
                                alt={prize.description} 
                                fill 
                                className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" 
                              />
-                             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
+                             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
                           </div>
-                          <div className="p-8 flex items-center justify-between bg-slate-950">
+                          <div className="p-6 flex items-center justify-between">
                              <div className="space-y-1">
                                 <p className="text-technical text-primary">Item_Class_S</p>
-                                <h4 className="text-2xl font-black uppercase text-white leading-none">{prize.description}</h4>
+                                <h4 className="text-xl font-black italic uppercase text-white leading-none">{prize.description}</h4>
                              </div>
                              <button 
                               onClick={() => handleEnterRaffle(prize.description, 1)}
-                              className="w-20 h-20 bg-primary text-black flex flex-col items-center justify-center gap-1 hover:bg-white transition-all shadow-[4px_4px_0px_rgba(255,255,255,0.1)]"
+                              className="w-16 h-16 rounded-2xl bg-primary text-black flex flex-col items-center justify-center gap-1 hover:scale-110 transition-all shadow-[0_0_20px_rgba(230,255,0,0.3)]"
                              >
-                                <span className="text-[10px] font-black">LINK</span>
+                                <span className="text-[9px] font-black">LINK</span>
                                 <div className="flex items-center gap-1">
-                                   <Ticket className="w-4 h-4" />
-                                   <span className="text-2xl font-black">1</span>
+                                   <Ticket className="w-3.5 h-3.5" />
+                                   <span className="text-xl font-black italic">1</span>
                                 </div>
                              </button>
                           </div>
@@ -212,30 +212,30 @@ export default function RewardsPage() {
                  </div>
               </section>
 
-              <section className="space-y-8">
+              <section className="space-y-6">
                  <div className="flex items-center gap-4">
-                    <Terminal className="w-6 h-6 text-primary" />
+                    <Terminal className="w-4 h-4 text-primary" />
                     <h3 className="text-technical">Resource_Supplies</h3>
                  </div>
-                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
                        { name: 'Pass Node', cost: 10, icon: Ticket, color: 'text-primary' },
                        { name: 'Elite Mark', cost: 25, icon: Star, color: 'text-secondary' },
-                       { name: 'Solar Icon', cost: 50, icon: Trophy, color: 'text-primary' },
+                       { name: 'Neural Icon', cost: 50, icon: Trophy, color: 'text-primary' },
                        { name: 'Sync Token', cost: 100, icon: CreditCard, color: 'text-white' },
                     ].map((item, i) => (
                        <button 
                         key={i} 
                         onClick={() => handleEnterRaffle(item.name, item.cost)}
-                        className="solaris-card p-10 flex flex-col items-center text-center gap-6 group"
+                        className="hud-glass p-6 rounded-2xl flex flex-col items-center text-center gap-4 group hover:border-primary/40 transition-all"
                        >
-                          <div className="w-16 h-16 bg-slate-900 border-2 border-white/10 flex items-center justify-center group-hover:border-primary transition-all">
-                             <item.icon className={cn("w-8 h-8", item.color)} />
+                          <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-primary transition-all">
+                             <item.icon className={cn("w-6 h-6", item.color, "group-hover:text-black")} />
                           </div>
                           <div className="space-y-1">
-                             <h5 className="text-[10px] font-black uppercase text-white/40">{item.name}</h5>
-                             <div className="flex items-center justify-center gap-2 text-2xl font-black text-white group-hover:text-primary transition-colors">
-                                <Ticket className="w-5 h-5 text-secondary" /> {item.cost}
+                             <h5 className="text-[9px] font-black uppercase text-white/40">{item.name}</h5>
+                             <div className="flex items-center justify-center gap-2 text-xl font-black italic text-white group-hover:text-primary transition-colors">
+                                <Ticket className="w-4 h-4 text-secondary" /> {item.cost}
                              </div>
                           </div>
                        </button>

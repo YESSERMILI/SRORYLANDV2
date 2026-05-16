@@ -36,16 +36,16 @@ export default function SplashPage() {
   }, [isLoaded, data, router]);
 
   return (
-    <SceneContainer className="flex items-center justify-center p-6 min-h-screen">
+    <SceneContainer className="flex items-center justify-center p-6">
       <div className="flex flex-col items-center gap-12 text-center animate-in fade-in zoom-in-95 duration-1000 max-w-lg w-full">
         
         {/* LOGO NODE */}
-        <div className="w-24 h-24 rounded-3xl bg-primary flex items-center justify-center animate-float shadow-[0_0_50px_rgba(230,255,0,0.3)]">
+        <div className="w-24 h-24 rounded-[2rem] bg-primary flex items-center justify-center animate-float shadow-[0_0_50px_rgba(230,255,0,0.3)]">
           <Zap className="w-12 h-12 text-black fill-black" />
         </div>
         
         <div className="space-y-4">
-          <h1 className="text-7xl md:text-8xl text-impact text-white tracking-tighter">QUIZ<span className="text-primary">MIND</span></h1>
+          <h1 className="text-7xl md:text-8xl text-impact text-white tracking-tighter">NEURAL<span className="text-primary">ARENA</span></h1>
           <p className="text-technical text-primary/60 animate-pulse tracking-[0.8em]">Establishing_Secure_Link</p>
         </div>
 
