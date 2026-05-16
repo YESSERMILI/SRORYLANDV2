@@ -3,7 +3,7 @@
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
-import { Coins, Trophy, Ticket, ChevronRight, Zap, Play, Star, TrendingUp } from "lucide-react";
+import { Coins, Trophy, Ticket, ChevronRight, Zap, Play, Star, Activity, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Progress } from "@/components/ui/progress";
 import { NeuralFeed } from "@/components/game/NeuralFeed";
@@ -12,144 +12,129 @@ import { cn } from "@/lib/utils";
 export default function HomePage() {
   const { data } = useGameData();
 
-  const GOALS = [
-    { id: 1, title: "Daily Challenge", progress: 3, total: 5, reward: 250 },
-    { id: 2, title: "Speed Practice", progress: 1, total: 2, reward: 150 },
+  const STATS = [
+    { label: "Accuracy", value: "94%", icon: Activity, color: "text-secondary" },
+    { label: "Win Rate", value: "68%", icon: Trophy, color: "text-primary" },
+    { label: "Streak", value: "12d", icon: Zap, color: "text-orange-400" },
   ];
 
   return (
-    <SceneContainer className="pt-24 lg:pt-32 pb-32 lg:pb-16">
+    <SceneContainer className="lg:pl-20 pb-24 lg:pb-0">
       <NavBar />
       
-      <main className="w-full max-w-6xl mx-auto px-6 flex flex-col gap-10">
+      <main className="w-full max-w-[1600px] mx-auto p-6 lg:p-12 flex flex-col gap-6">
         
-        {/* Balanced Header */}
-        <header className="flex flex-col md:flex-row items-center justify-between gap-8 bg-slate-900/30 p-8 rounded-[2.5rem] border border-white/5 backdrop-blur-xl">
-          <div className="flex items-center gap-6">
-            <div className="relative group">
-              <img src={data.avatar} alt="Profile" className="w-16 h-16 lg:w-20 lg:h-20 rounded-2xl border-2 border-primary/20 object-cover shadow-2xl group-hover:scale-105 transition-transform" />
-              <div className="absolute -bottom-2 -right-2 bg-primary text-[10px] font-black text-white px-3 py-1 rounded-lg shadow-xl glow-indigo">
-                LVL {data.level}
+        {/* Modular Header Block */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-8 modular-border bg-slate-950/40 p-8 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="flex items-center gap-6">
+              <div className="w-20 h-20 rounded-2xl border border-white/10 p-1 bg-black overflow-hidden shadow-2xl">
+                <img src={data.avatar} alt="Profile" className="w-full h-full object-cover rounded-xl" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <h1 className="text-2xl font-black uppercase tracking-tight text-white">{data.username}</h1>
+                  <span className="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold rounded uppercase">Pro</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <p className="text-[10px] font-bold text-white/30 uppercase tracking-widest">Global Ranking #124</p>
+                  <div className="w-1 h-1 rounded-full bg-white/10" />
+                  <p className="text-[10px] font-bold text-secondary uppercase tracking-widest">Verified Player</p>
+                </div>
               </div>
             </div>
-            <div>
-              <h1 className="text-2xl lg:text-3xl font-black text-white tracking-tight leading-none uppercase italic">{data.username}</h1>
-              <div className="flex items-center gap-2 mt-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <p className="text-[10px] font-black text-white/40 uppercase tracking-widest">Global Rank #42</p>
+            <div className="flex gap-10">
+              <div className="flex flex-col items-end">
+                <span className="text-[10px] font-bold text-white/20 uppercase tracking-[0.2em] mb-1">Credits</span>
+                <div className="flex items-center gap-2 text-xl font-black text-white italic">
+                   <Coins className="w-4 h-4 text-yellow-500" />
+                   <span>{data.coins.toLocaleString()}</span>
+                </div>
+              </div>
+              <div className="flex flex-col items-end">
+                <span className="text-[10px] font-bold text-white/20 uppercase tracking-[0.2em] mb-1">Passes</span>
+                <div className="flex items-center gap-2 text-xl font-black text-white italic">
+                   <Ticket className="w-4 h-4 text-primary" />
+                   <span>{data.tickets}</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-8">
-            <div className="flex flex-col items-end gap-1">
-              <div className="flex items-center gap-2 text-primary font-black text-2xl lg:text-3xl italic">
-                <Coins className="w-5 h-5" />
-                <span>{data.coins.toLocaleString()}</span>
-              </div>
-              <span className="text-[10px] text-white/40 font-black uppercase tracking-widest">Market Credits</span>
-            </div>
-            <div className="w-px h-10 bg-white/5" />
-            <div className="flex flex-col items-end gap-1">
-              <div className="flex items-center gap-2 text-secondary font-black text-2xl lg:text-3xl italic">
-                <Ticket className="w-5 h-5" />
-                <span>{data.tickets}</span>
-              </div>
-              <span className="text-[10px] text-white/40 font-black uppercase tracking-widest">Tournament Passes</span>
-            </div>
+          <div className="lg:col-span-4 modular-border bg-primary p-8 flex flex-col justify-between group cursor-pointer hover:bg-primary/90 transition-all">
+             <div className="flex justify-between items-start">
+               <Zap className="w-10 h-10 text-white fill-white/20" />
+               <ArrowUpRight className="w-6 h-6 text-white/40 group-hover:text-white transition-colors" />
+             </div>
+             <div className="space-y-1">
+               <h2 className="text-2xl font-black text-white uppercase italic tracking-tighter">Enter Matchmaking</h2>
+               <p className="text-[10px] font-bold text-white/60 uppercase tracking-widest">Current Multiplier: x2.5 XP</p>
+             </div>
+             <Link href="/play" className="absolute inset-0 z-20" />
           </div>
-        </header>
+        </div>
 
-        {/* Dashboard Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        {/* Dashboard Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
-          <div className="lg:col-span-8 space-y-8">
-            {/* Hero Card */}
-            <section className="relative h-64 lg:h-72 rounded-[3rem] overflow-hidden group shadow-2xl border border-white/10 prism-card p-12 flex flex-col justify-center">
-              <div className="absolute top-0 right-0 p-12 opacity-10 group-hover:scale-110 transition-transform duration-1000 pointer-events-none">
-                <TrendingUp className="w-64 h-64 text-primary" />
-              </div>
-              <div className="relative z-10 space-y-6">
-                <div className="flex items-center gap-2 px-4 py-1.5 bg-primary/10 rounded-full w-fit border border-primary/20">
-                  <Star className="w-3.5 h-3.5 text-primary fill-primary" />
-                  <span className="text-[10px] font-black text-primary uppercase tracking-widest">Season One</span>
+          {/* Main Activity */}
+          <div className="lg:col-span-8 flex flex-col gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {STATS.map((stat, i) => (
+                <div key={i} className="modular-border bg-slate-950/40 p-6 flex flex-col gap-4">
+                  <stat.icon className={cn("w-6 h-6", stat.color)} />
+                  <div>
+                    <p className="text-2xl font-black text-white">{stat.value}</p>
+                    <p className="text-[10px] font-bold text-white/20 uppercase tracking-widest">{stat.label}</p>
+                  </div>
                 </div>
-                <h2 className="text-3xl lg:text-5xl font-black text-white uppercase tracking-tighter leading-[0.9] italic">
-                  IMPROVE YOUR<br />KNOWLEDGE
-                </h2>
-                <Link href="/play" className="inline-flex items-center justify-center h-14 px-10 bg-primary text-white font-black rounded-2xl transition-all hover:scale-105 active:scale-95 text-xs uppercase tracking-widest shadow-xl glow-indigo">
-                  Play Now <Play className="w-4 h-4 ml-3 fill-white" />
-                </Link>
-              </div>
-            </section>
+              ))}
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-4">
-                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20 px-4">Live Activity</h3>
-                <div className="prism-card p-8 rounded-[2.5rem] h-60 overflow-hidden">
-                  <NeuralFeed />
+            <div className="modular-border bg-slate-950/20 p-8 flex-1 min-h-[400px]">
+              <div className="flex items-center justify-between mb-8">
+                <h3 className="text-xs font-black uppercase tracking-[0.3em] text-white/40 italic">Global Intelligence Feed</h3>
+                <div className="flex gap-1">
+                   <div className="w-2 h-0.5 bg-primary" />
+                   <div className="w-4 h-0.5 bg-white/10" />
                 </div>
               </div>
-
-              <div className="space-y-4">
-                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20 px-4">Your Goals</h3>
-                <div className="flex flex-col gap-4">
-                  {GOALS.map((goal) => (
-                    <div key={goal.id} className="prism-card p-6 rounded-3xl space-y-4 group">
-                      <div className="flex justify-between items-start">
-                        <div>
-                          <p className="font-black text-white text-sm uppercase italic tracking-tight">{goal.title}</p>
-                          <p className="text-[10px] text-primary font-bold uppercase mt-1">+{goal.reward} XP Reward</p>
-                        </div>
-                        <span className="text-xs font-black text-white/40">{goal.progress}/{goal.total}</span>
-                      </div>
-                      <Progress value={(goal.progress / goal.total) * 100} className="h-2 bg-white/5" />
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <NeuralFeed />
             </div>
           </div>
 
-          <aside className="lg:col-span-4 space-y-8">
-            {/* Progression Panel */}
-            <div className="prism-card p-8 rounded-[3rem] space-y-8">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-[10px] text-white/30 font-black uppercase tracking-widest mb-1">Pass Progress</p>
-                  <h4 className="text-3xl font-black italic uppercase text-white tracking-tighter">Level {data.passLevel}</h4>
-                </div>
-                <div className="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center border border-secondary/20 glow-cyan">
-                  <Zap className="w-7 h-7 text-secondary" />
-                </div>
+          {/* Sidebar Modules */}
+          <div className="lg:col-span-4 flex flex-col gap-6">
+            <div className="modular-border bg-slate-950/40 p-8 space-y-8">
+              <div className="flex justify-between items-center">
+                <h4 className="text-xs font-black uppercase tracking-widest text-primary">Season Pass</h4>
+                <span className="text-[10px] font-bold text-white/20 italic">LVL {data.passLevel}</span>
               </div>
-              
-              <div className="space-y-4">
-                <div className="flex justify-between text-[10px] font-black text-white/40 uppercase tracking-widest">
-                  <span>Knowledge Points</span>
-                  <span className="text-secondary">{data.passXp} / 1000 XP</span>
+              <div className="space-y-3">
+                <div className="flex justify-between text-[10px] font-bold text-white/40 uppercase">
+                  <span>Progress</span>
+                  <span className="text-white">{data.passXp} / 1000 XP</span>
                 </div>
-                <Progress value={data.passXp / 10} className="h-2 bg-white/5" />
+                <Progress value={data.passXp / 10} className="h-1 bg-white/5" />
               </div>
-
-              <Link href="/pass" className="flex items-center justify-between p-4 bg-white/5 rounded-2xl group hover:bg-white/10 transition-all border border-white/5">
-                <span className="text-xs font-bold text-white/60">View Rewards</span>
-                <ChevronRight className="w-4 h-4 text-white/30 group-hover:translate-x-1 transition-transform" />
+              <Link href="/pass" className="flex items-center justify-between p-4 bg-white/5 rounded border border-white/5 group hover:bg-white/10 transition-all">
+                <span className="text-[10px] font-black uppercase text-white/60">View Rewards</span>
+                <ChevronRight className="w-4 h-4 text-white/20 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
 
-            {/* Event Shortcut */}
-            <div className="bg-gradient-to-br from-primary/20 to-secondary/20 border border-white/10 p-10 rounded-[3rem] space-y-6 relative overflow-hidden group shadow-2xl">
-              <div className="absolute -top-10 -right-10 w-48 h-48 bg-primary/10 blur-3xl rounded-full pointer-events-none" />
-              <div className="space-y-2 relative z-10">
-                <p className="text-[10px] font-black uppercase tracking-widest text-primary">Limited Time</p>
-                <h4 className="text-3xl font-black uppercase italic leading-[0.9] text-white tracking-tighter">GRAND<br />PRIX EVENT</h4>
-              </div>
-              <Link href="/events" className="w-full h-14 bg-white text-black rounded-2xl font-black uppercase tracking-widest text-[10px] flex items-center justify-center transition-all hover:scale-105 shadow-xl">
-                Join Now
-              </Link>
+            <div className="modular-border bg-secondary/10 p-8 space-y-6">
+               <div className="space-y-1">
+                 <p className="text-[10px] font-bold text-secondary uppercase tracking-[0.3em]">Special Event</p>
+                 <h4 className="text-2xl font-black uppercase italic text-white tracking-tighter">Cyber Grand Prix</h4>
+               </div>
+               <p className="text-xs text-white/40 font-medium leading-relaxed">Join the high-stakes knowledge race. Prize pool: 15,000 Credits.</p>
+               <Link href="/events" className="block w-full py-4 bg-secondary text-slate-950 font-black text-[10px] uppercase tracking-widest text-center rounded hover:scale-[1.02] transition-all">
+                  Access Protocol
+               </Link>
             </div>
-          </aside>
+          </div>
+
         </div>
       </main>
     </SceneContainer>
