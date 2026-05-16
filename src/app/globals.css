@@ -33,7 +33,7 @@
 }
 
 .hud-glass {
-  @apply bg-zinc-950/40 backdrop-blur-2xl border border-white/5 shadow-2xl;
+  @apply bg-zinc-950/60 backdrop-blur-xl border border-white/10 shadow-2xl;
 }
 
 .hud-border {
@@ -45,7 +45,7 @@
 }
 
 .text-technical {
-  @apply font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground;
+  @apply font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground;
 }
 
 @keyframes scan-line {
@@ -74,13 +74,11 @@
   text-shadow: 0 0 20px rgba(230, 255, 0, 0.4);
 }
 
-/* Hide scrollbar for Chrome, Safari and Opera */
+/* Hide scrollbar */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
-/* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
