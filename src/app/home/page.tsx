@@ -1,3 +1,4 @@
+
 "use client";
 
 import { SceneContainer } from "@/components/game/SceneContainer";
@@ -54,7 +55,9 @@ export default function HomePage() {
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <h1 className="text-3xl font-black uppercase tracking-tight text-white italic leading-none">{data.username}</h1>
-                  <span className="px-2 py-0.5 border border-primary text-primary text-[7px] font-black uppercase italic">PRO</span>
+                  {data.isPro && (
+                    <span className="px-2 py-0.5 border border-primary text-primary text-[7px] font-black uppercase italic">PRO</span>
+                  )}
                 </div>
                 <div className="flex items-center gap-3 leading-none">
                   <p className="text-[8px] font-black text-white/30 uppercase tracking-[0.2em] italic">RANK #124</p>
@@ -220,13 +223,15 @@ export default function HomePage() {
             </div>
 
             {/* PREMIUM UPSELL */}
-            <div className="modular-border border-primary/20 bg-primary/5 p-8 flex flex-col gap-6 text-center">
-              <p className="text-[8px] font-black text-primary uppercase tracking-[0.4em] italic">PREMIUM ACCESS</p>
-              <h5 className="text-base font-black text-white uppercase italic tracking-tight">UNLOCK ELITE MODULES</h5>
-              <button className="h-12 border border-primary text-primary text-[8px] font-black uppercase tracking-widest hover:bg-primary/10 transition-all italic">
-                GET PRO MEMBERSHIP
-              </button>
-            </div>
+            {!data.isPro && (
+              <div className="modular-border border-primary/20 bg-primary/5 p-8 flex flex-col gap-6 text-center">
+                <p className="text-[8px] font-black text-primary uppercase tracking-[0.4em] italic">PREMIUM ACCESS</p>
+                <h5 className="text-base font-black text-white uppercase italic tracking-tight">UNLOCK ELITE MODULES</h5>
+                <Link href="/subscription" className="flex items-center justify-center h-12 border border-primary text-primary text-[8px] font-black uppercase tracking-widest hover:bg-primary/10 transition-all italic">
+                  GET PRO MEMBERSHIP
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </main>

@@ -22,6 +22,7 @@ export interface GameData {
   rank: UserRank;
   streak: number;
   isNewUser: boolean;
+  isPro: boolean;
   passLevel: number;
   passXp: number;
   clan: string | null;
@@ -49,6 +50,7 @@ const DEFAULT_DATA: GameData = {
   rank: 'Bronze',
   streak: 0,
   isNewUser: true,
+  isPro: false,
   passLevel: 1,
   passXp: 150,
   clan: "Alpha Team",
@@ -100,7 +102,10 @@ export function useGameData() {
     save(updated);
   };
 
-  // ECONOMY A: XP / IQ (Status & Progression - Non-spendable)
+  const upgradeToPro = () => {
+    updateData({ isPro: true });
+  };
+
   const addRewards = (rewards: { xp?: number, coins?: number, tickets?: number, boxes?: number, passXp?: number }) => {
     let newXP = data.xp + (rewards.xp || 0);
     let newLevel = data.level;
@@ -134,7 +139,6 @@ export function useGameData() {
     save(updated);
   };
 
-  // ECONOMY B: Coins (Soft Currency - For Utility & Buffs)
   const useCoins = (amount: number) => {
     if (data.coins >= amount) {
       updateData({ coins: data.coins - amount });
@@ -143,7 +147,6 @@ export function useGameData() {
     return false;
   };
 
-  // ECONOMY C: Tickets (Hard Currency - For Entries & Raffles)
   const useTickets = (amount: number) => {
     if (data.tickets >= amount) {
       updateData({ tickets: data.tickets - amount });
@@ -190,5 +193,5 @@ export function useGameData() {
     return null;
   };
 
-  return { data, updateData, addRewards, useEnergy, useTickets, useCoins, recordTournamentScore, openBox, isLoaded };
+  return { data, updateData, upgradeToPro, addRewards, useEnergy, useTickets, useCoins, recordTournamentScore, openBox, isLoaded };
 }
