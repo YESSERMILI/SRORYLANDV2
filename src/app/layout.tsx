@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'QuizMind | Modern Knowledge Arena',
+  title: 'QUIZ MIND | Modern Knowledge Arena',
   description: 'The ultimate academic arena for competitive quiz play.',
 };
 
@@ -21,7 +21,7 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
       </head>
       <body className="font-body antialiased bg-background text-foreground overflow-x-hidden">
-        <main className="min-h-screen relative">
+        <main className="min-h-screen relative selection:bg-primary selection:text-black">
           {children}
         </main>
         <Toaster />

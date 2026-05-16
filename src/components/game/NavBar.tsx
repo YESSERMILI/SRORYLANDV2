@@ -9,18 +9,17 @@ import {
   Trophy, 
   Gift, 
   User,
-  Zap,
-  LayoutGrid
+  Zap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { id: 'home', icon: Home, label: 'Dashboard', href: '/home' },
-  { id: 'play', icon: PlayCircle, label: 'Arena', href: '/play' },
-  { id: 'events', icon: Target, label: 'Circuit', href: '/events' },
-  { id: 'leaderboards', icon: Trophy, label: 'Rank', href: '/leaderboards' },
-  { id: 'rewards', icon: Gift, label: 'Vault', href: '/rewards' },
-  { id: 'profile', icon: User, label: 'Profile', href: '/profile' },
+  { id: 'home', icon: Home, label: 'DASHBOARD', href: '/home' },
+  { id: 'play', icon: PlayCircle, label: 'ARENA', href: '/play' },
+  { id: 'events', icon: Target, label: 'CIRCUITS', href: '/events' },
+  { id: 'leaderboards', icon: Trophy, label: 'RANKINGS', href: '/leaderboards' },
+  { id: 'rewards', icon: Gift, label: 'VAULT', href: '/rewards' },
+  { id: 'profile', icon: User, label: 'PROFILE', href: '/profile' },
 ];
 
 export function NavBar() {
@@ -28,48 +27,46 @@ export function NavBar() {
 
   return (
     <>
-      {/* Desktop Navigation - System Rail */}
-      <nav className="fixed top-0 left-0 h-full w-20 hidden lg:flex flex-col items-center py-8 bg-slate-950 border-r border-white/5 z-[100]">
-        <Link href="/home" className="mb-12 group">
-          <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 shadow-[0_0_20px_rgba(99,102,241,0.3)]">
-            <Zap className="w-6 h-6 text-white" />
+      {/* Desktop Header Navigation */}
+      <nav className="fixed top-0 left-0 w-full h-16 bg-slate-950/95 border-b border-white/10 hidden lg:flex items-center justify-between px-8 z-[100] backdrop-blur-md">
+        <div className="flex items-center gap-8">
+          <Link href="/home" className="flex items-center gap-2 group">
+            <div className="w-8 h-8 bg-primary flex items-center justify-center transition-transform group-hover:scale-105">
+              <Zap className="w-4 h-4 text-white" />
+            </div>
+            <span className="font-black italic text-lg tracking-tighter">QUIZ MIND</span>
+          </Link>
+          
+          <div className="flex items-center gap-2">
+            {NAV_ITEMS.map((item) => {
+              const isActive = pathname === item.href;
+              const Icon = item.icon;
+              return (
+                <Link 
+                  key={item.id} 
+                  href={item.href}
+                  className={cn(
+                    "px-4 h-16 flex items-center gap-2 transition-all border-b-2",
+                    isActive 
+                      ? "text-primary border-primary bg-primary/5" 
+                      : "text-white/40 border-transparent hover:text-white hover:bg-white/5"
+                  )}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span className="text-[10px] font-black uppercase tracking-widest">{item.label}</span>
+                </Link>
+              );
+            })}
           </div>
-        </Link>
-        
-        <div className="flex flex-col gap-6 flex-1">
-          {NAV_ITEMS.map((item) => {
-            const isActive = pathname === item.href;
-            const Icon = item.icon;
-            return (
-              <Link 
-                key={item.id} 
-                href={item.href}
-                className={cn(
-                  "w-12 h-12 rounded-xl flex items-center justify-center transition-all group relative",
-                  isActive 
-                    ? "bg-primary/10 text-primary border border-primary/20" 
-                    : "text-white/20 hover:text-white/60 hover:bg-white/5"
-                )}
-                title={item.label}
-              >
-                <Icon className="w-5 h-5" />
-                {isActive && (
-                  <div className="absolute -left-4 w-1 h-6 bg-primary rounded-full" />
-                )}
-              </Link>
-            );
-          })}
         </div>
 
-        <div className="mt-auto">
-          <div className="w-10 h-10 rounded-full border border-white/10 p-0.5">
-             <div className="w-full h-full rounded-full bg-slate-800 animate-pulse" />
-          </div>
+        <div className="flex items-center gap-4">
+           <div className="w-8 h-8 rounded-full bg-slate-800 border border-white/10" />
         </div>
       </nav>
 
-      {/* Mobile Navigation - Control Strip */}
-      <nav className="fixed bottom-0 left-0 w-full h-20 bg-slate-950/90 backdrop-blur-xl border-t border-white/10 z-[100] flex lg:hidden items-center justify-around px-4">
+      {/* Mobile Bottom Dock */}
+      <nav className="fixed bottom-4 left-4 right-4 h-16 bg-slate-950/90 backdrop-blur-xl border border-white/10 z-[100] flex lg:hidden items-center justify-around px-2 rounded-2xl shadow-2xl">
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -78,12 +75,12 @@ export function NavBar() {
               key={item.id} 
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 transition-all",
-                isActive ? "text-primary" : "text-white/20"
+                "flex flex-col items-center justify-center gap-1 transition-all w-12",
+                isActive ? "text-primary scale-110" : "text-white/20"
               )}
             >
               <Icon className="w-5 h-5" />
-              <span className="text-[8px] font-black uppercase tracking-tighter">{item.label}</span>
+              <span className="text-[7px] font-black uppercase tracking-tighter">{item.label}</span>
             </Link>
           );
         })}
