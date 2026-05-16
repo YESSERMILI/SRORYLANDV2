@@ -1,3 +1,4 @@
+
 "use client";
 
 import { SceneContainer } from "@/components/game/SceneContainer";
@@ -5,31 +6,26 @@ import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
 import { 
   Coins, 
-  Trophy, 
   Ticket, 
   ChevronRight, 
   Zap, 
-  ArrowUpRight, 
   Activity, 
   Cpu,
   Target,
   ShieldCheck,
-  Star,
   CheckCircle2,
-  Clock,
   Crown,
-  LayoutGrid,
   ArrowRight,
-  User,
   Terminal,
-  MousePointer2
+  MousePointer2,
+  LogOut
 } from "lucide-react";
 import Link from "next/link";
 import { NeuralFeed } from "@/components/game/NeuralFeed";
 import { cn } from "@/lib/utils";
 
 export default function HomePage() {
-  const { data } = useGameData();
+  const { data, logout } = useGameData();
 
   const DAILY_QUESTS = [
     { id: 1, label: "WIN 3 RANKED DUELS", reward: "500C", completed: true },
@@ -49,19 +45,24 @@ export default function HomePage() {
             
             {/* PROFILE STRIP */}
             <div className="modular-border p-6 flex items-center justify-between bg-slate-900/40">
-              <Link href="/profile" className="flex items-center gap-6 group">
-                <div className="w-14 h-14 modular-border p-1 bg-slate-950 overflow-hidden relative border-white/5 group-hover:border-secondary transition-all">
-                  <img src={data.avatar} alt="Profile" className="w-full h-full object-cover grayscale group-hover:grayscale-0" />
-                </div>
+              <div className="flex items-center gap-6 group">
+                <Link href="/profile" className="w-14 h-14 modular-border p-1 bg-slate-950 overflow-hidden relative border-white/5 hover:border-secondary transition-all">
+                  <img src={data.avatar} alt="Profile" className="w-full h-full object-cover grayscale hover:grayscale-0" />
+                </Link>
                 <div className="space-y-1">
-                  <h1 className="text-2xl font-black uppercase tracking-tighter text-white italic leading-none">{data.username}</h1>
+                  <div className="flex items-center gap-3">
+                    <h1 className="text-2xl font-black uppercase tracking-tighter text-white italic leading-none">{data.username}</h1>
+                    <button onClick={logout} className="p-2 hover:text-destructive transition-colors opacity-40 hover:opacity-100">
+                      <LogOut className="w-4 h-4" />
+                    </button>
+                  </div>
                   <div className="flex items-center gap-3">
                     <p className="text-[8px] font-black text-white/30 uppercase tracking-[0.3em] italic">LVL {data.level}</p>
                     <div className="w-1 h-1 rounded-full bg-secondary/40" />
                     <p className="text-[8px] font-black text-secondary uppercase tracking-[0.3em] italic">RANKED_NODE</p>
                   </div>
                 </div>
-              </Link>
+              </div>
               
               <div className="flex gap-8 border-l border-white/5 pl-8 hidden md:flex">
                 <div className="flex flex-col items-end">
@@ -81,7 +82,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* MATCH PROTOCOLS (HIERARCHY 3) */}
+            {/* MATCH PROTOCOLS (TACTICAL GRID) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Link href="/play?mode=ranked" className="modular-border p-8 flex items-center justify-between group bg-slate-900/60 border-primary/20 hover:bg-primary/5 transition-all">
                 <div className="flex items-center gap-6">
@@ -110,8 +111,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* MAIN ACTION: ENTER ARENA (HIERARCHY 1) */}
-          <Link href="/play" className="lg:col-span-4 modular-border bg-slate-950 p-10 flex flex-col justify-between group hover:border-secondary transition-all border-secondary/40 relative overflow-hidden">
+          {/* MAIN ACTION: ENTER ARENA (HIERARCHY 1 - MASSIVE) */}
+          <Link href="/play" className="lg:col-span-4 modular-border bg-slate-950 p-10 flex flex-col justify-between group hover:border-secondary transition-all border-secondary/40 relative overflow-hidden min-h-[400px]">
              <div className="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-100 transition-opacity">
                 <div className="w-12 h-12 modular-border border-secondary flex items-center justify-center bg-secondary/10">
                    <Cpu className="w-6 h-6 text-secondary" />
@@ -119,10 +120,11 @@ export default function HomePage() {
              </div>
              
              <div className="space-y-0 relative z-10 pt-12">
-               <h2 className="text-6xl lg:text-7xl font-black uppercase italic tracking-tighter leading-[0.85] text-white glow-text-secondary group-hover:scale-105 transition-transform origin-left">
+               <span className="text-[8px] font-black text-secondary uppercase tracking-[0.5em] italic">READY_PROTOCOL_V2</span>
+               <h2 className="text-7xl lg:text-8xl font-black uppercase italic tracking-tighter leading-[0.8] text-white glow-text-secondary group-hover:scale-105 transition-transform origin-left mt-4">
                  ENTER<br />ARENA
                </h2>
-               <div className="flex items-center gap-3 mt-8">
+               <div className="flex items-center gap-3 mt-10">
                  <div className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
                  <p className="text-[10px] font-black text-secondary uppercase tracking-[0.3em] italic">ACTIVE MULTIPLIER: {data.isPro ? "X5.0" : "X2.5"} XP</p>
                </div>
@@ -140,10 +142,10 @@ export default function HomePage() {
           
           <div className="lg:col-span-8 flex flex-col gap-6">
             
-            {/* TOURNAMENT SPOTLIGHT - UNIQUE STYLE */}
+            {/* TOURNAMENT SPOTLIGHT - CINEMATIC BANNER */}
             <Link href="/events" className="group relative min-h-[350px] modular-border overflow-hidden bg-slate-900 border-primary/20">
                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-slate-950 to-slate-950 opacity-90" />
-               <div className="absolute inset-0 bg-[url('https://picsum.photos/seed/tournament/800/400')] bg-cover bg-center grayscale opacity-10 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-1000" />
+               <div className="absolute inset-0 bg-[url('https://picsum.photos/seed/tournament/1200/600')] bg-cover bg-center grayscale opacity-10 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-1000" />
                
                <div className="absolute inset-0 p-12 flex flex-col justify-between">
                   <div className="flex justify-between items-start">
@@ -155,10 +157,10 @@ export default function HomePage() {
                   </div>
                   
                   <div className="space-y-4">
-                    <h3 className="text-4xl lg:text-6xl font-black uppercase italic tracking-tighter leading-none text-white glow-text-primary">GRAND PRIX<br />CIRCUIT</h3>
+                    <h3 className="text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-none text-white glow-text-primary">GRAND PRIX<br />CIRCUIT</h3>
                     <p className="text-xs text-white/50 uppercase font-medium tracking-tight max-w-md italic">Accelerate your knowledge performance. Guaranteed prize pool: 15,000 Credits.</p>
                     <div className="flex items-center gap-6 pt-6">
-                       <button className="h-14 px-10 bg-white text-black font-black uppercase italic text-[11px] tracking-widest hover:bg-primary hover:text-white transition-all modular-border border-none">JOIN_SESSION</button>
+                       <div className="h-14 px-10 bg-white text-black font-black uppercase italic text-[11px] tracking-widest hover:bg-primary hover:text-white transition-all modular-border border-none flex items-center justify-center">JOIN_SESSION</div>
                        <div className="flex items-center gap-2">
                           <Ticket className="w-4 h-4 text-primary" />
                           <span className="text-xl font-black italic">3</span>
@@ -168,7 +170,7 @@ export default function HomePage() {
                </div>
             </Link>
 
-            {/* DAILY MISSIONS - TERMINAL STYLE */}
+            {/* DAILY MISSIONS - TERMINAL LOG */}
             <div className="modular-border p-10 bg-slate-900/40 border-white/5">
               <div className="flex items-center justify-between mb-8 border-b border-white/5 pb-6">
                 <div className="flex items-center gap-4">
@@ -207,42 +209,42 @@ export default function HomePage() {
           {/* SIDEBAR MODULES (HIERARCHY 3) */}
           <div className="lg:col-span-4 flex flex-col gap-6">
             
-            {/* SUBSCRIPTION TERMINAL */}
-            <div className={cn(
-              "modular-border p-10 flex flex-col gap-8 relative overflow-hidden transition-all duration-700",
-              data.isPro 
-                ? "border-secondary/40 bg-secondary/5" 
-                : "border-primary/40 bg-slate-900 shadow-[0_0_50px_rgba(var(--primary),0.05)]"
-            )}>
+            {/* SUBSCRIPTION TERMINAL (CRITICAL WORKFLOW) */}
+            <Link 
+              href="/subscription"
+              className={cn(
+                "modular-border p-10 flex flex-col gap-8 relative overflow-hidden transition-all duration-700 group",
+                data.isPro 
+                  ? "border-secondary/40 bg-secondary/5" 
+                  : "border-primary/40 bg-slate-900 hover:border-secondary shadow-[0_0_50px_rgba(var(--primary),0.05)]"
+              )}
+            >
               <div className="flex justify-between items-center">
                 <Crown className={cn("w-6 h-6", data.isPro ? "text-secondary" : "text-primary/40")} />
                 <span className="text-[8px] font-black text-white/20 uppercase tracking-widest italic">NODE_STATUS</span>
               </div>
               
               <div className="space-y-2">
-                <h3 className="text-2xl font-black text-white italic uppercase tracking-tight leading-none">
-                  {data.isPro ? "ELITE_SYNC_ACTIVE" : "PRO_STATUS_LOCKED"}
+                <h3 className="text-3xl font-black text-white italic uppercase tracking-tight leading-none">
+                  {data.isPro ? "ELITE_MATRIX_ACTIVE" : "PRO_STATUS_LOCKED"}
                 </h3>
-                <p className="text-[9px] text-white/40 uppercase font-medium leading-relaxed italic">
+                <p className="text-[10px] text-white/40 uppercase font-medium leading-relaxed italic">
                   {data.isPro ? "UNLIMITED ENERGY + 5X XP MULTIPLIER ENABLED." : "UPGRADE TO UNLOCK ELITE REWARDS & UNLIMITED ENERGY."}
                 </p>
               </div>
 
               {!data.isPro ? (
-                <Link 
-                  href="/subscription" 
-                  className="w-full h-16 bg-secondary text-slate-950 font-black uppercase italic text-[11px] tracking-widest hover:bg-white transition-all modular-border border-none flex items-center justify-center gap-4"
-                >
+                <div className="w-full h-16 bg-secondary text-slate-950 font-black uppercase italic text-[11px] tracking-widest hover:bg-white transition-all modular-border border-none flex items-center justify-center gap-4">
                   <span>UPGRADE_TO_PRO</span>
                   <ArrowRight className="w-4 h-4" />
-                </Link>
+                </div>
               ) : (
                 <div className="flex items-center gap-3 text-secondary py-4 px-6 modular-border border-secondary/20 bg-secondary/10">
                   <CheckCircle2 className="w-5 h-5" />
                   <span className="text-[10px] font-black uppercase italic tracking-widest">PERMISSIONS_SYNCED</span>
                 </div>
               )}
-            </div>
+            </Link>
 
             {/* NEURAL PASS - SEASONAL PROGRESS */}
             <div className="modular-border p-10 space-y-8 bg-slate-900/60 border-white/5">

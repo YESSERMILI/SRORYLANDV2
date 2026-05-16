@@ -44,8 +44,8 @@ const DEFAULT_DATA: GameData = {
   avatar: "https://picsum.photos/seed/12/200/200",
   level: 1,
   xp: 0,
-  coins: 2500,
-  tickets: 5,
+  coins: 999999999, // UNLIMITED COINS FOR TESTING
+  tickets: 99,
   energy: 10,
   rank: 'Bronze',
   streak: 0,
@@ -56,7 +56,7 @@ const DEFAULT_DATA: GameData = {
   clan: "Alpha Team",
   tournaments: [],
   inventory: {
-    boxes: 1,
+    boxes: 5,
     vouchers: 0
   },
   stats: {
@@ -102,8 +102,15 @@ export function useGameData() {
     save(updated);
   };
 
+  const logout = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('iq_platform_v2_data');
+      window.location.href = "/";
+    }
+  };
+
   const upgradeToPro = () => {
-    updateData({ isPro: true });
+    updateData({ isPro: true, energy: 99 });
   };
 
   const addRewards = (rewards: { xp?: number, coins?: number, tickets?: number, boxes?: number, passXp?: number }) => {
@@ -193,5 +200,5 @@ export function useGameData() {
     return null;
   };
 
-  return { data, updateData, upgradeToPro, addRewards, useEnergy, useTickets, useCoins, recordTournamentScore, openBox, isLoaded };
+  return { data, updateData, logout, upgradeToPro, addRewards, useEnergy, useTickets, useCoins, recordTournamentScore, openBox, isLoaded };
 }

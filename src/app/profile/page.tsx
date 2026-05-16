@@ -1,15 +1,16 @@
+
 "use client";
 
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
-import { Settings, Zap, ChevronLeft, Trophy, Flame, Sword, ChevronRight, User, Cpu, Activity, History } from "lucide-react";
+import { Settings, Zap, ChevronLeft, Trophy, Flame, Sword, History, Activity, LogOut } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export default function ProfilePage() {
-  const { data } = useGameData();
+  const { data, logout } = useGameData();
 
   return (
     <SceneContainer className="lg:pl-28">
@@ -24,9 +25,14 @@ export default function ProfilePage() {
             <h1 className="text-[10px] font-black text-secondary tracking-[0.5em] uppercase mb-1 leading-none italic">NODE_STATUS</h1>
             <span className="text-2xl lg:text-4xl font-black italic uppercase tracking-tighter leading-none text-white glow-text-secondary">PROFILE</span>
          </div>
-         <button className="w-10 h-10 modular-border flex items-center justify-center hover:bg-white transition-all hover:text-black">
-           <Settings className="w-5 h-5" />
-         </button>
+         <div className="flex items-center gap-3">
+            <button onClick={logout} className="w-10 h-10 modular-border flex items-center justify-center hover:bg-destructive transition-all hover:text-white border-destructive/20 text-destructive/40">
+              <LogOut className="w-5 h-5" />
+            </button>
+            <button className="w-10 h-10 modular-border flex items-center justify-center hover:bg-white transition-all hover:text-black">
+              <Settings className="w-5 h-5" />
+            </button>
+         </div>
       </header>
 
       {/* Main Content */}
@@ -64,12 +70,18 @@ export default function ProfilePage() {
                       <span className="text-[8px] font-black text-white/30 uppercase tracking-widest italic">BADGES</span>
                    </div>
                  </div>
+                 
+                 <button 
+                  onClick={logout}
+                  className="w-full py-4 modular-border border-destructive/40 text-destructive text-[10px] font-black uppercase tracking-[0.2em] italic hover:bg-destructive hover:text-white transition-all"
+                 >
+                   TERMINATE_SESSION
+                 </button>
               </div>
            </div>
 
            {/* RIGHT COLUMN: PERFORMANCE & HISTORY */}
            <div className="lg:col-span-8 flex flex-col gap-16 animate-in slide-in-from-right duration-700">
-              {/* STATS GRID */}
               <section className="space-y-8">
                  <div className="flex items-center gap-4 px-2">
                    <Activity className="w-5 h-5 text-secondary" />
@@ -78,8 +90,8 @@ export default function ProfilePage() {
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {[
                        { label: 'Total Challenges', val: '142', icon: Sword, color: 'text-emerald-400' },
-                       { label: 'Knowledge XP', val: '8.4K', icon: Zap, color: 'text-secondary' },
-                       { label: 'Current Streak', val: '12', icon: Flame, color: 'text-orange-500' },
+                       { label: 'Knowledge XP', val: (data.xp / 1000).toFixed(1) + 'K', icon: Zap, color: 'text-secondary' },
+                       { label: 'Current Streak', val: data.streak, icon: Flame, color: 'text-orange-500' },
                     ].map((stat, i) => (
                       <div key={i} className="modular-border bg-slate-900/40 p-10 flex flex-col items-center gap-6 text-center border-white/5">
                          <stat.icon className={cn("w-10 h-10", stat.color)} />
@@ -92,7 +104,6 @@ export default function ProfilePage() {
                  </div>
               </section>
 
-              {/* RECENT ACTIVITY */}
               <section className="space-y-8">
                  <div className="flex items-center justify-between px-2">
                     <div className="flex items-center gap-4">
