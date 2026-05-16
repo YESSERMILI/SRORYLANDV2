@@ -28,9 +28,9 @@ export default function HomePage() {
   const { data, logout } = useGameData();
 
   const DAILY_QUESTS = [
-    { id: 1, label: "WIN 3 RANKED DUELS", reward: "500C", completed: true },
-    { id: 2, label: "SCORE 2500 IN ARENA", reward: "1T", completed: false },
-    { id: 3, label: "FINISH WEEKEND SPRINT", reward: "250C", completed: false },
+    { id: 1, label: "WIN 3 RANKED MATCHES", reward: "500", completed: true },
+    { id: 2, label: "SCORE 2500 POINTS", reward: "1 PASS", completed: false },
+    { id: 3, label: "PLAY WEEKEND SPRINT", reward: "250", completed: false },
   ];
 
   return (
@@ -57,9 +57,9 @@ export default function HomePage() {
                     </button>
                   </div>
                   <div className="flex items-center gap-3">
-                    <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] italic">NODE::{data.level}</p>
+                    <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] italic">LEVEL {data.level}</p>
                     <div className="w-1 h-1 rounded-full bg-secondary/40" />
-                    <p className="text-[9px] font-black text-secondary uppercase tracking-[0.2em] italic">{data.rank}_RANKED</p>
+                    <p className="text-[9px] font-black text-secondary uppercase tracking-[0.2em] italic">{data.rank} RANK</p>
                   </div>
                 </div>
               </div>
@@ -82,7 +82,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* MATCH PROTOCOLS */}
+            {/* MATCH TYPES */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-in slide-in-from-bottom-8 duration-700 delay-200">
               <Link href="/play?mode=ranked" className="modular-border p-8 flex items-center justify-between group bg-slate-900/60 border-primary/20 hover:bg-primary/10 transition-all">
                 <div className="flex items-center gap-6">
@@ -90,8 +90,8 @@ export default function HomePage() {
                     <ShieldCheck className="w-6 h-6 text-primary" />
                   </div>
                   <div className="text-left">
-                    <h4 className="text-lg font-black text-white uppercase italic tracking-tight">RANKED PROTOCOL</h4>
-                    <p className="text-[8px] font-bold text-primary uppercase tracking-[0.1em] mt-1 italic">COMPETITIVE_NODE</p>
+                    <h4 className="text-lg font-black text-white uppercase italic tracking-tight">RANKED MATCH</h4>
+                    <p className="text-[8px] font-bold text-primary uppercase tracking-[0.1em] mt-1 italic">COMPETITIVE</p>
                   </div>
                 </div>
                 <ChevronRight className="w-5 h-5 text-white/10 group-hover:translate-x-1 transition-all" />
@@ -102,8 +102,8 @@ export default function HomePage() {
                     <Target className="w-6 h-6 text-white/40" />
                   </div>
                   <div className="text-left">
-                    <h4 className="text-lg font-black text-white uppercase italic tracking-tight">TRAINING MATCH</h4>
-                    <p className="text-[8px] font-bold text-white/20 uppercase tracking-[0.1em] mt-1 italic">PRACTICE_MODULE</p>
+                    <h4 className="text-lg font-black text-white uppercase italic tracking-tight">PRACTICE</h4>
+                    <p className="text-[8px] font-bold text-white/20 uppercase tracking-[0.1em] mt-1 italic">TRAINING</p>
                   </div>
                 </div>
                 <ChevronRight className="w-5 h-5 text-white/10 group-hover:translate-x-1 transition-all" />
@@ -118,18 +118,18 @@ export default function HomePage() {
              </div>
              
              <div className="space-y-0 relative z-10 pt-10">
-               <span className="text-[8px] font-black text-secondary uppercase tracking-[0.4em] italic">READY_PROTOCOL_V2</span>
-               <h2 className="text-6xl lg:text-7xl font-black uppercase italic tracking-tighter leading-[0.85] text-white glow-text-secondary group-hover:scale-[1.02] transition-transform origin-left mt-4">
+               <span className="text-[8px] font-black text-secondary uppercase tracking-[0.4em] italic">READY_TO_PLAY</span>
+               <h2 className="text-5xl lg:text-6xl font-black uppercase italic tracking-tighter leading-[0.85] text-white glow-text-secondary group-hover:scale-[1.02] transition-transform origin-left mt-4">
                  ENTER<br />ARENA
                </h2>
                <div className="flex items-center gap-3 mt-10">
                  <div className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-                 <p className="text-[10px] font-black text-secondary uppercase tracking-[0.2em] italic">ACTIVE MULTIPLIER: {data.isPro ? "X5.0" : "X2.5"} XP</p>
+                 <p className="text-[10px] font-black text-secondary uppercase tracking-[0.2em] italic">XP BONUS: {data.isPro ? "5X" : "2.5X"}</p>
                </div>
              </div>
              
              <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
-                <span className="text-[8px] font-black text-white/20 uppercase tracking-widest italic">VERSION_2.0.4</span>
+                <span className="text-[8px] font-black text-white/20 uppercase tracking-widest italic">VERSION_2.0</span>
                 <MousePointer2 className="w-4 h-4 text-secondary group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
              </div>
           </Link>
@@ -147,18 +147,18 @@ export default function HomePage() {
                
                <div className="absolute inset-0 p-10 flex flex-col justify-between">
                   <div className="flex justify-between items-start">
-                    <div className="px-4 py-1.5 bg-primary text-white text-[9px] font-black uppercase italic tracking-[0.2em] modular-border border-none">LIVE_CIRCUIT</div>
+                    <div className="px-4 py-1.5 bg-primary text-white text-[9px] font-black uppercase italic tracking-[0.2em] modular-border border-none">LIVE EVENT</div>
                     <div className="flex flex-col items-end">
-                      <span className="text-[8px] font-black text-white/30 uppercase tracking-widest mb-1.5 italic">ENDS_IN</span>
+                      <span className="text-[8px] font-black text-white/30 uppercase tracking-widest mb-1.5 italic">ENDS IN</span>
                       <span className="text-xl font-black text-white italic">04:22:15</span>
                     </div>
                   </div>
                   
                   <div className="space-y-3">
-                    <h3 className="text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-none text-white glow-text-primary">GRAND PRIX<br />CIRCUIT</h3>
-                    <p className="text-xs text-white/40 uppercase font-medium tracking-tight max-w-md italic">Accelerate performance. Guaranteed pool: 15,000 Credits.</p>
+                    <h3 className="text-4xl lg:text-6xl font-black uppercase italic tracking-tighter leading-none text-white glow-text-primary">GRAND PRIX<br />SERIES</h3>
+                    <p className="text-xs text-white/40 uppercase font-medium tracking-tight max-w-md italic">Show your skill. Prize: 15,000 Credits.</p>
                     <div className="flex items-center gap-6 pt-6">
-                       <div className="h-14 px-10 bg-white text-black font-black uppercase italic text-[11px] tracking-widest hover:bg-primary hover:text-white transition-all modular-border border-none flex items-center justify-center">JOIN_SESSION</div>
+                       <div className="h-14 px-10 bg-white text-black font-black uppercase italic text-[11px] tracking-widest hover:bg-primary hover:text-white transition-all modular-border border-none flex items-center justify-center">JOIN GAME</div>
                        <div className="flex items-center gap-2.5">
                           <Ticket className="w-4 h-4 text-primary" />
                           <span className="text-xl font-black italic">3</span>
@@ -168,14 +168,14 @@ export default function HomePage() {
                </div>
             </Link>
 
-            {/* DAILY MISSIONS */}
+            {/* DAILY QUESTS */}
             <div className="modular-border p-8 bg-slate-900/40 border-white/5 animate-in slide-in-from-bottom-8 duration-700 delay-400">
               <div className="flex items-center justify-between mb-8 border-b border-white/5 pb-6">
                 <div className="flex items-center gap-5">
                   <Terminal className="w-5 h-5 text-secondary" />
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/60 italic">MISSION_LOG</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/60 italic">DAILY QUESTS</h3>
                 </div>
-                <span className="text-[9px] font-black text-secondary/30 uppercase tracking-widest italic">RESETS_14H</span>
+                <span className="text-[9px] font-black text-secondary/30 uppercase tracking-widest italic">NEW IN 14H</span>
               </div>
               <div className="grid grid-cols-1 gap-3">
                 {DAILY_QUESTS.map((quest) => (
@@ -196,7 +196,7 @@ export default function HomePage() {
                     </div>
                     <div className="flex items-center gap-4">
                        <span className="text-[10px] font-black text-secondary italic tracking-widest">{quest.reward}</span>
-                       {quest.completed && <span className="text-[9px] font-black text-emerald-500/40 uppercase tracking-widest italic">SYNCED</span>}
+                       {quest.completed && <span className="text-[9px] font-black text-emerald-500/40 uppercase tracking-widest italic">DONE</span>}
                     </div>
                   </div>
                 ))}
@@ -207,7 +207,7 @@ export default function HomePage() {
           {/* SIDEBAR MODULES */}
           <div className="lg:col-span-4 flex flex-col gap-6">
             
-            {/* ELITE MATRIX MODULE */}
+            {/* PRO ACCESS MODULE */}
             <Link 
               href="/subscription"
               className={cn(
@@ -219,40 +219,40 @@ export default function HomePage() {
             >
               <div className="flex justify-between items-center">
                 <Crown className={cn("w-6 h-6", data.isPro ? "text-secondary" : "text-primary/20")} />
-                <span className="text-[8px] font-black text-white/10 uppercase tracking-widest italic">NODE_RANK</span>
+                <span className="text-[8px] font-black text-white/10 uppercase tracking-widest italic">PRO STATUS</span>
               </div>
               
               <div className="space-y-3 pt-2">
                 <h3 className="text-3xl font-black text-white italic uppercase tracking-tight leading-none">
-                  {data.isPro ? "ELITE_MATRIX_ACTIVE" : "PRO_STATUS_LOCKED"}
+                  {data.isPro ? "PRO STATUS: ACTIVE" : "GET PRO ACCESS"}
                 </h3>
                 <p className="text-[10px] text-white/30 uppercase font-medium leading-relaxed italic">
-                  {data.isPro ? "UNLIMITED ENERGY + 5X XP MULTIPLIER ENABLED." : "UPGRADE TO UNLOCK ELITE REWARDS & UNLIMITED ENERGY."}
+                  {data.isPro ? "UNLIMITED ENERGY + 5X XP ENABLED." : "UNLOCK ELITE REWARDS & UNLIMITED ENERGY."}
                 </p>
               </div>
 
               {!data.isPro ? (
                 <div className="w-full h-14 bg-secondary text-slate-950 font-black uppercase italic text-[11px] tracking-widest hover:bg-white transition-all modular-border border-none flex items-center justify-center gap-3">
-                  <span>UPGRADE_TO_PRO</span>
+                  <span>UPGRADE NOW</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>
               ) : (
                 <div className="flex items-center gap-3 text-secondary py-4 px-6 modular-border border-secondary/20 bg-secondary/10">
                   <CheckCircle2 className="w-5 h-5" />
-                  <span className="text-[10px] font-black uppercase italic tracking-widest">PERMISSIONS_SYNCED</span>
+                  <span className="text-[10px] font-black uppercase italic tracking-widest">ACTIVE</span>
                 </div>
               )}
             </Link>
 
-            {/* NEURAL PASS */}
+            {/* SEASON PASS */}
             <div className="modular-border p-10 space-y-8 bg-slate-900/60 border-white/5 animate-in slide-in-from-right duration-700 delay-200">
               <div className="flex justify-between items-center border-b border-white/5 pb-6">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-secondary/80 italic">SEASONAL_PASS</h4>
-                <div className="px-2.5 py-0.5 bg-secondary/20 text-secondary text-[9px] font-black uppercase italic">TIER::{data.passLevel}</div>
+                <h4 className="text-[10px] font-black uppercase tracking-widest text-secondary/80 italic">SEASON PASS</h4>
+                <div className="px-2.5 py-0.5 bg-secondary/20 text-secondary text-[9px] font-black uppercase italic">TIER {data.passLevel}</div>
               </div>
               <div className="space-y-5">
                 <div className="flex justify-between text-[8px] font-black text-white/20 uppercase tracking-widest italic">
-                  <span>PROGRESS_TRACK</span>
+                  <span>PROGRESS</span>
                   <span className="text-white/60">{data.passXp} / 1000 XP</span>
                 </div>
                 <div className="h-1.5 w-full bg-slate-950 border border-white/5 overflow-hidden p-[1px]">
@@ -263,15 +263,15 @@ export default function HomePage() {
                 </div>
               </div>
               <Link href="/pass" className="flex items-center justify-between h-14 modular-border bg-white/5 group hover:bg-white/10 transition-all border-white/5 px-6">
-                <span className="text-[10px] font-black uppercase text-white/30 italic tracking-widest group-hover:text-white">VIEW_REWARDS</span>
+                <span className="text-[10px] font-black uppercase text-white/30 italic tracking-widest group-hover:text-white">VIEW REWARDS</span>
                 <ChevronRight className="w-4 h-4 text-white/10 group-hover:translate-x-1" />
               </Link>
             </div>
 
-            {/* PERFORMANCE FEED */}
+            {/* ACTIVITY FEED */}
             <div className="modular-border p-8 flex-1 bg-slate-900/40 border-white/5 animate-in slide-in-from-right duration-700 delay-400">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-white/10 italic">NETWORK_ACTIVITY</h3>
+                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-white/10 italic">RECENT ACTIVITY</h3>
                 <Activity className="w-4 h-4 text-white/5" />
               </div>
               <NeuralFeed />

@@ -29,8 +29,8 @@ export default function OnboardingPage() {
       username,
       avatar: selectedAvatar,
       isNewUser: false,
-      coins: 2000,
-      tickets: 5,
+      coins: 999999999, // Testing Mode
+      tickets: 99,
       xp: 0,
       level: 1,
     });
@@ -38,37 +38,37 @@ export default function OnboardingPage() {
   };
 
   return (
-    <SceneContainer className="bg-black">
-      <div className="flex-1 flex flex-col p-6 overflow-y-auto no-scrollbar max-w-lg mx-auto w-full py-12 lg:py-20">
+    <SceneContainer className="bg-black flex items-center justify-center">
+      <div className="flex-1 flex flex-col p-6 overflow-y-auto no-scrollbar max-w-lg mx-auto w-full py-12 lg:py-20 items-center justify-center">
         
         {step === 1 && (
-          <div className="flex-1 flex flex-col justify-center gap-12 animate-in fade-in slide-in-from-bottom-6 duration-700">
+          <div className="w-full flex flex-col items-center justify-center gap-12 animate-in fade-in slide-in-from-bottom-6 duration-700">
             <div className="space-y-4 text-center">
-              <div className="inline-flex p-4 modular-border bg-secondary/5 border-secondary/20 mb-4">
+              <div className="inline-flex p-4 modular-border bg-secondary/5 border-secondary/20 mb-2">
                 <Terminal className="w-8 h-8 text-secondary" />
               </div>
-              <h1 className="text-3xl lg:text-5xl font-black italic uppercase tracking-tighter text-white leading-none">
-                ACCESS <span className="text-secondary">TERMINAL</span>
+              <h1 className="text-3xl lg:text-4xl font-black italic uppercase tracking-tighter text-white leading-none">
+                WELCOME TO <span className="text-secondary">QUIZ MIND</span>
               </h1>
-              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.6em] italic">Establish_Secure_Session</p>
+              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.6em] italic">PLEASE ENTER YOUR DETAILS</p>
             </div>
             
             <div className="space-y-6 max-w-sm mx-auto w-full">
               <div className="space-y-2">
-                <label className="text-[7px] font-black uppercase tracking-[0.3em] text-secondary/60 ml-1 italic">ID_TAG</label>
+                <label className="text-[7px] font-black uppercase tracking-[0.3em] text-secondary/60 ml-1 italic">NICKNAME</label>
                 <Input 
                   className="h-14 bg-slate-950 modular-border border-white/5 text-sm font-black italic rounded-none focus:border-secondary text-white uppercase placeholder:text-white/10"
-                  placeholder="ENTER_ID..."
+                  placeholder="ENTER NICKNAME..."
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-[7px] font-black uppercase tracking-[0.3em] text-secondary/60 ml-1 italic">MOBILE_LINK</label>
+                <label className="text-[7px] font-black uppercase tracking-[0.3em] text-secondary/60 ml-1 italic">PHONE NUMBER</label>
                 <Input 
                   className="h-14 bg-slate-950 modular-border border-white/5 text-sm font-black italic rounded-none focus:border-secondary text-white uppercase placeholder:text-white/10"
-                  placeholder="+213_XXX_..."
+                  placeholder="+213..."
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   type="tel"
@@ -81,17 +81,17 @@ export default function OnboardingPage() {
                 disabled={!username || !phone}
                 glow
               >
-                AUTHORIZE_SESSION
+                CONTINUE
               </GameButton>
             </div>
           </div>
         )}
 
         {step === 2 && (
-          <div className="flex-1 flex flex-col gap-10 animate-in fade-in slide-in-from-right-6 duration-700">
+          <div className="w-full flex flex-col items-center gap-10 animate-in fade-in slide-in-from-right-6 duration-700">
             <div className="text-center space-y-4">
-               <h1 className="text-3xl lg:text-5xl font-black italic uppercase tracking-tighter text-white leading-none">NODE <span className="text-secondary">PROXY</span></h1>
-              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.6em] italic">Select_Visual_Interface</p>
+               <h1 className="text-3xl lg:text-4xl font-black italic uppercase tracking-tighter text-white leading-none">CHOOSE <span className="text-secondary">AVATAR</span></h1>
+              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.6em] italic">PICK YOUR VISUAL STYLE</p>
             </div>
             
             <div className="grid grid-cols-2 gap-3 max-w-md mx-auto w-full">
@@ -118,22 +118,22 @@ export default function OnboardingPage() {
               ))}
             </div>
 
-            <div className="mt-auto flex flex-col gap-3 max-w-sm mx-auto w-full">
+            <div className="flex flex-col gap-3 max-w-sm mx-auto w-full">
               <GameButton className="w-full h-16" onClick={handleNext} glow>
-                LOCK_PARAMETERS
+                SAVE AVATAR
               </GameButton>
               <button 
                 onClick={() => setStep(1)} 
                 className="text-[8px] font-black uppercase tracking-widest text-white/20 hover:text-white transition-colors py-2 italic"
               >
-                RETURN_TO_CREDENTIALS
+                BACK TO DETAILS
               </button>
             </div>
           </div>
         )}
 
         {step === 3 && (
-          <div className="flex-1 flex flex-col items-center justify-center gap-10 animate-in zoom-in-95 duration-700">
+          <div className="w-full flex flex-col items-center justify-center gap-10 animate-in zoom-in-95 duration-700">
             <div className="relative">
               <div className="absolute -inset-16 bg-secondary/10 blur-[80px] rounded-full" />
               <div className="relative z-10 w-40 h-40 flex items-center justify-center bg-slate-950 modular-border border-secondary/30">
@@ -142,10 +142,10 @@ export default function OnboardingPage() {
             </div>
 
             <div className="text-center space-y-4">
-              <h1 className="text-3xl lg:text-5xl font-black italic uppercase tracking-tighter text-white leading-none">
-                GIFT <span className="text-secondary">DECRYPTED</span>
+              <h1 className="text-3xl lg:text-4xl font-black italic uppercase tracking-tighter text-white leading-none">
+                YOU GOT <span className="text-secondary">REWARDS!</span>
               </h1>
-              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.4em] italic">Asset_Transfer_Complete</p>
+              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.4em] italic">STARTING GIFT UNLOCKED</p>
               
               <div className="grid grid-cols-2 gap-3 mt-8">
                 <div className="flex flex-col items-center gap-3 p-6 bg-slate-950 modular-border border-white/5">
@@ -167,7 +167,7 @@ export default function OnboardingPage() {
 
             <div className="w-full mt-8 max-w-xs mx-auto">
               <GameButton className="w-full h-16" onClick={handleComplete} glow>
-                INITIALIZE_SESSION
+                START GAME
               </GameButton>
             </div>
           </div>

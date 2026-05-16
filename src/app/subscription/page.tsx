@@ -34,11 +34,11 @@ const PLANS = [
       'Ad-Free Interface'
     ],
     accent: 'border-white/10',
-    btnText: 'INIT_MONTHLY'
+    btnText: 'GET MONTHLY'
   },
   {
     id: 'yearly',
-    name: 'Elite Matrix',
+    name: 'Elite Pro',
     price: '$89.99',
     period: 'PER YEAR',
     discount: 'SAVE 35%',
@@ -51,7 +51,7 @@ const PLANS = [
       '10,000 Bonus Credits'
     ],
     accent: 'border-secondary',
-    btnText: 'INIT_ANNUAL'
+    btnText: 'GET YEARLY'
   }
 ];
 
@@ -65,11 +65,10 @@ export default function SubscriptionPage() {
     setStep('processing');
     
     const logs = [
-      "ESTABLISHING_SECURE_PAYMENT_NODE...",
-      "VERIFYING_CREDENTIALS...",
-      "ENCRYPTING_TRANSACTION_ID...",
-      "SYNCING_WITH_CENTRAL_CORE...",
-      "UPGRADING_SYSTEM_PERMISSIONS..."
+      "STARTING SECURE PAYMENT...",
+      "CHECKING DETAILS...",
+      "SYNCING DATA...",
+      "UPGRADING PERMISSIONS..."
     ];
 
     logs.forEach((log, i) => {
@@ -91,10 +90,10 @@ export default function SubscriptionPage() {
   if (step === 'processing') {
     return (
       <SceneContainer className="flex items-center justify-center bg-black">
-        <div className="max-w-md w-full p-10 modular-border bg-slate-950 flex flex-col gap-8 border-secondary/20 shadow-[0_0_50px_rgba(6,182,212,0.1)]">
+        <div className="max-w-md w-full p-10 modular-border bg-slate-950 flex flex-col gap-8 border-secondary/20 shadow-[0_0_50px_rgba(6,182,212,0.1)] items-center justify-center text-center">
            <div className="flex items-center gap-4 text-secondary animate-pulse">
               <Loader2 className="w-6 h-6 animate-spin" />
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] italic">Secure_Sync_In_Progress</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] italic">SYNCING...</span>
            </div>
            <div className="flex flex-col gap-2 font-mono text-[9px] text-white/40">
               {procLog.map((log, i) => (
@@ -116,18 +115,18 @@ export default function SubscriptionPage() {
            <div className="relative">
               <div className="absolute -inset-16 bg-primary/10 blur-[100px] rounded-full animate-pulse" />
               <div className="w-32 h-32 modular-border border-primary flex items-center justify-center bg-black relative z-10 shadow-[0_0_50px_rgba(var(--primary),0.3)]">
-                 <Crown className="w-16 h-16 text-primary drop-shadow-[0_0_20px_rgba(var(--primary),0.6)]" />
+                 <Crown className="w-14 h-14 text-primary drop-shadow-[0_0_20px_rgba(var(--primary),0.6)]" />
               </div>
            </div>
            <div className="space-y-4">
-              <h1 className="text-5xl lg:text-7xl font-black italic uppercase tracking-tighter text-white glow-text-primary leading-none">ELITE_MATRIX_ACTIVE</h1>
-              <p className="text-primary text-[10px] font-black uppercase tracking-[0.5em] italic">Permissions synchronized successfully</p>
+              <h1 className="text-4xl lg:text-5xl font-black italic uppercase tracking-tighter text-white glow-text-primary leading-none">PRO ACTIVE!</h1>
+              <p className="text-primary text-[10px] font-black uppercase tracking-[0.5em] italic">WELCOME TO THE ELITE CLUB</p>
            </div>
            <div className="flex flex-col items-center gap-2">
               <div className="w-48 h-1 bg-white/5 modular-border overflow-hidden">
                  <div className="h-full bg-primary animate-[shimmer_2s_infinite]" style={{ width: '100%' }} />
               </div>
-              <p className="text-white/20 text-[8px] uppercase font-bold tracking-[0.3em] mt-4 italic">Redirecting to Dashboard...</p>
+              <p className="text-white/20 text-[8px] uppercase font-bold tracking-[0.3em] mt-4 italic">GOING TO HOME...</p>
            </div>
         </div>
       </SceneContainer>
@@ -143,8 +142,8 @@ export default function SubscriptionPage() {
             <ChevronLeft className="w-5 h-5 text-white/40" />
           </Link>
           <div className="flex flex-col items-center">
-            <h1 className="text-[8px] font-black text-secondary tracking-[0.5em] uppercase mb-1 leading-none italic">MEMBERSHIP_TERMINAL</h1>
-            <span className="text-xl lg:text-3xl font-black italic uppercase tracking-tighter leading-none text-white glow-text-secondary">PRO_ACCESS</span>
+            <h1 className="text-[8px] font-black text-secondary tracking-[0.5em] uppercase mb-1 leading-none italic">UPGRADE PLAN</h1>
+            <span className="text-xl lg:text-2xl font-black italic uppercase tracking-tighter leading-none text-white glow-text-secondary">PRO ACCESS</span>
           </div>
           <div className="w-10 h-10" />
         </header>
@@ -153,10 +152,10 @@ export default function SubscriptionPage() {
           
           <div className="text-center space-y-6 max-w-3xl mx-auto">
              <div className="inline-flex px-4 py-1.5 modular-border border-secondary/20 bg-secondary/5">
-                <span className="text-[10px] font-black text-secondary uppercase tracking-[0.2em] italic">Elite_Upgrade_Modules</span>
+                <span className="text-[10px] font-black text-secondary uppercase tracking-[0.2em] italic">ELITE BENEFITS</span>
              </div>
-             <h2 className="text-4xl lg:text-6xl font-black italic uppercase tracking-tighter leading-tight text-white">Unlock the <span className="text-secondary">Full Matrix</span></h2>
-             <p className="text-white/40 text-[10px] lg:text-xs font-medium uppercase tracking-widest leading-relaxed italic">Choose your session plan to accelerate your progression and access exclusive high-stakes events.</p>
+             <h2 className="text-3xl lg:text-5xl font-black italic uppercase tracking-tighter leading-tight text-white">Unlock the <span className="text-secondary">Full Experience</span></h2>
+             <p className="text-white/40 text-[10px] lg:text-xs font-medium uppercase tracking-widest leading-relaxed italic">Choose a plan to level up faster and get exclusive prizes.</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -169,7 +168,7 @@ export default function SubscriptionPage() {
                  )}
                >
                  {plan.popular && (
-                   <div className="absolute top-0 right-0 px-6 py-2 bg-secondary text-slate-950 text-[10px] font-black uppercase tracking-widest italic shadow-2xl">RECOMMENDED</div>
+                   <div className="absolute top-0 right-0 px-6 py-2 bg-secondary text-slate-950 text-[10px] font-black uppercase tracking-widest italic shadow-2xl">BEST VALUE</div>
                  )}
                  
                  <div className="flex justify-between items-start">
@@ -188,7 +187,7 @@ export default function SubscriptionPage() {
                  </div>
 
                  <div className="space-y-4 flex-1">
-                    <p className="text-[8px] font-black text-white/20 uppercase tracking-[0.3em] mb-4 italic">Protocol_Benefits:</p>
+                    <p className="text-[8px] font-black text-white/20 uppercase tracking-[0.3em] mb-4 italic">WHAT YOU GET:</p>
                     {plan.features.map((feat, i) => (
                        <div key={i} className="flex items-center gap-4 group/item">
                           <CheckCircle2 className={cn("w-4 h-4", plan.popular ? "text-secondary" : "text-white/40")} />
@@ -204,7 +203,7 @@ export default function SubscriptionPage() {
                    glow={plan.popular}
                    variant={plan.popular ? 'secondary' : 'primary'}
                  >
-                    {data.isPro ? 'ACTIVE_PROTOCOL' : plan.btnText}
+                    {data.isPro ? 'PLAN ACTIVE' : plan.btnText}
                  </GameButton>
                </div>
              ))}
@@ -213,25 +212,25 @@ export default function SubscriptionPage() {
           <section className="modular-border p-8 lg:p-12 bg-slate-950/40 space-y-12">
              <div className="flex items-center gap-4">
                 <Activity className="w-5 h-5 text-secondary" />
-                <h3 className="text-[11px] font-black uppercase tracking-[0.4em] text-white/40 italic">System_Variance_Analysis</h3>
+                <h3 className="text-[11px] font-black uppercase tracking-[0.4em] text-white/40 italic">FREE VS PRO</h3>
              </div>
              
              <div className="overflow-x-auto no-scrollbar">
                 <table className="w-full text-left border-collapse">
                    <thead>
                       <tr className="border-b border-white/5">
-                         <th className="py-6 text-[9px] font-black uppercase text-white/20 tracking-[0.2em] italic">Parameters</th>
-                         <th className="py-6 text-[9px] font-black uppercase text-white/30 tracking-[0.2em] italic text-center">Standard</th>
-                         <th className="py-6 text-[9px] font-black uppercase text-secondary tracking-[0.3em] italic text-center glow-text-secondary">Elite Matrix</th>
+                         <th className="py-6 text-[9px] font-black uppercase text-white/20 tracking-[0.2em] italic">FEATURE</th>
+                         <th className="py-6 text-[9px] font-black uppercase text-white/30 tracking-[0.2em] italic text-center">STANDARD</th>
+                         <th className="py-6 text-[9px] font-black uppercase text-secondary tracking-[0.3em] italic text-center glow-text-secondary">PRO</th>
                       </tr>
                    </thead>
                    <tbody className="divide-y divide-white/5">
                       {[
                         { label: 'XP Multiplier', free: '1.0x', pro: 'Up to 5.0x' },
                         { label: 'Energy Capacity', free: '10 Units', pro: 'UNLIMITED' },
-                        { label: 'Tournament Access', free: 'Basic', pro: 'FULL PERMISSION' },
-                        { label: 'Pro Avatars', free: 'Locked', pro: 'UNLOCKED' },
-                        { label: 'Daily Credits', free: 'Standard', pro: 'Premium Bonus' },
+                        { label: 'Tournament Access', free: 'Limited', pro: 'UNLIMITED' },
+                        { label: 'Premium Avatars', free: 'Locked', pro: 'UNLOCKED' },
+                        { label: 'Daily Credits', free: 'Basic', pro: 'Extra Bonus' },
                       ].map((row, i) => (
                          <tr key={i} className="group hover:bg-white/[0.02] transition-colors">
                             <td className="py-7 text-[11px] font-black uppercase italic text-white/60">{row.label}</td>
@@ -246,7 +245,7 @@ export default function SubscriptionPage() {
 
           <footer className="text-center space-y-6 pb-20 border-t border-white/5 pt-12">
              <Link href="/home" className="inline-flex items-center gap-3 text-[10px] font-black text-white/40 hover:text-white transition-all uppercase italic tracking-[0.2em] group">
-                Return to Command Center <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
+                BACK TO HOME <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
              </Link>
           </footer>
         </main>
