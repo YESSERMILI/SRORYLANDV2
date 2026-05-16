@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 240 10% 2%;
+    --background: 240 10% 3.9%;
     --foreground: 0 0% 100%;
-    --card: 240 10% 4%;
+    --card: 240 10% 6%;
     --card-foreground: 0 0% 100%;
-    --popover: 0 0% 2%;
+    --popover: 240 10% 3.9%;
     --popover-foreground: 0 0% 100%;
-    --primary: 266 85% 58%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 75 100% 50%;
-    --secondary-foreground: 0 0% 0%;
+    --primary: 84 100% 59%;
+    --primary-foreground: 240 10% 3.9%;
+    --secondary: 270 100% 60%;
+    --secondary-foreground: 0 0% 100%;
     --muted: 240 10% 10%;
     --muted-foreground: 0 0% 60%;
-    --accent: 75 100% 50%;
-    --accent-foreground: 0 0% 0%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --accent: 84 100% 59%;
+    --accent-foreground: 240 10% 3.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
     --border: 240 10% 12%;
     --input: 240 10% 12%;
-    --ring: 75 100% 50%;
+    --ring: 84 100% 59%;
     --radius: 0.5rem;
   }
 }
@@ -32,7 +32,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-secondary/30 selection:text-white overflow-x-hidden;
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-white overflow-x-hidden;
     font-family: 'Inter', sans-serif;
   }
 }
@@ -41,28 +41,23 @@
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 .bento-card {
-  @apply rounded-none border border-white/5 bg-white/[0.02] transition-all duration-300 relative overflow-hidden;
+  @apply rounded-none border border-white/5 bg-white/[0.03] transition-all duration-300 relative overflow-hidden;
 }
 
 .text-impact {
   @apply font-black italic uppercase tracking-tighter leading-none;
 }
 
-.glow-secondary {
-  @apply shadow-[0_0_40px_rgba(163,255,0,0.1)];
+.glow-primary {
+  @apply shadow-[0_0_40px_rgba(163,255,0,0.15)];
 }
 
-.glow-primary {
-  @apply shadow-[0_0_40px_rgba(107,33,255,0.1)];
+.glow-secondary {
+  @apply shadow-[0_0_40px_rgba(168,85,247,0.15)];
 }
 
 .modular-border {
   @apply border border-white/10 relative;
-}
-
-.modular-border::before {
-  content: '';
-  @apply absolute top-0 left-0 w-1 h-1 border-t-2 border-l-2 border-primary opacity-40;
 }
 
 @keyframes float {
@@ -72,4 +67,8 @@
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+.text-technical {
+  @apply text-[10px] font-black uppercase tracking-[0.4em] italic;
 }

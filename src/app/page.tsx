@@ -24,43 +24,43 @@ export default function SplashPage() {
             } else {
               router.push("/home");
             }
-          }, 800);
+          }, 1000);
           return 100;
         }
-        return prev + 4;
+        return prev + 2.5;
       });
-    }, 50);
+    }, 40);
 
     return () => clearInterval(interval);
   }, [isLoaded, data, router]);
 
   return (
     <SceneContainer className="flex items-center justify-center bg-background">
-      <div className="flex flex-col items-center gap-12 text-center animate-in zoom-in duration-1000 max-w-sm w-full px-8">
+      <div className="flex flex-col items-center gap-16 text-center animate-in zoom-in duration-1000 max-w-md w-full px-12">
         
         {/* LOGO NODE */}
-        <div className="w-20 h-20 bento-card bg-primary/10 border-primary/40 flex items-center justify-center animate-float glow-primary">
-          <Cpu className="w-10 h-10 text-primary" />
+        <div className="w-28 h-28 bento-card bg-primary/10 border-primary/40 flex items-center justify-center animate-float glow-primary">
+          <Cpu className="w-14 h-14 text-primary" />
         </div>
         
-        <div className="space-y-2">
-          <h1 className="text-5xl text-impact text-white">QUIZ MIND</h1>
-          <p className="text-[10px] font-black text-primary uppercase tracking-[0.6em] italic animate-pulse">SYSTEM_BOOT</p>
+        <div className="space-y-4">
+          <h1 className="text-7xl text-impact text-white leading-none">QUIZ MIND</h1>
+          <p className="text-technical text-primary animate-pulse">SYSTEM_INITIALIZING...</p>
         </div>
 
         {/* LOADING TRACKER */}
-        <div className="w-full space-y-6">
-          <div className="flex justify-between items-end px-1">
-            <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.3em]">SYNCING...</span>
-            <span className="text-2xl font-black text-white italic">{Math.floor(progress)}%</span>
+        <div className="w-full space-y-8">
+          <div className="flex justify-between items-end px-2">
+            <span className="text-technical text-white/20">SYNCING_DATA</span>
+            <span className="text-4xl font-black text-white italic">{Math.floor(progress)}%</span>
           </div>
-          <div className="h-1 w-full bg-white/5 relative overflow-hidden">
+          <div className="h-2 w-full bg-white/5 relative overflow-hidden modular-border border-white/10">
             <div 
-              className="h-full bg-secondary transition-all duration-300 glow-secondary"
+              className="h-full bg-primary transition-all duration-300 glow-primary shadow-[0_0_20px_rgba(163,255,0,0.6)]"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className="text-[9px] font-black text-white/10 uppercase tracking-[0.4em] italic">PLEASE WAIT</p>
+          <p className="text-technical text-white/10">PLEASE WAIT WHILE WE CONNECT TO THE ARENA</p>
         </div>
       </div>
     </SceneContainer>

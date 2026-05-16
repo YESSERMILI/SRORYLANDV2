@@ -107,7 +107,7 @@ function ArenaContent() {
       });
       setExplanation(explainRes.explanation);
     } catch (e) {
-      setExplanation(`THE CORRECT ANSWER WAS "${currentQ.correctAnswer}".`);
+      setExplanation(`CORRECT ANSWER: "${currentQ.correctAnswer}".`);
     }
 
     setTimeout(() => {
@@ -127,10 +127,10 @@ function ArenaContent() {
   if (loading && questions.length <= currentQuestionIndex) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-10 gap-12 bg-background">
-        <div className="w-20 h-20 modular-border border-primary/20 bg-primary/10 flex items-center justify-center animate-float">
-           <Cpu className="w-10 h-10 text-primary" />
+        <div className="w-24 h-24 modular-border border-primary/40 bg-primary/10 flex items-center justify-center animate-float glow-primary">
+           <Cpu className="w-12 h-12 text-primary" />
         </div>
-        <p className="text-xl font-black uppercase tracking-[0.5em] text-primary italic animate-pulse">LOADING QUESTION...</p>
+        <p className="text-2xl font-black uppercase tracking-[0.5em] text-primary italic animate-pulse">LOADING ARENA...</p>
       </div>
     );
   }
@@ -141,55 +141,55 @@ function ArenaContent() {
     <div className="flex-1 flex flex-col min-h-screen bg-background">
       
       {/* HUD HEADER */}
-      <div className="p-6 lg:p-10 flex items-center justify-between sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-white/5">
-        <div className="flex items-center gap-8">
-          <Link href="/play" className="w-12 h-12 bento-card flex items-center justify-center hover:bg-white hover:text-black transition-all">
-            <ChevronLeft className="w-6 h-6" />
+      <div className="p-8 lg:p-12 flex items-center justify-between sticky top-0 z-50 bg-background/90 backdrop-blur-xl border-b border-white/5">
+        <div className="flex items-center gap-10">
+          <Link href="/play" className="w-14 h-14 bento-card flex items-center justify-center hover:bg-white hover:text-black transition-all">
+            <ChevronLeft className="w-7 h-7" />
           </Link>
           <div className="flex flex-col">
-            <span className="text-[9px] font-black uppercase tracking-[0.3em] text-primary">MISSION_ACTIVE</span>
-            <span className="text-2xl text-impact text-white">LEVEL {currentQuestionIndex + 1}/{QUESTION_LIMIT}</span>
+            <span className="text-technical text-primary">MISSION_ACTIVE</span>
+            <span className="text-3xl text-impact text-white leading-none">LEVEL {currentQuestionIndex + 1}/{QUESTION_LIMIT}</span>
           </div>
         </div>
         <div className={cn(
-          "flex items-center gap-4 px-6 py-3 bento-card font-black text-lg transition-all italic border-white/10",
-          timeLeft < 5 ? "text-destructive bg-destructive/5 border-destructive/20" : "text-secondary bg-secondary/5 border-secondary/20"
+          "flex items-center gap-5 px-8 py-4 bento-card font-black text-xl transition-all italic border-white/10",
+          timeLeft < 5 ? "text-destructive bg-destructive/10 border-destructive/20" : "text-primary bg-primary/10 border-primary/20"
         )}>
-          <Clock className="w-5 h-5" />
+          <Clock className="w-6 h-6" />
           <span>{timeLeft}S</span>
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col p-6 lg:p-12 gap-10 max-w-5xl mx-auto w-full items-center justify-center">
+      <div className="flex-1 flex flex-col p-8 lg:p-16 gap-12 max-w-6xl mx-auto w-full items-center justify-center">
         {/* QUESTION TERMINAL */}
-        <div className="w-full bento-card bg-black/40 p-12 lg:p-20 flex flex-col items-center justify-center text-center relative border-white/10 animate-in zoom-in duration-700">
-          <div className="absolute top-6 left-6 flex gap-3 items-center opacity-40">
-             <Terminal className="w-5 h-5 text-primary" />
-             <span className="text-[9px] font-black text-white uppercase tracking-[0.4em]">{currentQ.type}</span>
+        <div className="w-full bento-card bg-black/60 p-16 lg:p-24 flex flex-col items-center justify-center text-center relative border-white/10 animate-in zoom-in duration-700">
+          <div className="absolute top-8 left-8 flex gap-4 items-center opacity-40">
+             <Terminal className="w-6 h-6 text-primary" />
+             <span className="text-technical text-white">{currentQ.type}</span>
           </div>
           
-          <div className="px-4 py-1 modular-border border-white/10 bg-white/5 mb-10">
-            <span className="text-[9px] font-black uppercase tracking-[0.3em] text-white italic">{currentQ.category}</span>
+          <div className="px-6 py-2 modular-border border-white/20 bg-white/5 mb-12">
+            <span className="text-technical text-primary">{currentQ.category}</span>
           </div>
           
           <div className="w-full">
             {currentQ.type === 'word-scramble' ? (
-              <div className="space-y-6">
-                <p className="text-sm font-black text-white/40 uppercase tracking-[0.4em] italic">UNSCRAMBLE</p>
-                <h2 className="text-6xl lg:text-8xl text-impact text-primary glow-primary">{currentQ.scrambled}</h2>
+              <div className="space-y-8">
+                <p className="text-technical text-white/40">UNSCRAMBLE_NODE</p>
+                <h2 className="text-7xl lg:text-9xl text-impact text-primary glow-primary">{currentQ.scrambled}</h2>
               </div>
             ) : currentQ.type === 'missing-letters' ? (
-              <div className="space-y-6">
-                <p className="text-sm font-black text-white/40 uppercase tracking-[0.4em] italic">FILL_BLANKS</p>
-                <h2 className="text-6xl lg:text-8xl text-impact text-primary glow-primary tracking-[0.2em]">{currentQ.display}</h2>
+              <div className="space-y-8">
+                <p className="text-technical text-white/40">FILL_BLANKS_NODE</p>
+                <h2 className="text-7xl lg:text-9xl text-impact text-primary glow-primary tracking-[0.2em]">{currentQ.display}</h2>
               </div>
             ) : currentQ.type === 'emoji-clue' ? (
-              <div className="space-y-10">
-                <p className="text-sm font-black text-white/40 uppercase tracking-[0.4em] italic">EMOJI_INPUT</p>
-                <div className="text-7xl lg:text-9xl filter drop-shadow-[0_0_40px_rgba(255,255,255,0.2)]">{currentQ.question}</div>
+              <div className="space-y-12">
+                <p className="text-technical text-white/40">EMOJI_VISUAL</p>
+                <div className="text-8xl lg:text-[10rem] filter drop-shadow-[0_0_40px_rgba(163,255,0,0.4)]">{currentQ.question}</div>
               </div>
             ) : (
-              <h2 className="text-4xl lg:text-6xl text-impact leading-tight text-white text-balance italic">
+              <h2 className="text-5xl lg:text-7xl text-impact leading-tight text-white text-balance italic">
                 {currentQ.question}
               </h2>
             )}
@@ -197,19 +197,19 @@ function ArenaContent() {
         </div>
 
         {/* INTERACTION AREA */}
-        <div className="w-full space-y-8 animate-in slide-in-from-bottom-12 duration-1000">
+        <div className="w-full space-y-10 animate-in slide-in-from-bottom-12 duration-1000">
           {explanation && (
-            <div className="bento-card bg-white/5 p-6 flex items-start gap-6 border-secondary/20 glow-secondary">
-              <Lightbulb className="w-6 h-6 text-secondary shrink-0 mt-1" />
-              <div className="space-y-1">
-                <p className="text-[9px] font-black uppercase tracking-widest text-secondary">FEEDBACK</p>
-                <p className="text-md font-black text-white uppercase italic leading-tight">{explanation}</p>
+            <div className="bento-card bg-primary/10 p-8 flex items-start gap-8 border-primary/20 glow-primary">
+              <Lightbulb className="w-8 h-8 text-primary shrink-0 mt-1" />
+              <div className="space-y-2">
+                <p className="text-technical text-primary">SESSION_FEEDBACK</p>
+                <p className="text-xl font-black text-white uppercase italic leading-tight">{explanation}</p>
               </div>
             </div>
           )}
 
           {['multiple-choice', 'true-false', 'odd-one-out', 'fact-check'].includes(currentQ.type) ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {currentQ.options?.map((option, i) => {
                 const isSelected = selectedAnswer === option;
                 const showCorrect = isCorrect !== null && option.toUpperCase() === currentQ.correctAnswer.toUpperCase();
@@ -221,35 +221,36 @@ function ArenaContent() {
                     onClick={() => handleAnswer(option)}
                     disabled={isCorrect !== null}
                     className={cn(
-                      "p-10 text-left bento-card font-black italic uppercase text-lg transition-all group flex items-center justify-between",
-                      !isSelected && !showCorrect && "bg-white/5 border-white/5 hover:border-primary hover:text-primary",
-                      showCorrect && "bg-secondary border-secondary text-black",
+                      "p-12 text-left bento-card font-black italic uppercase text-2xl transition-all group flex items-center justify-between",
+                      !isSelected && !showCorrect && "bg-white/[0.03] border-white/5 hover:border-primary hover:text-primary",
+                      showCorrect && "bg-primary border-primary text-black",
                       showWrong && "bg-destructive border-destructive text-white"
                     )}
                   >
                     <span>{option}</span>
-                    {showCorrect && <CheckCircle2 className="w-6 h-6" />}
-                    {showWrong && <XCircle className="w-6 h-6" />}
+                    {showCorrect && <CheckCircle2 className="w-8 h-8" />}
+                    {showWrong && <XCircle className="w-8 h-8" />}
                   </button>
                 );
               })}
             </div>
           ) : (
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-6">
               <Input 
                 value={wordInput}
                 onChange={(e) => setWordInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAnswer(wordInput)}
                 disabled={isCorrect !== null}
-                placeholder="TYPE_INPUT..."
-                className="h-20 text-4xl text-impact text-center border-white/10 bg-black/40 text-white focus:border-primary uppercase rounded-none"
+                placeholder="TYPE_ANSWER..."
+                className="h-24 text-5xl text-impact text-center border-white/10 bg-black/60 text-white focus:border-primary uppercase rounded-none px-10"
                 autoFocus
               />
               <GameButton 
                 onClick={() => handleAnswer(wordInput)}
                 disabled={!wordInput || isCorrect !== null}
-                className="w-full h-16 text-md"
-                variant="secondary"
+                className="w-full h-20 text-xl"
+                variant="primary"
+                glow
               >
                 SUBMIT ANSWER
               </GameButton>
