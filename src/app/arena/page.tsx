@@ -6,11 +6,10 @@ import { SceneContainer } from "@/components/game/SceneContainer";
 import { adaptiveQuizQuestionGeneration, AdaptiveQuizQuestionGenerationOutput } from "@/ai/flows/adaptive-quiz-question-generation";
 import { personalizedAnswerExplanation } from "@/ai/flows/personalized-answer-explanation";
 import { useGameData } from "@/hooks/use-game-data";
-import { Clock, ChevronLeft, CheckCircle2, XCircle, Lightbulb, Cpu, Terminal } from "lucide-react";
+import { Clock, ChevronLeft, CheckCircle2, XCircle, Lightbulb, Cpu, Terminal, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
-import { GameButton } from "@/components/game/GameButton";
 
 const QUESTION_LIMIT = 5;
 
@@ -107,7 +106,7 @@ function ArenaContent() {
       });
       setExplanation(explainRes.explanation);
     } catch (e) {
-      setExplanation(`CORRECT ANSWER: "${currentQ.correctAnswer}".`);
+      setExplanation(`Target data was "${currentQ.correctAnswer}".`);
     }
 
     setTimeout(() => {
@@ -126,11 +125,9 @@ function ArenaContent() {
 
   if (loading && questions.length <= currentQuestionIndex) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-10 gap-12 bg-black">
-        <div className="w-24 h-24 bento-card border-primary/40 bg-primary/10 flex items-center justify-center animate-float glow-primary border-4">
-           <Cpu className="w-12 h-12 text-primary" />
-        </div>
-        <p className="text-xl font-black uppercase tracking-[1em] text-primary italic animate-pulse">CONNECTING_ARENA...</p>
+      <div className="flex-1 flex flex-col items-center justify-center p-10 gap-12">
+        <div className="w-16 h-16 border-2 border-primary border-t-transparent animate-spin rounded-full glow-primary" />
+        <p className="text-technical animate-pulse italic">Connecting_Node_Neural_Link...</p>
       </div>
     );
   }
@@ -138,78 +135,80 @@ function ArenaContent() {
   const currentQ = questions[currentQuestionIndex];
 
   return (
-    <div className="flex-1 flex flex-col min-h-screen bg-black">
+    <div className="flex-1 flex flex-col min-h-screen">
       
       {/* HUD HEADER */}
-      <div className="p-6 lg:p-10 flex items-center justify-between sticky top-0 z-50 bg-black/95 backdrop-blur-2xl border-b-4 border-white/5">
-        <div className="flex items-center gap-8">
-          <Link href="/play" className="w-14 h-14 bento-card flex items-center justify-center hover:bg-white hover:text-black transition-all border-2">
-            <ChevronLeft className="w-7 h-7" />
+      <div className="p-6 md:p-8 flex items-center justify-between sticky top-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-white/5">
+        <div className="flex items-center gap-6">
+          <Link href="/play" className="w-10 h-10 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+            <ChevronLeft className="w-5 h-5" />
           </Link>
-          <div className="flex flex-col">
-            <span className="text-technical text-primary tracking-[0.4em] mb-1">MISSION_LEVEL_{currentQuestionIndex + 1}</span>
-            <span className="text-3xl text-impact text-white leading-none">TACTICAL STATUS</span>
+          <div>
+            <span className="text-technical text-primary">Neural_Session_{currentQuestionIndex + 1}/5</span>
+            <p className="text-lg font-black italic uppercase">Active_Link</p>
           </div>
         </div>
         <div className={cn(
-          "flex items-center gap-4 px-8 py-4 bento-card font-black text-2xl transition-all italic border-4",
-          timeLeft < 5 ? "text-destructive bg-destructive/10 border-destructive/40" : "text-primary bg-primary/10 border-primary/40"
+          "flex items-center gap-3 px-6 py-2 rounded-xl bg-black/40 border transition-all font-mono text-xl",
+          timeLeft < 5 ? "text-secondary border-secondary animate-pulse" : "text-primary border-primary/20"
         )}>
-          <Clock className="w-7 h-7" />
+          <Clock className="w-4 h-4" />
           <span>{timeLeft}S</span>
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col p-6 lg:p-12 gap-12 max-w-5xl mx-auto w-full items-center justify-center">
-        {/* QUESTION TERMINAL */}
-        <div className="w-full bento-card bg-zinc-900/40 p-12 lg:p-20 flex flex-col items-center justify-center text-center relative border-4 border-white/5 animate-in zoom-in duration-700">
-          <div className="absolute top-8 left-8 flex gap-3 items-center opacity-30">
-             <Terminal className="w-5 h-5 text-primary" />
-             <span className="text-technical text-white uppercase italic tracking-[0.4em]">{currentQ.type}</span>
+      <div className="flex-1 max-w-4xl mx-auto w-full px-6 py-12 flex flex-col gap-12">
+        
+        {/* QUESTION DISPLAY */}
+        <div className="hud-glass p-12 md:p-20 rounded-[2.5rem] relative overflow-hidden group">
+          <div className="absolute top-8 left-8 flex items-center gap-3 opacity-30">
+            <Terminal className="w-4 h-4 text-primary" />
+            <span className="text-technical italic">{currentQ.type}</span>
           </div>
           
-          <div className="px-5 py-2 bento-card border-primary/40 bg-primary/5 mb-10">
-            <span className="text-technical text-primary italic uppercase tracking-[0.3em]">{currentQ.category}</span>
+          <div className="absolute top-8 right-8 text-technical text-primary/40 italic">
+            SEC_{currentQ.category}
           </div>
-          
-          <div className="w-full relative z-10">
-            {currentQ.type === 'word-scramble' ? (
-              <div className="space-y-6">
-                <p className="text-technical text-white/40 uppercase tracking-[0.4em]">Unscramble Node</p>
-                <h2 className="text-7xl lg:text-9xl text-impact text-primary glow-primary tracking-tighter">{currentQ.scrambled}</h2>
-              </div>
-            ) : currentQ.type === 'missing-letters' ? (
-              <div className="space-y-6">
-                <p className="text-technical text-white/40 uppercase tracking-[0.4em]">Fill Blanks Node</p>
-                <h2 className="text-7xl lg:text-9xl text-impact text-primary glow-primary tracking-[0.1em]">{currentQ.display}</h2>
-              </div>
-            ) : currentQ.type === 'emoji-clue' ? (
-              <div className="space-y-8">
-                <p className="text-technical text-white/40 uppercase tracking-[0.4em]">Visual Decryption</p>
-                <div className="text-8xl lg:text-[9rem] filter drop-shadow-[0_0_30px_rgba(163,255,0,0.5)]">{currentQ.question}</div>
-              </div>
-            ) : (
-              <h2 className="text-5xl lg:text-7xl text-impact text-white italic tracking-tight leading-[0.95]">
-                {currentQ.question}
-              </h2>
-            )}
+
+          <div className="w-full text-center space-y-8 mt-4">
+             {currentQ.type === 'word-scramble' ? (
+                <div className="space-y-4">
+                  <p className="text-technical">Unscramble Node Data</p>
+                  <h2 className="text-6xl md:text-8xl font-black italic uppercase text-primary tracking-tighter glow-text-primary">{currentQ.scrambled}</h2>
+                </div>
+             ) : currentQ.type === 'missing-letters' ? (
+                <div className="space-y-4">
+                  <p className="text-technical">Fill Node Blanks</p>
+                  <h2 className="text-6xl md:text-8xl font-black italic uppercase text-primary tracking-widest">{currentQ.display}</h2>
+                </div>
+             ) : currentQ.type === 'emoji-clue' ? (
+                <div className="space-y-8">
+                  <p className="text-technical">Visual Decryption Protocol</p>
+                  <div className="text-8xl md:text-[10rem] drop-shadow-[0_0_20px_rgba(0,255,255,0.4)]">{currentQ.question}</div>
+                </div>
+             ) : (
+                <h2 className="text-4xl md:text-6xl font-black italic uppercase text-white leading-[0.9] tracking-tight">
+                  {currentQ.question}
+                </h2>
+             )}
           </div>
         </div>
 
-        {/* RESPONSE AREA */}
-        <div className="w-full space-y-8 animate-in slide-in-from-bottom-12 duration-700">
-          {explanation && (
-            <div className="bento-card bg-secondary/10 p-8 flex items-start gap-6 border-4 border-secondary/40 glow-secondary">
-              <Lightbulb className="w-8 h-8 text-secondary shrink-0 mt-1" />
-              <div className="space-y-2">
-                <p className="text-technical text-secondary italic uppercase tracking-[0.4em]">Mission Feedback</p>
-                <p className="text-xl font-black text-white uppercase italic leading-tight">{explanation}</p>
-              </div>
+        {/* FEEDBACK MODULE */}
+        {explanation && (
+          <div className="hud-glass bg-primary/5 p-6 rounded-2xl border-primary/20 flex items-start gap-4 animate-in slide-in-from-top-4 duration-500">
+            <Lightbulb className="w-6 h-6 text-primary shrink-0 mt-1" />
+            <div>
+              <p className="text-technical text-primary">Post_Link_Analysis</p>
+              <p className="text-sm font-bold text-white leading-relaxed uppercase italic">{explanation}</p>
             </div>
-          )}
+          </div>
+        )}
 
+        {/* RESPONSE INPUTS */}
+        <div className="space-y-6">
           {['multiple-choice', 'true-false', 'odd-one-out', 'fact-check'].includes(currentQ.type) ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {currentQ.options?.map((option, i) => {
                 const isSelected = selectedAnswer === option;
                 const showCorrect = isCorrect !== null && option.toUpperCase() === currentQ.correctAnswer.toUpperCase();
@@ -221,39 +220,37 @@ function ArenaContent() {
                     onClick={() => handleAnswer(option)}
                     disabled={isCorrect !== null}
                     className={cn(
-                      "p-10 text-left bento-card font-black italic uppercase text-2xl transition-all group flex items-center justify-between border-4",
-                      !isSelected && !showCorrect && "bg-white/5 border-white/10 hover:border-primary hover:text-primary",
-                      showCorrect && "bg-primary border-primary text-black shadow-[0_0_30px_rgba(163,255,0,0.4)]",
-                      showWrong && "bg-destructive border-destructive text-white"
+                      "p-8 text-left rounded-2xl transition-all border font-bold uppercase italic text-lg group flex items-center justify-between",
+                      !isSelected && !showCorrect && "bg-zinc-900/40 border-white/5 hover:border-primary/40",
+                      showCorrect && "bg-primary text-black border-primary shadow-[0_0_20px_rgba(0,255,255,0.3)]",
+                      showWrong && "bg-secondary border-secondary text-white"
                     )}
                   >
                     <span>{option}</span>
-                    {showCorrect && <CheckCircle2 className="w-8 h-8" />}
-                    {showWrong && <XCircle className="w-8 h-8" />}
+                    {showCorrect && <CheckCircle2 className="w-6 h-6" />}
+                    {showWrong && <XCircle className="w-6 h-6" />}
                   </button>
                 );
               })}
             </div>
           ) : (
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-4">
               <Input 
                 value={wordInput}
                 onChange={(e) => setWordInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAnswer(wordInput)}
                 disabled={isCorrect !== null}
-                placeholder="TYPE_RESPONSE_HERE..."
-                className="h-28 text-5xl text-impact text-center border-4 border-white/10 bg-zinc-900/60 text-white focus:border-primary uppercase rounded-none px-10"
+                placeholder="Initial input sequence..."
+                className="h-20 text-4xl text-center rounded-2xl bg-zinc-900/40 border-white/10 text-white focus:border-primary font-black uppercase italic"
                 autoFocus
               />
-              <GameButton 
+              <button 
                 onClick={() => handleAnswer(wordInput)}
                 disabled={!wordInput || isCorrect !== null}
-                className="w-full h-24 text-2xl"
-                variant="primary"
-                glow
+                className="h-16 w-full rounded-2xl bg-primary text-black font-black uppercase italic text-xl hover:opacity-90 disabled:opacity-30 transition-all"
               >
-                SUBMIT ANSWER
-              </GameButton>
+                SUBMIT_LINK
+              </button>
             </div>
           )}
         </div>
@@ -264,7 +261,7 @@ function ArenaContent() {
 
 export default function ArenaPage() {
   return (
-    <SceneContainer className="bg-black">
+    <SceneContainer>
       <Suspense fallback={null}>
         <ArenaContent />
       </Suspense>

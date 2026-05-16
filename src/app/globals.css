@@ -10,20 +10,20 @@
     --card-foreground: 0 0% 100%;
     --popover: 240 10% 2%;
     --popover-foreground: 0 0% 100%;
-    --primary: 82 100% 50%; /* Lime Green */
+    --primary: 191 100% 50%; /* Cyan */
     --primary-foreground: 240 10% 2%;
-    --secondary: 271 91% 65%; /* Electric Purple */
+    --secondary: 350 89% 60%; /* Crimson */
     --secondary-foreground: 0 0% 100%;
     --muted: 240 10% 10%;
     --muted-foreground: 240 5% 60%;
-    --accent: 82 100% 50%;
+    --accent: 191 100% 50%;
     --accent-foreground: 240 10% 2%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     --border: 240 10% 12%;
     --input: 240 10% 12%;
-    --ring: 82 100% 50%;
-    --radius: 0rem;
+    --ring: 191 100% 50%;
+    --radius: 0.5rem;
   }
 }
 
@@ -32,38 +32,47 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-black overflow-x-hidden;
-    font-family: 'Inter', sans-serif;
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-black overflow-x-hidden font-sans;
   }
 }
 
-.bento-card {
-  @apply rounded-none border border-white/5 bg-white/[0.02] transition-all duration-500 relative overflow-hidden;
+.hud-glass {
+  @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+}
+
+.hud-border {
+  @apply border border-white/5 relative;
+}
+
+.hud-border::before {
+  content: '';
+  @apply absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-primary opacity-50;
+}
+
+.hud-border::after {
+  content: '';
+  @apply absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-primary opacity-50;
 }
 
 .text-impact {
-  @apply font-black italic uppercase tracking-tighter leading-[0.85];
-}
-
-.glow-primary {
-  @apply shadow-[0_0_60px_rgba(163,255,0,0.3)];
-}
-
-.glow-secondary {
-  @apply shadow-[0_0_60px_rgba(168,85,247,0.3)];
+  @apply font-black tracking-tight uppercase italic;
 }
 
 .text-technical {
-  @apply text-[10px] font-black uppercase tracking-[0.6em] italic;
+  @apply font-mono text-[10px] uppercase tracking-[0.2em] opacity-60;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+.glow-primary {
+  @apply shadow-[0_0_20px_rgba(0,255,255,0.2)];
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.animate-scan {
+  animation: scanline 8s linear infinite;
 }
 
 .no-scrollbar::-webkit-scrollbar {

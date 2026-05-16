@@ -10,8 +10,10 @@ import {
   LogOut,
   ArrowUpRight,
   Trophy,
-  ChevronRight,
-  Activity
+  Activity,
+  Terminal,
+  Shield,
+  LayoutDashboard
 } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -20,110 +22,136 @@ export default function HomePage() {
   const { data, logout } = useGameData();
 
   return (
-    <SceneContainer className="lg:pl-32 pb-32 lg:pb-12 bg-black">
+    <SceneContainer className="md:pl-24 pb-24 md:pb-0">
       <NavBar />
       
-      <main className="w-full max-w-[1600px] mx-auto p-6 lg:p-12 flex flex-col gap-12">
+      <main className="max-w-7xl mx-auto p-6 lg:p-12 flex flex-col gap-12 w-full">
         
-        {/* DASHBOARD HEADER */}
-        <header className="flex flex-col md:flex-row items-end justify-between gap-10 px-2 animate-in fade-in slide-in-from-top-10 duration-1000">
-           <div className="space-y-4">
-              <span className="text-technical text-primary tracking-[0.6em]">System Active :: Node_X99</span>
-              <h1 className="text-7xl lg:text-[9rem] text-impact text-white leading-[0.85]">COMMAND<br/>CENTER</h1>
-           </div>
-           <button onClick={logout} className="flex items-center gap-6 px-10 py-5 bento-card bg-destructive/5 border-destructive/20 text-destructive hover:bg-destructive hover:text-white transition-all group border-4">
-              <span className="text-technical tracking-[0.4em] uppercase">Log Out</span>
-              <LogOut className="w-6 h-6 transition-transform group-hover:translate-x-2" />
-           </button>
+        {/* TOP STATUS BAR */}
+        <header className="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-white/5 pb-8">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center">
+              <LayoutDashboard className="w-6 h-6 text-primary" />
+            </div>
+            <div>
+              <p className="text-technical tracking-widest uppercase">System Protocol</p>
+              <h1 className="text-2xl font-black tracking-tight italic uppercase">Command_Center</h1>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-8">
+            <div className="flex flex-col items-end">
+              <span className="text-technical">Global Rank</span>
+              <span className="text-xl font-bold text-white italic">#1,452</span>
+            </div>
+            <div className="h-10 w-px bg-white/10" />
+            <button onClick={logout} className="p-3 rounded-lg hover:bg-zinc-900 transition-colors text-zinc-500 hover:text-secondary">
+              <LogOut className="w-5 h-5" />
+            </button>
+          </div>
         </header>
 
-        {/* 12-COLUMN BENTO GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        {/* MAIN HUD GRID */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
-          {/* PROFILE MODULE */}
-          <div className="lg:col-span-4 bento-card bg-secondary p-10 flex flex-col justify-between animate-in slide-in-from-left-12 duration-1000 group border-none glow-secondary">
-             <div className="flex items-start justify-between relative z-10">
-                <div className="w-28 h-28 bento-card border-white/20 p-1.5 bg-black shadow-2xl transition-transform group-hover:scale-110 duration-500">
-                  <img src={data.avatar} alt="User" className="w-full h-full object-cover" />
+          {/* PROFILE CARD */}
+          <div className="lg:col-span-4 hud-glass p-8 rounded-2xl relative overflow-hidden group">
+            <div className="absolute top-0 right-0 p-4">
+              <Shield className="w-20 h-20 text-white/5 absolute -top-4 -right-4 rotate-12" />
+            </div>
+            
+            <div className="flex items-center gap-6 mb-8">
+              <div className="w-20 h-20 rounded-2xl border-2 border-primary/20 p-1 relative">
+                <img src={data.avatar} alt="Avatar" className="w-full h-full object-cover rounded-xl" />
+                <div className="absolute -bottom-2 -right-2 bg-primary text-black text-[10px] font-bold px-2 py-0.5 rounded">LVL {data.level}</div>
+              </div>
+              <div>
+                <h2 className="text-3xl font-black italic uppercase text-white leading-none mb-2">{data.username}</h2>
+                <div className="flex items-center gap-2 text-primary">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.2em]">{data.rank} Rank</span>
                 </div>
-                <div className="text-right">
-                   <p className="text-technical text-black/60 mb-2 uppercase tracking-widest">Division</p>
-                   <p className="text-4xl text-impact text-black leading-none">{data.rank}</p>
-                </div>
-             </div>
-             <div className="mt-16 space-y-6 relative z-10">
-                <h2 className="text-6xl text-impact text-white leading-none tracking-tight italic">{data.username}</h2>
-                <div className="flex items-center gap-6">
-                   <span className="text-lg font-black text-black uppercase tracking-[0.3em] italic leading-none">LVL {data.level}</span>
-                   <div className="h-3 flex-1 bg-black/20 relative overflow-hidden bento-card border-none">
-                      <div className="absolute inset-0 bg-white shadow-[0_0_20px_white]" style={{ width: `${(data.xp % 1000) / 10}%` }} />
-                   </div>
-                </div>
-             </div>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <div className="flex justify-between text-[10px] font-mono text-zinc-400">
+                <span>XP PROGRESS</span>
+                <span>{data.xp % 1000} / 1000</span>
+              </div>
+              <div className="h-2 w-full bg-zinc-900 rounded-full overflow-hidden">
+                <div className="h-full bg-primary glow-primary transition-all duration-1000" style={{ width: `${(data.xp % 1000) / 10}%` }} />
+              </div>
+            </div>
           </div>
 
-          {/* MAIN ARENA ENTRY */}
-          <Link href="/play" className="lg:col-span-5 bento-card bg-primary p-10 flex flex-col justify-between group animate-in zoom-in-95 duration-1000 glow-primary border-none">
-             <div className="space-y-6">
-                <div className="inline-flex px-5 py-2 bg-black text-primary text-technical leading-none italic uppercase tracking-[0.4em]">Status_Ready</div>
-                <h2 className="text-8xl lg:text-[9rem] text-impact text-black leading-[0.8] italic">ENTER<br />ARENA</h2>
-             </div>
-             <div className="flex items-end justify-between mt-12">
-                <p className="text-base font-black text-black/60 max-w-[240px] uppercase italic tracking-tight leading-tight">Initiate Neural Knowledge Challenge Protocol_01</p>
-                <div className="w-20 h-20 rounded-none bg-black flex items-center justify-center text-primary group-hover:scale-110 transition-all duration-500 shadow-2xl">
-                  <ArrowUpRight className="w-10 h-10" />
+          {/* ARENA ACTION */}
+          <Link href="/play" className="lg:col-span-5 hud-glass bg-primary/5 hover:bg-primary/[0.08] transition-all p-8 rounded-2xl border-primary/20 flex flex-col justify-between group">
+            <div>
+              <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center mb-6">
+                <Zap className="w-6 h-6 text-black" />
+              </div>
+              <h3 className="text-5xl font-black italic uppercase tracking-tighter leading-none mb-4">Tactical<br/>Arena</h3>
+              <p className="text-xs text-zinc-400 font-mono leading-relaxed uppercase tracking-wide">Enter the knowledge challenge protocol. Earn XP and Credits in real-time neural combat.</p>
+            </div>
+            <div className="flex items-center justify-between mt-8">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 px-3 py-1 rounded bg-zinc-950/50 border border-white/10 text-[10px] font-mono">
+                  <Activity className="w-3 h-3 text-primary" /> LIVE: 14.2K
                 </div>
-             </div>
+              </div>
+              <div className="w-10 h-10 rounded-full bg-primary text-black flex items-center justify-center group-hover:translate-x-2 transition-transform">
+                <ArrowUpRight className="w-5 h-5" />
+              </div>
+            </div>
           </Link>
 
-          {/* ASSET MODULES */}
-          <div className="lg:col-span-3 grid grid-cols-1 gap-8">
-             <div className="bento-card p-10 flex flex-col justify-between hover:border-primary transition-all duration-500 animate-in slide-in-from-right-12 bg-white/[0.04] group border-4">
-                <div className="flex items-center justify-between">
-                   <Coins className="w-10 h-10 text-yellow-500 transition-transform group-hover:rotate-12 duration-500" />
-                   <ChevronRight className="w-6 h-6 text-white/20" />
-                </div>
-                <div>
-                   <p className="text-technical text-white/20 mb-3 italic uppercase tracking-[0.3em]">Credits Balance</p>
-                   <h3 className="text-5xl text-impact text-white">999.9M</h3>
-                </div>
-             </div>
-             <div className="bento-card p-10 flex flex-col justify-between group bg-zinc-900 transition-all duration-500 animate-in slide-in-from-right-12 border-none hover:bg-zinc-800">
-                <div className="flex items-center justify-between">
-                   <Ticket className="w-10 h-10 text-secondary group-hover:text-white transition-transform group-hover:scale-110 duration-500" />
-                   <ChevronRight className="w-6 h-6 text-white/10" />
-                </div>
-                <div>
-                   <p className="text-technical text-white/20 mb-3 italic uppercase tracking-[0.3em]">Arena Passes</p>
-                   <h3 className="text-5xl text-impact text-white">{data.tickets}</h3>
-                </div>
-             </div>
+          {/* ASSETS */}
+          <div className="lg:col-span-3 grid grid-cols-1 gap-4">
+            <div className="hud-glass p-6 rounded-2xl flex items-center gap-6">
+              <div className="w-12 h-12 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center">
+                <Coins className="w-6 h-6 text-yellow-500" />
+              </div>
+              <div>
+                <p className="text-technical">Credits</p>
+                <p className="text-xl font-bold text-white italic">{data.coins.toLocaleString()}</p>
+              </div>
+            </div>
+            <div className="hud-glass p-6 rounded-2xl flex items-center gap-6">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+                <Ticket className="w-6 h-6 text-primary" />
+              </div>
+              <div>
+                <p className="text-technical">Passes</p>
+                <p className="text-xl font-bold text-white italic">{data.tickets}</p>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* SECOND ROW */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <Link href="/events" className="lg:col-span-8 bento-card relative min-h-[450px] group animate-in slide-in-from-bottom-12 duration-1000 border-white/5 border-4">
-             <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10" />
-             <img src="https://picsum.photos/seed/event99/1600/600" alt="Event" className="absolute inset-0 w-full h-full object-cover grayscale opacity-20 group-hover:opacity-50 transition-all duration-1000 group-hover:scale-105" />
-             <div className="relative z-20 p-12 h-full flex flex-col justify-between items-start">
-                <div className="flex items-center gap-6">
-                   <div className="px-6 py-2 bg-primary text-black text-technical animate-pulse leading-none uppercase tracking-[0.4em]">Live_Grand_Slam</div>
-                   <div className="px-6 py-2 bg-black/60 text-white text-technical border border-white/20 backdrop-blur-md leading-none uppercase tracking-[0.4em]">Circuit Nodes</div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <Link href="/events" className="lg:col-span-8 hud-glass relative h-[300px] rounded-2xl overflow-hidden group">
+            <img src="https://picsum.photos/seed/tech/1200/400" className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-700" alt="Event" />
+            <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 to-transparent p-10 flex flex-col justify-between">
+              <div>
+                <span className="inline-block px-3 py-1 bg-secondary text-white text-[10px] font-mono rounded-full mb-4">LIVE EVENT</span>
+                <h3 className="text-5xl font-black italic uppercase text-white leading-none">Global Circuit</h3>
+              </div>
+              <div className="flex items-center gap-4">
+                <span className="text-technical text-white">Prize Pool: 100K Credits</span>
+                <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center">
+                  <ArrowUpRight className="w-4 h-4" />
                 </div>
-                <div className="space-y-4">
-                   <h3 className="text-7xl lg:text-[8rem] text-impact text-white leading-none tracking-tighter">GLOBAL CIRCUIT</h3>
-                   <p className="text-technical text-white/40 tracking-[0.4em] italic uppercase">Win Elite Rewards in the World Arena</p>
-                </div>
-             </div>
+              </div>
+            </div>
           </Link>
 
-          <Link href="/leaderboards" className="lg:col-span-4 bento-card p-12 flex flex-col justify-between group bg-white transition-all duration-700 animate-in slide-in-from-bottom-12 border-none glow-secondary">
-             <Trophy className="w-16 h-16 text-black group-hover:scale-110 transition-transform duration-500" />
-             <div className="mt-24 space-y-4">
-                <h4 className="text-6xl text-impact text-black italic">RANKINGS</h4>
-                <p className="text-base font-black text-black/40 uppercase tracking-[0.3em] leading-none italic">Global Position: #42</p>
-             </div>
+          <Link href="/leaderboards" className="lg:col-span-4 hud-glass p-10 rounded-2xl flex flex-col justify-between group hover:border-primary/40 transition-all">
+            <Trophy className="w-12 h-12 text-zinc-500 group-hover:text-primary transition-colors" />
+            <div>
+              <h4 className="text-4xl font-black italic uppercase text-white mb-2">Rankings</h4>
+              <p className="text-technical text-primary">Your position: Sector #42</p>
+            </div>
           </Link>
         </div>
 
