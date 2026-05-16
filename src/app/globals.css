@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 240 10% 2%;
+    --background: 222 47% 4%;
     --foreground: 0 0% 100%;
-    --card: 240 10% 4%;
+    --card: 222 47% 8%;
     --card-foreground: 0 0% 100%;
-    --popover: 240 10% 2%;
+    --popover: 222 47% 4%;
     --popover-foreground: 0 0% 100%;
-    --primary: 187 100% 50%; /* Electric Cyan */
-    --primary-foreground: 240 10% 2%;
-    --secondary: 348 100% 50%; /* Tactical Crimson */
+    --primary: 38 92% 50%; /* Solar Amber */
+    --primary-foreground: 222 47% 4%;
+    --secondary: 0 72% 51%; /* Ember Red */
     --secondary-foreground: 0 0% 100%;
-    --muted: 240 10% 10%;
-    --muted-foreground: 240 5% 60%;
-    --accent: 187 100% 50%;
-    --accent-foreground: 240 10% 2%;
-    --destructive: 348 100% 50%;
+    --muted: 222 47% 12%;
+    --muted-foreground: 222 20% 60%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 222 47% 4%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 10% 12%;
-    --input: 240 10% 12%;
-    --ring: 187 100% 50%;
-    --radius: 0.75rem;
+    --border: 222 47% 15%;
+    --input: 222 47% 15%;
+    --ring: 38 92% 50%;
+    --radius: 0.25rem;
   }
 }
 
@@ -36,22 +36,8 @@
   }
 }
 
-.hud-glass {
-  @apply bg-zinc-950/40 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)];
-}
-
-.hud-border {
-  @apply relative;
-}
-
-.hud-border::before {
-  content: '';
-  @apply absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-primary/40 rounded-tl-sm pointer-events-none;
-}
-
-.hud-border::after {
-  content: '';
-  @apply absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-primary/40 rounded-br-sm pointer-events-none;
+.solaris-card {
+  @apply bg-card border-2 border-white/5 shadow-[8px_8px_0px_rgba(0,0,0,0.5)] transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[12px_12px_0px_rgba(245,158,11,0.2)];
 }
 
 .text-impact {
@@ -59,15 +45,16 @@
 }
 
 .text-technical {
-  @apply font-mono text-[10px] uppercase tracking-[0.25em] opacity-40;
+  @apply font-mono text-[10px] uppercase tracking-[0.25em] opacity-60;
 }
 
-.glow-primary {
-  @apply shadow-[0_0_20px_rgba(0,242,255,0.15)];
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-.glow-text-primary {
-  @apply drop-shadow-[0_0_8px_rgba(0,242,255,0.4)];
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
 
 @keyframes scanline {
@@ -76,13 +63,5 @@
 }
 
 .animate-scan {
-  animation: scanline 15s linear infinite;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  animation: scanline 10s linear infinite;
 }
