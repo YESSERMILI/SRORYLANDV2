@@ -4,21 +4,21 @@
 
 @layer base {
   :root {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 100%;
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
     --card: 240 10% 6%;
-    --card-foreground: 0 0% 100%;
-    --popover: 240 10% 4%;
-    --popover-foreground: 0 0% 100%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
     --primary: 82 100% 50%;
-    --primary-foreground: 240 10% 4%;
+    --primary-foreground: 240 10% 3.9%;
     --secondary: 271 91% 65%;
     --secondary-foreground: 0 0% 100%;
     --muted: 240 10% 10%;
-    --muted-foreground: 0 0% 60%;
+    --muted-foreground: 240 5% 64.9%;
     --accent: 82 100% 50%;
-    --accent-foreground: 240 10% 4%;
-    --destructive: 0 84% 60%;
+    --accent-foreground: 240 10% 3.9%;
+    --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 10% 12%;
     --input: 240 10% 12%;
@@ -46,31 +46,22 @@
 }
 
 .glow-primary {
-  @apply shadow-[0_0_40px_rgba(163,255,0,0.15)];
+  @apply shadow-[0_0_40px_rgba(163,255,0,0.2)];
 }
 
 .glow-secondary {
-  @apply shadow-[0_0_40px_rgba(168,85,247,0.15)];
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
+  @apply shadow-[0_0_40px_rgba(168,85,247,0.2)];
 }
 
 .text-technical {
   @apply text-[10px] font-black uppercase tracking-[0.4em] italic;
 }
 
-@keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-.animate-ticker {
-  animation: ticker 30s linear infinite;
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
