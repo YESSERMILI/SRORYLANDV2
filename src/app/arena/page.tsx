@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useCallback, useRef, Suspense } from "react";
@@ -128,12 +127,10 @@ function ArenaContent() {
   if (loading && questions.length <= currentQuestionIndex) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-10 gap-10">
-        <div className="w-12 h-12 modular-border bg-slate-900 flex items-center justify-center animate-pulse border-secondary">
-           <Cpu className="w-6 h-6 text-secondary" />
+        <div className="w-20 h-20 rounded-[1.5rem] bg-secondary flex items-center justify-center animate-bounce">
+           <Cpu className="w-10 h-10 text-black" />
         </div>
-        <div className="space-y-2 text-center">
-          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-secondary italic">LOADING QUESTION...</p>
-        </div>
+        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-secondary italic">LOADING QUESTION...</p>
       </div>
     );
   }
@@ -141,58 +138,58 @@ function ArenaContent() {
   const currentQ = questions[currentQuestionIndex];
 
   return (
-    <div className="flex-1 flex flex-col max-w-5xl mx-auto w-full p-4 lg:p-10 gap-6">
+    <div className="flex-1 flex flex-col max-w-5xl mx-auto w-full p-4 lg:p-10 gap-8">
       
-      {/* HUD Header */}
-      <div className="modular-border bg-slate-900/80 p-6 flex items-center justify-between backdrop-blur-md border-white/5">
+      {/* Centered HUD Header */}
+      <div className="bento-card bg-zinc-900 p-8 flex items-center justify-between border border-white/5 shadow-2xl">
         <div className="flex items-center gap-6">
-          <Link href="/play" className="w-10 h-10 modular-border flex items-center justify-center text-white/20 hover:text-white transition-all">
-            <ChevronLeft className="w-5 h-5" />
+          <Link href="/play" className="w-12 h-12 rounded-[1rem] bento-card border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+            <ChevronLeft className="w-6 h-6" />
           </Link>
           <div className="flex flex-col">
-            <span className="text-[8px] font-black uppercase tracking-[0.3em] text-secondary italic">ARENA MATCH</span>
-            <span className="text-xl font-black italic text-white uppercase tracking-tighter">QUESTION {currentQuestionIndex + 1}/{QUESTION_LIMIT}</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary italic">ARENA MATCH</span>
+            <span className="text-xl lg:text-3xl text-impact">QUESTION {currentQuestionIndex + 1}/{QUESTION_LIMIT}</span>
           </div>
         </div>
         <div className={cn(
-          "flex items-center gap-4 px-6 py-2 border font-black text-xs transition-all italic modular-border",
-          timeLeft < 5 ? "border-destructive text-destructive bg-destructive/10" : "border-secondary/40 text-secondary"
+          "flex items-center gap-4 px-6 py-3 rounded-full font-black text-sm transition-all italic border-4",
+          timeLeft < 5 ? "border-destructive text-destructive bg-destructive/10" : "border-secondary text-secondary bg-secondary/10"
         )}>
-          <Clock className="w-4 h-4" />
+          <Clock className="w-5 h-5" />
           <span>{timeLeft}S</span>
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col gap-6">
+      <div className="flex-1 flex flex-col gap-8">
         {/* Module Terminal */}
-        <div className="modular-border bg-slate-950 p-12 lg:p-24 flex flex-col items-center justify-center text-center relative overflow-hidden flex-1 border-white/5">
-          <div className="absolute top-6 left-6 flex gap-3 items-center">
-             <Terminal className="w-4 h-4 text-white/20" />
-             <span className="text-[8px] font-black text-white/20 uppercase tracking-[0.4em]">{currentQ.type}</span>
+        <div className="bento-card bg-primary p-12 lg:p-24 flex flex-col items-center justify-center text-center relative overflow-hidden flex-1 shadow-[0_0_100px_rgba(168,85,247,0.2)]">
+          <div className="absolute top-8 left-8 flex gap-3 items-center opacity-60">
+             <Terminal className="w-5 h-5 text-white" />
+             <span className="text-[10px] font-black text-white uppercase tracking-[0.4em]">{currentQ.type}</span>
           </div>
           
-          <div className="px-4 py-1.5 modular-border border-secondary/30 bg-secondary/5 mb-10">
-            <span className="text-[9px] font-black uppercase tracking-[0.3em] text-secondary italic">{currentQ.category}</span>
+          <div className="px-6 py-2 rounded-full bg-black/20 border border-white/20 mb-12">
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white italic">{currentQ.category}</span>
           </div>
           
           <div className="max-w-4xl w-full">
             {currentQ.type === 'word-scramble' ? (
-              <div className="space-y-6">
-                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic">UNSCRAMBLE THIS</p>
-                <h2 className="text-5xl lg:text-7xl font-black italic uppercase tracking-tighter text-white glow-text-secondary">{currentQ.scrambled}</h2>
+              <div className="space-y-8">
+                <p className="text-[12px] font-black text-white/60 uppercase tracking-[0.5em] italic">UNSCRAMBLE THIS</p>
+                <h2 className="text-6xl lg:text-9xl text-impact text-white glow-text-primary">{currentQ.scrambled}</h2>
               </div>
             ) : currentQ.type === 'missing-letters' ? (
-              <div className="space-y-6">
-                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic">FILL IN THE BLANKS</p>
-                <h2 className="text-5xl lg:text-7xl font-black italic uppercase tracking-tighter text-white glow-text-secondary">{currentQ.display}</h2>
+              <div className="space-y-8">
+                <p className="text-[12px] font-black text-white/60 uppercase tracking-[0.5em] italic">FILL IN THE BLANKS</p>
+                <h2 className="text-6xl lg:text-9xl text-impact text-white glow-text-primary">{currentQ.display}</h2>
               </div>
             ) : currentQ.type === 'emoji-clue' ? (
-              <div className="space-y-8">
-                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.5em] italic">GUESS FROM EMOJIS</p>
-                <div className="text-8xl filter drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]">{currentQ.question}</div>
+              <div className="space-y-12">
+                <p className="text-[12px] font-black text-white/60 uppercase tracking-[0.5em] italic">GUESS FROM EMOJIS</p>
+                <div className="text-9xl filter drop-shadow-[0_0_40px_rgba(255,255,255,0.3)]">{currentQ.question}</div>
               </div>
             ) : (
-              <h2 className="text-2xl lg:text-4xl font-black italic uppercase tracking-tighter leading-none text-white text-balance glow-text-secondary">
+              <h2 className="text-4xl lg:text-6xl text-impact leading-none text-white text-balance glow-text-primary">
                 {currentQ.question}
               </h2>
             )}
@@ -200,19 +197,19 @@ function ArenaContent() {
         </div>
 
         {/* Action Interface */}
-        <div className="max-w-3xl mx-auto w-full space-y-6 pb-24 lg:pb-0">
+        <div className="max-w-3xl mx-auto w-full space-y-8 pb-32 lg:pb-0">
           {explanation && (
-            <div className="modular-border bg-slate-900 p-6 flex items-start gap-6 animate-in slide-in-from-bottom-4 border-secondary/20 shadow-2xl">
-              <Lightbulb className="w-5 h-5 text-secondary shrink-0 mt-1" />
-              <div className="space-y-1 text-left">
-                <p className="text-[8px] font-black uppercase tracking-widest text-secondary italic">EXPLANATION</p>
-                <p className="text-sm font-medium text-white/90 leading-relaxed uppercase italic">{explanation}</p>
+            <div className="bento-card bg-zinc-900 p-8 flex items-start gap-8 animate-in slide-in-from-bottom-4 border border-secondary/20 shadow-2xl">
+              <Lightbulb className="w-6 h-6 text-secondary shrink-0 mt-1" />
+              <div className="space-y-2 text-left">
+                <p className="text-[10px] font-black uppercase tracking-widest text-secondary italic">EXPLANATION</p>
+                <p className="text-sm font-black text-white leading-relaxed uppercase italic">{explanation}</p>
               </div>
             </div>
           )}
 
           {['multiple-choice', 'true-false', 'odd-one-out', 'fact-check'].includes(currentQ.type) ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {currentQ.options?.map((option, i) => {
                 const isSelected = selectedAnswer === option;
                 const showCorrect = isCorrect !== null && option.toUpperCase() === currentQ.correctAnswer.toUpperCase();
@@ -224,35 +221,35 @@ function ArenaContent() {
                     onClick={() => handleAnswer(option)}
                     disabled={isCorrect !== null}
                     className={cn(
-                      "p-8 text-left modular-border font-black italic uppercase text-xs transition-all group flex items-center justify-between",
-                      !isSelected && !showCorrect && "bg-slate-900 hover:bg-white hover:text-black border-white/10",
-                      showCorrect && "bg-emerald-500 border-none text-black",
-                      showWrong && "bg-destructive border-none text-white"
+                      "p-10 text-left rounded-[1.5rem] font-black italic uppercase text-sm transition-all group flex items-center justify-between border-4",
+                      !isSelected && !showCorrect && "bg-zinc-900 border-white/10 hover:border-white/40 hover:scale-105",
+                      showCorrect && "bg-secondary border-secondary text-black",
+                      showWrong && "bg-destructive border-destructive text-white"
                     )}
                   >
                     <span>{option}</span>
-                    {showCorrect && <CheckCircle2 className="w-5 h-5" />}
-                    {showWrong && <XCircle className="w-5 h-5" />}
+                    {showCorrect && <CheckCircle2 className="w-6 h-6" />}
+                    {showWrong && <XCircle className="w-6 h-6" />}
                   </button>
                 );
               })}
             </div>
           ) : (
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-6">
               <Input 
                 value={wordInput}
                 onChange={(e) => setWordInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAnswer(wordInput)}
                 disabled={isCorrect !== null}
                 placeholder="TYPE YOUR ANSWER..."
-                className="h-20 text-2xl font-black italic text-center border-white/10 bg-slate-950 text-white focus:border-secondary uppercase rounded-none"
+                className="h-24 text-4xl text-impact text-center border-white/10 bg-zinc-900 text-white focus:border-secondary uppercase rounded-[1.5rem]"
                 autoFocus
               />
               <GameButton 
                 onClick={() => handleAnswer(wordInput)}
                 disabled={!wordInput || isCorrect !== null}
-                className="h-16 text-xs"
-                glow
+                className="w-full h-20 text-lg"
+                variant="secondary"
               >
                 SUBMIT ANSWER
               </GameButton>

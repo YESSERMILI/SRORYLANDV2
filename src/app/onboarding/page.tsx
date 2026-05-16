@@ -54,13 +54,13 @@ export default function OnboardingPage() {
             
             <div className="space-y-4 w-full">
               <Input 
-                className="h-20 bg-zinc-900 border-none rounded-[2rem] text-xl text-impact px-10 text-white placeholder:text-white/10"
+                className="h-20 bg-zinc-900 border-none rounded-[2.5rem] text-xl text-impact px-10 text-white placeholder:text-white/10"
                 placeholder="USERNAME..."
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
               />
               <Input 
-                className="h-20 bg-zinc-900 border-none rounded-[2rem] text-xl text-impact px-10 text-white placeholder:text-white/10"
+                className="h-20 bg-zinc-900 border-none rounded-[2.5rem] text-xl text-impact px-10 text-white placeholder:text-white/10"
                 placeholder="PHONE NUMBER..."
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}

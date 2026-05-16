@@ -38,10 +38,10 @@ export default function SplashPage() {
     <SceneContainer className="flex items-center justify-center bg-black">
       <div className="flex flex-col items-center gap-12 text-center animate-in zoom-in-95 duration-1000">
         
-        {/* Animated Hero Logo */}
+        {/* Centered Hero Logo */}
         <div className="relative group">
           <div className="absolute -inset-10 bg-primary/20 blur-[60px] rounded-full animate-pulse group-hover:bg-primary/40 transition-all" />
-          <div className="w-24 h-24 rounded-[2rem] bg-primary flex items-center justify-center relative z-10 animate-float">
+          <div className="w-24 h-24 rounded-[2.5rem] bg-primary flex items-center justify-center relative z-10 animate-float">
             <Cpu className="w-10 h-10 text-white" />
           </div>
         </div>

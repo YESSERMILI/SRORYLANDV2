@@ -23,7 +23,7 @@
     --border: 0 0% 15%;
     --input: 0 0% 15%;
     --ring: 84 100% 59%;
-    --radius: 2rem;
+    --radius: 2.5rem;
   }
 }
 
@@ -70,4 +70,31 @@
 
 .text-impact {
   @apply font-black italic uppercase tracking-tighter leading-[0.85];
+}
+
+.modular-border {
+  @apply border border-white/10 relative;
+}
+
+.modular-border::before,
+.modular-border::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  @apply border-secondary;
+}
+
+.modular-border::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.modular-border::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
 }
