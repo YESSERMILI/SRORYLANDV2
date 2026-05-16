@@ -19,7 +19,8 @@ import {
   CheckCircle2,
   Clock,
   Crown,
-  LayoutGrid
+  LayoutGrid,
+  ArrowRight
 } from "lucide-react";
 import Link from "next/link";
 import { Progress } from "@/components/ui/progress";
@@ -193,29 +194,43 @@ export default function HomePage() {
           {/* RIGHT COLUMN: PRO STATUS & SOCIAL */}
           <div className="lg:col-span-4 flex flex-col gap-5">
             
-            {/* SUBSCRIPTION TERMINAL */}
+            {/* SUBSCRIPTION TERMINAL - HIGH IMPACT REDESIGN */}
             <div className={cn(
-              "modular-border p-8 flex flex-col gap-6 relative overflow-hidden",
-              data.isPro ? "border-primary/40 bg-primary/5" : "border-white/5 bg-slate-950/40"
+              "modular-border p-8 flex flex-col gap-6 relative overflow-hidden transition-all duration-500",
+              data.isPro 
+                ? "border-primary/40 bg-primary/5" 
+                : "border-secondary/40 bg-secondary/5 group hover:border-secondary shadow-[0_0_30px_rgba(6,182,212,0.1)]"
             )}>
               <div className="flex justify-between items-center">
-                <h4 className="text-[9px] font-black uppercase tracking-widest text-primary italic">MEMBERSHIP_STATUS</h4>
-                <Crown className={cn("w-4 h-4", data.isPro ? "text-primary" : "text-white/10")} />
+                <h4 className={cn(
+                  "text-[9px] font-black uppercase tracking-widest italic",
+                  data.isPro ? "text-primary" : "text-secondary"
+                )}>MEMBERSHIP_STATUS</h4>
+                <Crown className={cn("w-4 h-4", data.isPro ? "text-primary animate-pulse" : "text-secondary/40")} />
               </div>
               
               <div className="space-y-1">
-                <h3 className="text-xl font-black text-white italic uppercase tracking-tight">
+                <h3 className="text-xl font-black text-white italic uppercase tracking-tight leading-none">
                   {data.isPro ? "PRO_ACCESS_ACTIVE" : "ELITE_MATRIX_LOCKED"}
                 </h3>
-                <p className="text-[10px] text-white/30 uppercase font-medium leading-relaxed">
-                  {data.isPro ? "Unlimited energy cells and 5X XP multiplier enabled." : "Acquire pro permissions for high-stakes rewards."}
+                <p className="text-[10px] text-white/40 uppercase font-medium leading-relaxed mt-2 italic">
+                  {data.isPro ? "UNLIMITED ENERGY + 5X XP MULTIPLIER ENABLED." : "UPGRADE TO PRO TO UNLOCK ELITE REWARDS & UNLIMITED ENERGY."}
                 </p>
               </div>
 
-              {!data.isPro && (
-                <Link href="/subscription" className="flex items-center justify-center h-14 bg-white/5 border border-white/10 text-white text-[9px] font-black uppercase tracking-widest hover:border-primary hover:text-primary transition-all italic modular-border">
-                  UPGRADE_TO_PRO
+              {!data.isPro ? (
+                <Link 
+                  href="/subscription" 
+                  className="flex items-center justify-between h-14 bg-secondary text-black text-[9px] font-black uppercase tracking-widest hover:scale-[1.02] transition-all italic modular-border border-secondary px-6 shadow-xl"
+                >
+                  <span>UPGRADE_TO_PRO</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
+              ) : (
+                <div className="flex items-center gap-2 text-primary">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span className="text-[10px] font-black uppercase italic tracking-widest">ELITE_PERMISSIONS_VERIFIED</span>
+                </div>
               )}
             </div>
 

@@ -10,8 +10,10 @@ import {
   Trophy, 
   Gift, 
   User,
-  Zap
+  Zap,
+  Crown
 } from "lucide-react";
+import { useGameData } from "@/hooks/use-game-data";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -25,12 +27,13 @@ const NAV_ITEMS = [
 
 export function NavBar() {
   const pathname = usePathname();
+  const { data } = useGameData();
 
   return (
     <>
       {/* Desktop Side Rail */}
       <nav className="fixed top-0 left-0 h-full w-24 bg-slate-950 border-r border-white/5 hidden lg:flex flex-col items-center py-10 z-[100]">
-        <Link href="/home" className="w-12 h-12 modular-border border-primary flex items-center justify-center mb-16 hover:scale-105 transition-transform">
+        <Link href="/home" className="w-12 h-12 modular-border border-primary flex items-center justify-center mb-12 hover:scale-105 transition-transform">
           <Zap className="w-6 h-6 text-primary" />
         </Link>
         
@@ -58,6 +61,18 @@ export function NavBar() {
             );
           })}
         </div>
+
+        {!data.isPro && (
+          <Link 
+            href="/subscription" 
+            className="mt-auto flex flex-col items-center gap-1.5 text-secondary hover:text-white transition-all group"
+          >
+            <div className="w-10 h-10 modular-border border-secondary bg-secondary/5 flex items-center justify-center group-hover:bg-secondary group-hover:text-black transition-all">
+               <Crown className="w-4 h-4" />
+            </div>
+            <span className="text-[7px] font-black uppercase tracking-widest">PRO</span>
+          </Link>
+        )}
       </nav>
 
       {/* Mobile Floating Dock */}
@@ -79,6 +94,15 @@ export function NavBar() {
             </Link>
           );
         })}
+        {!data.isPro && (
+          <Link 
+            href="/subscription" 
+            className="flex flex-col items-center justify-center gap-1 text-secondary"
+          >
+            <Crown className="w-5 h-5" />
+            <span className="text-[6px] font-black uppercase tracking-tighter">PRO</span>
+          </Link>
+        )}
       </nav>
     </>
   );
