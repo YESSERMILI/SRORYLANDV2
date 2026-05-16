@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -18,7 +19,7 @@
     --muted-foreground: 240 5% 60%;
     --accent: 191 100% 50%;
     --accent-foreground: 240 10% 2%;
-    --destructive: 0 84% 60%;
+    --destructive: 350 89% 60%;
     --destructive-foreground: 0 0% 100%;
     --border: 240 10% 12%;
     --input: 240 10% 12%;
@@ -37,7 +38,7 @@
 }
 
 .hud-glass {
-  @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+  @apply bg-black/40 backdrop-blur-2xl border border-white/10 shadow-2xl;
 }
 
 .hud-border {
@@ -55,15 +56,19 @@
 }
 
 .text-impact {
-  @apply font-black tracking-tight uppercase italic;
+  @apply font-black tracking-tighter uppercase italic;
 }
 
 .text-technical {
-  @apply font-mono text-[10px] uppercase tracking-[0.2em] opacity-60;
+  @apply font-mono text-[10px] uppercase tracking-[0.3em] opacity-40;
 }
 
 .glow-primary {
-  @apply shadow-[0_0_20px_rgba(0,255,255,0.2)];
+  @apply shadow-[0_0_30px_rgba(0,255,255,0.15)];
+}
+
+.glow-text-primary {
+  @apply drop-shadow-[0_0_10px_rgba(0,255,255,0.5)];
 }
 
 @keyframes scanline {
@@ -72,7 +77,7 @@
 }
 
 .animate-scan {
-  animation: scanline 8s linear infinite;
+  animation: scanline 12s linear infinite;
 }
 
 .no-scrollbar::-webkit-scrollbar {
