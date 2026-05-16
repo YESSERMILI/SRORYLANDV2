@@ -6,7 +6,7 @@
   :root {
     --background: 0 0% 0%;
     --foreground: 0 0% 100%;
-    --card: 266 100% 50%;
+    --card: 240 10% 4%;
     --card-foreground: 0 0% 100%;
     --popover: 0 0% 0%;
     --popover-foreground: 0 0% 100%;
@@ -23,7 +23,7 @@
     --border: 0 0% 15%;
     --input: 0 0% 15%;
     --ring: 75 100% 50%;
-    --radius: 2rem;
+    --radius: 2.5rem;
   }
 }
 
@@ -41,7 +41,7 @@
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 .bento-card {
-  @apply rounded-[2.5rem] overflow-hidden relative transition-all duration-500 hover:scale-[1.01] active:scale-[0.99] border border-white/5 shadow-2xl;
+  @apply rounded-[2.5rem] overflow-hidden relative transition-all duration-500 border border-white/5 shadow-2xl;
 }
 
 .text-impact {
@@ -56,6 +56,28 @@
   @apply shadow-[0_0_60px_rgba(107,33,255,0.15)];
 }
 
+.modular-border {
+  @apply border border-white/10 relative;
+}
+
+.modular-border::before {
+  content: '';
+  @apply absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-secondary opacity-0 transition-opacity;
+}
+
+.group:hover .modular-border::before {
+  @apply opacity-100;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
@@ -63,17 +85,4 @@
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
-}
-
-/* Custom Shape Cuts */
-.shape-cut-l {
-  clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 15%);
-}
-
-.shape-cut-r {
-  clip-path: polygon(0% 0%, 90% 0%, 100% 15%, 100% 100%, 0% 100%);
-}
-
-.shape-hex {
-  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
 }

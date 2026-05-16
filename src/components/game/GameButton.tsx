@@ -23,7 +23,7 @@ export function GameButton({ children, variant = 'primary', showIcon = true, glo
   return (
     <button
       className={cn(
-        "group relative flex items-center justify-between px-10 py-6 rounded-full font-black uppercase italic text-sm tracking-[0.1em] transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:pointer-events-none",
+        "group relative flex items-center justify-between px-8 py-5 rounded-full font-black uppercase italic text-sm tracking-widest transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:pointer-events-none shadow-xl",
         variants[variant],
         glow && variant === 'secondary' && "glow-secondary",
         glow && variant === 'primary' && "glow-primary",
@@ -31,8 +31,8 @@ export function GameButton({ children, variant = 'primary', showIcon = true, glo
       )}
       {...props}
     >
-      <span>{children}</span>
-      {showIcon && <ArrowUpRight className="w-6 h-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 ml-8" />}
+      <span className="flex-1 text-center">{children}</span>
+      {showIcon && <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 ml-4" />}
     </button>
   );
 }
