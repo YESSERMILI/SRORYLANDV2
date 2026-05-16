@@ -10,9 +10,9 @@
     --card-foreground: 0 0% 100%;
     --popover: 240 10% 2%;
     --popover-foreground: 0 0% 100%;
-    --primary: 82 100% 50%;
+    --primary: 82 100% 50%; /* Lime Green */
     --primary-foreground: 240 10% 2%;
-    --secondary: 271 91% 65%;
+    --secondary: 271 91% 65%; /* Electric Purple */
     --secondary-foreground: 0 0% 100%;
     --muted: 240 10% 10%;
     --muted-foreground: 240 5% 60%;
@@ -64,20 +64,6 @@
 
 .animate-float {
   animation: float 6s ease-in-out infinite;
-}
-
-.modular-corner {
-  @apply relative;
-}
-
-.modular-corner::before {
-  content: '';
-  @apply absolute -top-[1px] -left-[1px] w-4 h-4 border-t-2 border-l-2 border-primary z-10;
-}
-
-.modular-corner::after {
-  content: '';
-  @apply absolute -bottom-[1px] -right-[1px] w-4 h-4 border-b-2 border-r-2 border-primary z-10;
 }
 
 .no-scrollbar::-webkit-scrollbar {

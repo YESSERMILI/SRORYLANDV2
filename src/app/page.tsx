@@ -24,42 +24,40 @@ export default function SplashPage() {
             } else {
               router.push("/home");
             }
-          }, 1000);
+          }, 800);
           return 100;
         }
-        return prev + 2;
+        return prev + 3;
       });
-    }, 30);
+    }, 40);
 
     return () => clearInterval(interval);
   }, [isLoaded, data, router]);
 
   return (
     <SceneContainer className="flex items-center justify-center p-6 bg-black">
-      <div className="flex flex-col items-center gap-20 text-center animate-in zoom-in-95 duration-1000 max-w-xl w-full relative z-10">
-        <div className="absolute inset-0 bg-primary/10 blur-[200px] rounded-full pointer-events-none" />
+      <div className="flex flex-col items-center gap-16 text-center animate-in zoom-in-95 duration-1000 max-w-xl w-full relative z-10">
         
-        <div className="w-32 h-32 bento-card bg-primary flex items-center justify-center animate-float glow-primary border-none">
-          <Zap className="w-16 h-16 text-black fill-black" />
+        <div className="w-24 h-24 bento-card bg-primary flex items-center justify-center animate-float glow-primary border-none">
+          <Zap className="w-12 h-12 text-black fill-black" />
         </div>
         
-        <div className="space-y-6">
-          <h1 className="text-8xl lg:text-[11rem] text-impact text-white">QUIZ MIND</h1>
-          <p className="text-technical text-primary animate-pulse">ESTABLISHING_NEURAL_LINK</p>
+        <div className="space-y-4">
+          <h1 className="text-8xl lg:text-[10rem] text-impact text-white tracking-tighter">QUIZ MIND</h1>
+          <p className="text-technical text-primary animate-pulse uppercase tracking-[0.8em]">Establishing Link</p>
         </div>
 
-        <div className="w-full space-y-10">
+        <div className="w-full space-y-8 mt-10">
           <div className="flex justify-between items-end px-2">
-            <span className="text-technical text-white/40">SYSTEM_READY</span>
-            <span className="text-6xl font-impact text-primary italic leading-none">{Math.floor(progress)}%</span>
+            <span className="text-technical text-white/40 tracking-[0.4em]">Node Connection</span>
+            <span className="text-5xl font-impact text-primary italic leading-none">{Math.floor(progress)}%</span>
           </div>
-          <div className="h-6 w-full bg-white/5 relative overflow-hidden bento-card border-white/10">
+          <div className="h-4 w-full bg-white/5 relative overflow-hidden bento-card border-white/10">
             <div 
-              className="h-full bg-primary transition-all duration-300 shadow-[0_0_40px_rgba(163,255,0,1)]"
+              className="h-full bg-primary transition-all duration-300 shadow-[0_0_30px_rgba(163,255,0,0.8)]"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className="text-technical text-white/10 tracking-[1em]">QUANTUM_ENGINE_V5.0</p>
         </div>
       </div>
     </SceneContainer>

@@ -43,7 +43,7 @@ const DEFAULT_DATA: GameData = {
   avatar: "https://picsum.photos/seed/12/200/200",
   level: 1,
   xp: 0,
-  coins: 999999999, // Testing Credits
+  coins: 999999999,
   tickets: 99,
   energy: 10,
   rank: 'Bronze',
@@ -72,7 +72,7 @@ export function useGameData() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('quantum_bento_v1');
+      const saved = localStorage.getItem('quantum_bento_final_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
         setData({
@@ -92,7 +92,7 @@ export function useGameData() {
   const save = (newData: GameData) => {
     setData(newData);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('quantum_bento_v1', JSON.stringify(newData));
+      localStorage.setItem('quantum_bento_final_v1', JSON.stringify(newData));
     }
   };
 
@@ -103,7 +103,7 @@ export function useGameData() {
 
   const logout = () => {
     if (typeof window !== 'undefined') {
-      localStorage.removeItem('quantum_bento_v1');
+      localStorage.removeItem('quantum_bento_final_v1');
       window.location.href = "/";
     }
   };
@@ -161,23 +161,6 @@ export function useGameData() {
     return false;
   };
 
-  const recordTournamentScore = (tournamentId: number, score: number) => {
-    const existing = data.tournaments.find(t => t.tournamentId === tournamentId);
-    let newTournaments;
-    
-    if (existing) {
-      newTournaments = data.tournaments.map(t => 
-        t.tournamentId === tournamentId 
-          ? { ...t, bestScore: Math.max(t.bestScore, score), completed: true } 
-          : t
-      );
-    } else {
-      newTournaments = [...data.tournaments, { tournamentId, bestScore: score, completed: true }];
-    }
-    
-    updateData({ tournaments: newTournaments });
-  };
-
   const useEnergy = (amount: number) => {
     if (data.energy >= amount) {
       updateData({ energy: data.energy - amount });
@@ -199,5 +182,5 @@ export function useGameData() {
     return null;
   };
 
-  return { data, updateData, logout, upgradeToPro, addRewards, useEnergy, useTickets, useCoins, recordTournamentScore, openBox, isLoaded };
+  return { data, updateData, logout, upgradeToPro, addRewards, useEnergy, useTickets, useCoins, openBox, isLoaded };
 }
