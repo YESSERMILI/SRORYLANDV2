@@ -13,8 +13,10 @@ export default function ProfilePage() {
   const { data } = useGameData();
 
   return (
-    <SceneContainer className="lg:pl-28 pb-32 lg:pb-12">
-      <header className="p-4 lg:p-10 flex items-center justify-between sticky top-0 bg-black/80 backdrop-blur-xl z-20 border-b border-white/[0.05] w-full max-w-7xl mx-auto">
+    <SceneContainer className="lg:pl-28">
+      <NavBar />
+      
+      <header className="p-4 lg:p-10 flex items-center justify-between sticky top-0 bg-slate-950/80 backdrop-blur-xl z-20 border-b border-white/[0.05] w-full max-w-7xl mx-auto">
          <Link href="/home" className="w-10 h-10 modular-border flex items-center justify-center hover:bg-white/10 transition-all border-white/5">
            <ChevronLeft className="w-5 h-5 text-white/40" />
          </Link>
@@ -27,7 +29,7 @@ export default function ProfilePage() {
          </button>
       </header>
 
-      <main className="w-full max-w-7xl mx-auto px-4 lg:px-10 py-8 lg:py-12 flex flex-col lg:grid lg:grid-cols-12 gap-10 lg:gap-16">
+      <main className="w-full max-w-7xl mx-auto px-4 lg:px-10 py-8 lg:py-12 flex flex-col lg:grid lg:grid-cols-12 gap-10 lg:gap-16 pb-32 lg:pb-12">
          
          {/* Identity Section */}
          <div className="lg:col-span-4 flex flex-col items-center gap-10">
@@ -46,7 +48,7 @@ export default function ProfilePage() {
             </div>
 
             <div className="text-center space-y-4 w-full">
-               <h2 className="text-4xl font-black italic uppercase tracking-tighter text-white glow-text-primary">{data.username}</h2>
+               <h2 className="text-3xl lg:text-4xl font-black italic uppercase tracking-tighter text-white glow-text-primary">{data.username}</h2>
                <div className="inline-flex items-center gap-2.5 py-2 px-5 modular-border border-primary/20 bg-primary/5">
                   <Trophy className="w-4 h-4 text-primary fill-primary/20" />
                   <span className="text-[10px] font-black text-primary uppercase tracking-widest italic">{data.rank} RANK</span>
@@ -128,7 +130,6 @@ export default function ProfilePage() {
             </section>
          </div>
       </main>
-      <NavBar />
     </SceneContainer>
   );
 }
