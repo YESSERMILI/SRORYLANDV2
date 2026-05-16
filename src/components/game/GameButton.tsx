@@ -1,3 +1,4 @@
+
 "use client";
 
 import { ButtonHTMLAttributes, ReactNode } from "react";
@@ -13,16 +14,16 @@ export function GameButton({ children, variant = 'primary', glow = false, classN
   const variants = {
     primary: "bg-secondary text-slate-950 border-none hover:bg-white hover:text-black",
     secondary: "bg-white text-black border-none hover:bg-secondary hover:text-black",
-    outline: "bg-transparent border border-white/20 text-white hover:border-secondary hover:text-secondary",
-    ghost: "bg-transparent text-white/40 hover:text-white"
+    outline: "bg-transparent border border-white/10 text-white hover:border-secondary hover:text-secondary",
+    ghost: "bg-transparent text-white/30 hover:text-white"
   };
 
   return (
     <button
       className={cn(
-        "relative py-4 px-8 font-black uppercase tracking-[0.2em] text-[10px] transition-all duration-200 active:scale-95 group overflow-hidden italic modular-border",
+        "relative py-4 px-6 font-black uppercase tracking-[0.15em] text-[10px] transition-all duration-200 active:scale-95 group overflow-hidden italic modular-border",
         variants[variant],
-        glow && "shadow-[0_0_30px_rgba(6,182,212,0.3)]",
+        glow && "shadow-[0_0_25px_rgba(6,182,212,0.25)]",
         className
       )}
       {...props}
