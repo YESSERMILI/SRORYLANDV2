@@ -10,58 +10,58 @@
     --card-foreground: 0 0% 98%;
     --popover: 240 10% 3.9%;
     --popover-foreground: 0 0% 98%;
-    --primary: 262 83% 58%; /* Electric Indigo */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 316 70% 50%; /* Prism Pink */
-    --secondary-foreground: 0 0% 100%;
+    --primary: 65 100% 50%; /* Hyper Yellow */
+    --primary-foreground: 240 10% 4%;
+    --secondary: 184 100% 50%; /* Electric Cyan */
+    --secondary-foreground: 240 10% 4%;
     --muted: 240 3.7% 15.9%;
     --muted-foreground: 240 5% 64.9%;
-    --accent: 142 70% 45%; /* Neon Mint */
+    --accent: 142 70% 45%; 
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
-    --ring: 262 83% 58%;
-    --radius: 1rem;
+    --ring: 65 100% 50%;
+    --radius: 0.75rem;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white font-sans;
-  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased selection:bg-primary selection:text-black font-sans; }
 }
 
-.prism-card {
-  @apply bg-card/40 backdrop-blur-xl border border-white/5 rounded-[2rem] transition-all duration-500 hover:border-primary/40 hover:bg-primary/5 shadow-2xl;
+.hud-glass {
+  @apply bg-zinc-950/40 backdrop-blur-xl border border-white/5 shadow-2xl;
+}
+
+.hud-border {
+  @apply border border-white/10 hover:border-primary/40 transition-all duration-300;
 }
 
 .text-impact {
-  @apply font-black tracking-tighter uppercase;
+  @apply font-black tracking-tighter uppercase italic;
 }
 
 .text-technical {
-  @apply font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground;
+  @apply font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground;
 }
 
-@keyframes stealth-pulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
-}
-
-.animate-stealth {
-  animation: stealth-pulse 4s ease-in-out infinite;
-}
-
-@keyframes scan-vertical {
+@keyframes scan-line {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(100vh); }
 }
 
 .animate-scan {
-  animation: scan-vertical 8s linear infinite;
+  animation: scan-line 6s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
