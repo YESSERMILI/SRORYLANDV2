@@ -12,7 +12,9 @@ import {
   Trophy,
   Target,
   ChevronRight,
-  Cpu
+  Cpu,
+  Star,
+  Activity
 } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -71,7 +73,7 @@ export default function HomePage() {
           </div>
 
           {/* ARENA ACTION */}
-          <Link href="/play" className="lg:col-span-5 bento-card bg-primary p-10 lg:p-12 flex flex-col justify-between group animate-in zoom-in duration-1000 glow-primary">
+          <Link href="/play" className="lg:col-span-5 bento-card bg-primary p-10 lg:p-12 flex flex-col justify-between group animate-in zoom-in duration-1000 glow-primary border-none">
              <div className="space-y-3">
                 <div className="inline-flex px-3 py-1 bg-black text-primary text-[9px] font-black uppercase tracking-widest italic">MISSION_READY</div>
                 <h2 className="text-6xl lg:text-7xl text-impact text-black leading-none">ENTER<br />ARENA</h2>
@@ -140,7 +142,7 @@ export default function HomePage() {
         {/* THIRD ROW */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-20">
           {/* SUBSCRIPTION PRO */}
-          <Link href="/subscription" className="lg:col-span-8 bento-card bg-secondary p-10 flex flex-col md:flex-row items-center justify-between gap-8 group animate-in slide-in-from-bottom-12 duration-700 glow-secondary">
+          <Link href="/subscription" className="lg:col-span-8 bento-card bg-secondary p-10 flex flex-col md:flex-row items-center justify-between gap-8 group animate-in slide-in-from-bottom-12 duration-700 glow-secondary border-none">
              <div className="space-y-4 text-center md:text-left">
                 <div className="inline-flex px-3 py-1 bg-black text-secondary text-[9px] font-black uppercase tracking-widest italic">PRO_PLAN_ACTIVE</div>
                 <h2 className="text-5xl text-impact text-white leading-none">UPGRADE<br />YOUR PLAN</h2>
@@ -159,7 +161,7 @@ export default function HomePage() {
              </div>
              <div className="space-y-3">
                 {[1, 2].map((i) => (
-                   <div key={i} className="p-5 modular-border border-white/5 bg-white/[0.02] flex items-center justify-between group cursor-pointer hover:bg-white/5 transition-all">
+                   <div key={i} className="p-5 bento-card border-white/5 bg-white/[0.02] flex items-center justify-between group cursor-pointer hover:bg-white/5 transition-all">
                       <div className="flex items-center gap-3">
                          <div className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_10px_rgba(163,255,0,0.8)]" />
                          <span className="text-[9px] font-black uppercase italic tracking-widest text-white/50">LEVEL_0{i}_READY</span>
@@ -172,7 +174,6 @@ export default function HomePage() {
         </div>
 
       </main>
-    </NavBar>
-  </SceneContainer>
+    </SceneContainer>
   );
 }

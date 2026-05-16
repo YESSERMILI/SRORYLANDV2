@@ -52,7 +52,7 @@ export default function SplashPage() {
             <span className="text-technical text-white/20">DATA_SYNC</span>
             <span className="text-3xl font-black text-white italic">{Math.floor(progress)}%</span>
           </div>
-          <div className="h-2 w-full bg-white/5 relative overflow-hidden modular-border border-white/10">
+          <div className="h-2 w-full bg-white/5 relative overflow-hidden bento-card border-white/10">
             <div 
               className="h-full bg-primary transition-all duration-300 glow-primary shadow-[0_0_20px_rgba(163,255,0,0.6)]"
               style={{ width: `${progress}%` }}

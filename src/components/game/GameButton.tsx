@@ -23,13 +23,13 @@ export function GameButton({ children, variant = 'primary', glow = false, classN
       className={cn(
         "group relative flex items-center justify-between px-10 py-5 rounded-none font-black uppercase italic text-sm tracking-[0.1em] transition-all duration-300 active:scale-95 disabled:opacity-30 disabled:pointer-events-none border",
         variants[variant],
-        glow && variant === 'primary' && "glow-primary",
-        glow && variant === 'secondary' && "glow-secondary",
+        glow && variant === 'primary' && "glow-primary shadow-[0_0_30px_rgba(163,255,0,0.4)]",
+        glow && variant === 'secondary' && "glow-secondary shadow-[0_0_30px_rgba(168,85,247,0.4)]",
         className
       )}
       {...props}
     >
-      <span className="flex-1 text-center">{children}</span>
+      <span className="flex-1 text-center font-impact">{children}</span>
       <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2 ml-4" />
     </button>
   );

@@ -37,11 +37,11 @@ export default function OnboardingPage() {
   };
 
   return (
-    <SceneContainer className="bg-background flex items-center justify-center">
-      <div className="w-full max-w-lg p-12 flex flex-col items-center text-center gap-12">
+    <SceneContainer className="bg-background flex items-center justify-center min-h-screen">
+      <div className="w-full max-w-lg p-10 flex flex-col items-center text-center gap-10">
         
         {step === 1 && (
-          <div className="w-full space-y-12 animate-in fade-in slide-in-from-bottom-8 duration-700">
+          <div className="w-full space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-700">
             <div className="space-y-4">
               <div className="w-20 h-20 bento-card bg-primary/10 border-primary/40 flex items-center justify-center mx-auto mb-6 glow-primary">
                 <User className="w-10 h-10 text-primary" />
@@ -80,7 +80,7 @@ export default function OnboardingPage() {
         )}
 
         {step === 2 && (
-          <div className="w-full space-y-12 animate-in fade-in slide-in-from-right-8 duration-700">
+          <div className="w-full space-y-10 animate-in fade-in slide-in-from-right-8 duration-700">
             <div className="space-y-4">
               <h1 className="text-5xl text-impact text-white leading-none">SELECT STYLE</h1>
               <p className="text-technical text-white/20 uppercase tracking-[0.3em]">AVATAR_LINKING</p>
@@ -92,13 +92,13 @@ export default function OnboardingPage() {
                   key={avatar.id}
                   onClick={() => setSelectedAvatar(avatar.imageUrl)}
                   className={cn(
-                    "aspect-square bento-card transition-all cursor-pointer p-1.5",
+                    "aspect-square bento-card transition-all cursor-pointer p-1",
                     selectedAvatar === avatar.imageUrl 
                       ? 'border-primary glow-primary bg-primary/10 scale-105 z-10' 
                       : 'opacity-30 grayscale hover:opacity-100 hover:grayscale-0'
                   )}
                 >
-                  <div className="w-full h-full relative overflow-hidden modular-border border-white/10">
+                  <div className="w-full h-full relative overflow-hidden bento-card border-white/10">
                     <Image src={avatar.imageUrl} alt="Avatar" fill className="object-cover" />
                   </div>
                   {selectedAvatar === avatar.imageUrl && (
@@ -120,7 +120,7 @@ export default function OnboardingPage() {
         )}
 
         {step === 3 && (
-          <div className="w-full space-y-12 animate-in zoom-in duration-700">
+          <div className="w-full space-y-10 animate-in zoom-in duration-700">
             <div className="relative inline-block">
               <div className="w-32 h-32 bento-card bg-primary/10 border-primary/40 flex items-center justify-center relative z-10 mx-auto glow-primary">
                 <PackageOpen className="w-16 h-16 text-primary" />

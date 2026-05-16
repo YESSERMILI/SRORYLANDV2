@@ -32,7 +32,7 @@ export function NavBar() {
     <>
       {/* SIDE RAIL */}
       <nav className="fixed top-0 left-0 h-full w-24 bg-black border-r border-white/5 hidden lg:flex flex-col items-center py-8 z-[100]">
-        <Link href="/home" className="w-12 h-12 bento-card bg-primary flex items-center justify-center mb-12 hover:scale-105 transition-transform glow-primary">
+        <Link href="/home" className="w-12 h-12 bento-card bg-primary flex items-center justify-center mb-12 hover:scale-105 transition-transform glow-primary border-none">
           <Zap className="w-6 h-6 text-black" />
         </Link>
         
@@ -66,7 +66,7 @@ export function NavBar() {
             href="/subscription" 
             className="mt-auto flex flex-col items-center gap-1.5 text-secondary hover:text-white transition-all group"
           >
-            <div className="w-10 h-10 bento-card bg-secondary flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all glow-secondary">
+            <div className="w-10 h-10 bento-card bg-secondary flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all glow-secondary border-none">
                <Crown className="w-5 h-5" />
             </div>
             <span className="text-[7px] font-black uppercase tracking-[0.2em] italic">GET PRO</span>
