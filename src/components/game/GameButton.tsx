@@ -6,32 +6,31 @@ import { ArrowRight } from "lucide-react";
 
 interface GameButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'outline' | 'black' | 'destructive';
+  variant?: 'primary' | 'secondary' | 'accent' | 'outline' | 'black' | 'destructive';
   glow?: boolean;
 }
 
 export function GameButton({ children, variant = 'primary', glow = false, className, ...props }: GameButtonProps) {
   const variants = {
-    primary: "bg-primary text-black hover:bg-white border-transparent",
-    secondary: "bg-secondary text-white hover:bg-white hover:text-black border-transparent",
-    outline: "bg-transparent border-4 border-white/20 text-white hover:border-primary hover:text-black hover:bg-primary",
-    black: "bg-black text-white hover:bg-primary hover:text-black border-4 border-white/10",
-    destructive: "bg-destructive text-white hover:bg-white hover:text-black border-transparent"
+    primary: "bg-primary text-white hover:opacity-90 border-transparent shadow-[0_0_30px_rgba(139,92,246,0.3)]",
+    secondary: "bg-secondary text-white hover:opacity-90 border-transparent shadow-[0_0_30px_rgba(236,72,153,0.3)]",
+    accent: "bg-accent text-white hover:opacity-90 border-transparent shadow-[0_0_30px_rgba(16,185,129,0.3)]",
+    outline: "bg-transparent border-2 border-white/10 text-white hover:border-primary hover:bg-primary/5",
+    black: "bg-black/60 border border-white/10 text-white hover:border-primary/40",
+    destructive: "bg-destructive/10 text-destructive border border-destructive/40 hover:bg-destructive/20"
   };
 
   return (
     <button
       className={cn(
-        "group relative flex items-center justify-between px-10 py-6 rounded-none font-black uppercase italic transition-all duration-500 active:scale-95 disabled:opacity-20 disabled:pointer-events-none border-4",
+        "group relative flex items-center justify-between px-8 py-5 rounded-[1.5rem] font-black uppercase transition-all duration-300 active:scale-95 disabled:opacity-20 disabled:pointer-events-none",
         variants[variant],
-        glow && variant === 'primary' && "glow-primary",
-        glow && variant === 'secondary' && "glow-secondary",
         className
       )}
       {...props}
     >
-      <span className="flex-1 text-center font-impact text-3xl tracking-tighter uppercase leading-none">{children}</span>
-      <ArrowRight className="w-8 h-8 transition-transform group-hover:translate-x-4 ml-6" />
+      <span className="flex-1 text-center text-xl tracking-tight leading-none">{children}</span>
+      <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2 ml-4" />
     </button>
   );
 }
