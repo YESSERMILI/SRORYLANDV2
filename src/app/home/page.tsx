@@ -17,7 +17,9 @@ import {
   ShieldCheck,
   Star,
   CheckCircle2,
-  Clock
+  Clock,
+  Crown,
+  LayoutGrid
 } from "lucide-react";
 import Link from "next/link";
 import { Progress } from "@/components/ui/progress";
@@ -43,7 +45,7 @@ export default function HomePage() {
     <SceneContainer className="lg:pl-24 pb-32 lg:pb-0">
       <NavBar />
       
-      <main className="w-full max-w-7xl mx-auto p-4 lg:p-10 flex flex-col gap-5 animate-in fade-in duration-700">
+      <main className="w-full max-w-7xl mx-auto p-4 lg:p-10 flex flex-col gap-6 animate-in fade-in duration-700">
         
         {/* ROW 1: PROFILE & PRIMARY ACTION */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -56,7 +58,7 @@ export default function HomePage() {
                 <div className="flex items-center gap-2">
                   <h1 className="text-3xl font-black uppercase tracking-tight text-white italic leading-none">{data.username}</h1>
                   {data.isPro && (
-                    <span className="px-2 py-0.5 border border-primary text-primary text-[7px] font-black uppercase italic">PRO</span>
+                    <span className="px-2 py-0.5 border border-primary text-primary text-[7px] font-black uppercase italic">PRO_ACCESS</span>
                   )}
                 </div>
                 <div className="flex items-center gap-3 leading-none">
@@ -92,7 +94,7 @@ export default function HomePage() {
              </div>
              <div className="space-y-1 text-black">
                <h2 className="text-2xl font-black uppercase italic tracking-tighter leading-none">ENTER ARENA</h2>
-               <p className="text-[8px] font-black opacity-60 uppercase tracking-widest italic">ACTIVE MULTIPLIER: X2.5 XP</p>
+               <p className="text-[8px] font-black opacity-60 uppercase tracking-widest italic">ACTIVE MULTIPLIER: {data.isPro ? "X5.0" : "X2.5"} XP</p>
              </div>
           </Link>
         </div>
@@ -113,7 +115,7 @@ export default function HomePage() {
         {/* ROW 3: MAIN OPERATIONAL GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           
-          {/* LEFT COLUMN */}
+          {/* LEFT COLUMN: ACTION & MISSIONS */}
           <div className="lg:col-span-8 flex flex-col gap-5">
             
             {/* MATCH PROTOCOLS */}
@@ -169,22 +171,54 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* SYSTEM FEED */}
-            <div className="modular-border p-8 flex-1 min-h-[250px]">
-              <div className="flex items-center justify-between mb-8">
-                <h3 className="text-[9px] font-black uppercase tracking-[0.4em] text-white/40 italic">SYSTEM FEED</h3>
-                <div className="flex gap-2">
-                   <div className="w-4 h-0.5 bg-primary" />
-                   <div className="w-2 h-0.5 bg-white/10" />
-                </div>
-              </div>
-              <NeuralFeed />
+            {/* TOURNAMENT SPOTLIGHT */}
+            <div className="modular-border p-8 flex flex-col gap-8 relative overflow-hidden group">
+               <div className="absolute top-0 right-0 p-5">
+                 <Star className="w-5 h-5 text-secondary/20 group-hover:text-secondary group-hover:rotate-45 transition-all" />
+               </div>
+               <div className="space-y-3">
+                 <div className="flex items-center gap-2">
+                    <Clock className="w-3.5 h-3.5 text-secondary" />
+                    <p className="text-[8px] font-black text-secondary uppercase tracking-[0.3em] italic">ACTIVE TOURNAMENT</p>
+                 </div>
+                 <h4 className="text-3xl font-black uppercase italic text-white tracking-tighter leading-none glow-text-secondary">GRAND PRIX CIRCUIT</h4>
+               </div>
+               <p className="text-[10px] text-white/40 font-medium leading-relaxed uppercase italic">JOIN THE SPEED KNOWLEDGE RACE. GUARANTEED PRIZE POOL: 15,000 CREDITS.</p>
+               <Link href="/events" className="block w-full py-5 bg-secondary text-slate-950 font-black text-[10px] uppercase tracking-[0.2em] text-center hover:scale-[1.02] transition-all italic modular-border border-secondary shadow-[0_0_30px_rgba(var(--secondary),0.2)]">
+                  JOIN PROTOCOL
+               </Link>
             </div>
           </div>
 
-          {/* RIGHT COLUMN */}
+          {/* RIGHT COLUMN: PRO STATUS & SOCIAL */}
           <div className="lg:col-span-4 flex flex-col gap-5">
             
+            {/* SUBSCRIPTION TERMINAL */}
+            <div className={cn(
+              "modular-border p-8 flex flex-col gap-6 relative overflow-hidden",
+              data.isPro ? "border-primary/40 bg-primary/5" : "border-white/5 bg-slate-950/40"
+            )}>
+              <div className="flex justify-between items-center">
+                <h4 className="text-[9px] font-black uppercase tracking-widest text-primary italic">MEMBERSHIP_STATUS</h4>
+                <Crown className={cn("w-4 h-4", data.isPro ? "text-primary" : "text-white/10")} />
+              </div>
+              
+              <div className="space-y-1">
+                <h3 className="text-xl font-black text-white italic uppercase tracking-tight">
+                  {data.isPro ? "PRO_ACCESS_ACTIVE" : "ELITE_MATRIX_LOCKED"}
+                </h3>
+                <p className="text-[10px] text-white/30 uppercase font-medium leading-relaxed">
+                  {data.isPro ? "Unlimited energy cells and 5X XP multiplier enabled." : "Acquire pro permissions for high-stakes rewards."}
+                </p>
+              </div>
+
+              {!data.isPro && (
+                <Link href="/subscription" className="flex items-center justify-center h-14 bg-white/5 border border-white/10 text-white text-[9px] font-black uppercase tracking-widest hover:border-primary hover:text-primary transition-all italic modular-border">
+                  UPGRADE_TO_PRO
+                </Link>
+              )}
+            </div>
+
             {/* NEURAL PASS */}
             <div className="modular-border p-8 space-y-8">
               <div className="flex justify-between items-center">
@@ -204,34 +238,15 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* TOURNAMENT SPOTLIGHT */}
-            <div className="modular-border p-8 flex flex-col gap-8 relative overflow-hidden group">
-               <div className="absolute top-0 right-0 p-5">
-                 <Star className="w-5 h-5 text-secondary/20 group-hover:text-secondary group-hover:rotate-45 transition-all" />
-               </div>
-               <div className="space-y-3">
-                 <div className="flex items-center gap-2">
-                    <Clock className="w-3.5 h-3.5 text-secondary" />
-                    <p className="text-[8px] font-black text-secondary uppercase tracking-[0.3em] italic">ACTIVE TOURNAMENT</p>
-                 </div>
-                 <h4 className="text-3xl font-black uppercase italic text-white tracking-tighter leading-none glow-text-secondary">GRAND PRIX CIRCUIT</h4>
-               </div>
-               <p className="text-[10px] text-white/40 font-medium leading-relaxed uppercase italic">JOIN THE SPEED KNOWLEDGE RACE. GUARANTEED PRIZE POOL: 15,000 CREDITS.</p>
-               <Link href="/events" className="block w-full py-5 bg-secondary text-slate-950 font-black text-[10px] uppercase tracking-[0.2em] text-center hover:scale-[1.02] transition-all italic modular-border border-secondary shadow-[0_0_30px_rgba(var(--secondary),0.2)]">
-                  JOIN PROTOCOL
-               </Link>
+            {/* SYSTEM FEED */}
+            <div className="modular-border p-8 flex-1 min-h-[250px]">
+              <div className="flex items-center justify-between mb-8">
+                <h3 className="text-[9px] font-black uppercase tracking-[0.4em] text-white/40 italic">SYSTEM FEED</h3>
+                <LayoutGrid className="w-3.5 h-3.5 text-white/10" />
+              </div>
+              <NeuralFeed />
             </div>
 
-            {/* PREMIUM UPSELL */}
-            {!data.isPro && (
-              <div className="modular-border border-primary/20 bg-primary/5 p-8 flex flex-col gap-6 text-center">
-                <p className="text-[8px] font-black text-primary uppercase tracking-[0.4em] italic">PREMIUM ACCESS</p>
-                <h5 className="text-base font-black text-white uppercase italic tracking-tight">UNLOCK ELITE MODULES</h5>
-                <Link href="/subscription" className="flex items-center justify-center h-12 border border-primary text-primary text-[8px] font-black uppercase tracking-widest hover:bg-primary/10 transition-all italic">
-                  GET PRO MEMBERSHIP
-                </Link>
-              </div>
-            )}
           </div>
         </div>
       </main>
