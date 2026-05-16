@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { useGameData } from "@/hooks/use-game-data";
-import { Zap } from "lucide-react";
+import { Zap, Cpu } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function SplashPage() {
@@ -25,10 +25,10 @@ export default function SplashPage() {
             } else {
               router.push("/home");
             }
-          }, 800);
+          }, 1000);
           return 100;
         }
-        return prev + 1.5;
+        return prev + 1.2;
       });
     }, 20);
 
@@ -36,31 +36,44 @@ export default function SplashPage() {
   }, [isLoaded, data, router]);
 
   return (
-    <SceneContainer className="flex items-center justify-center p-6 min-h-screen">
-      <div className="flex flex-col items-center justify-center gap-12 text-center animate-in fade-in zoom-in-95 duration-1000 max-w-lg w-full relative z-50">
+    <SceneContainer className="flex items-center justify-center">
+      <div className="relative w-full max-w-lg px-6 flex flex-col items-center justify-center min-h-[100dvh] animate-in fade-in zoom-in-95 duration-1000">
         
         {/* LOGO NODE */}
-        <div className="w-24 h-24 md:w-32 md:h-32 rounded-[2.5rem] bg-primary flex items-center justify-center animate-float animate-pulse-glow">
-          <Zap className="w-12 h-12 md:w-16 md:h-16 text-black fill-black" />
+        <div className="relative mb-12">
+          <div className="w-24 h-24 md:w-32 md:h-32 rounded-[2.5rem] bg-primary flex items-center justify-center animate-float shadow-[0_0_60px_rgba(230,255,0,0.3)] relative z-10">
+            <Zap className="w-12 h-12 md:w-16 md:h-16 text-black fill-black" />
+          </div>
+          <div className="absolute inset-0 bg-primary/20 blur-3xl animate-pulse -z-10" />
         </div>
         
-        <div className="space-y-4">
-          <h1 className="text-6xl md:text-8xl text-impact text-white tracking-tighter">NEURAL<span className="text-primary">ARENA</span></h1>
-          <p className="text-technical text-primary/60 animate-pulse tracking-[0.6em]">ESTABLISHING_SECURE_LINK</p>
+        <div className="space-y-4 text-center">
+          <h1 className="text-6xl md:text-8xl text-impact text-white tracking-tighter leading-none">
+            NEURAL<span className="text-primary">ARENA</span>
+          </h1>
+          <div className="flex items-center justify-center gap-3">
+            <Cpu className="w-4 h-4 text-primary animate-spin duration-[3000ms]" />
+            <p className="text-technical text-primary/60 tracking-[0.5em] animate-pulse">ESTABLISHING_LINK</p>
+          </div>
         </div>
 
-        {/* LOADING BAR */}
-        <div className="w-full space-y-6 mt-8 px-4">
-          <div className="flex justify-between items-end px-2">
-            <span className="text-technical text-white/20">PROTOCOL_V4.2</span>
-            <span className="text-4xl md:text-5xl font-black italic text-primary">{Math.floor(progress)}%</span>
+        {/* LOADING PROGRESS */}
+        <div className="w-full mt-16 space-y-6">
+          <div className="flex justify-between items-end px-1">
+            <span className="text-[10px] font-mono text-white/20 uppercase tracking-widest">Protocol_v4.2.0</span>
+            <span className="text-4xl font-black italic text-primary">{Math.floor(progress)}%</span>
           </div>
-          <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden border border-white/10 p-[1px]">
+          <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/5 relative">
             <div 
-              className="h-full bg-primary transition-all duration-100 shadow-[0_0_30px_rgba(230,255,0,0.6)] rounded-full"
+              className="h-full bg-primary transition-all duration-150 shadow-[0_0_20px_rgba(230,255,0,0.8)] rounded-full"
               style={{ width: `${progress}%` }}
             />
           </div>
+        </div>
+
+        {/* FOOTER DECOR */}
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 text-center w-full">
+           <p className="text-[9px] font-mono text-white/10 uppercase tracking-[0.8em]">SECURE_CONNECTION_CONFIRMED</p>
         </div>
       </div>
     </SceneContainer>
