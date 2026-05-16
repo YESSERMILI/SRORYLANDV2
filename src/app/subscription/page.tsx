@@ -24,14 +24,14 @@ import { GameButton } from "@/components/game/GameButton";
 const PLANS = [
   {
     id: 'monthly',
-    name: 'Standard Access',
+    name: 'Standard',
     price: '$9.99',
     period: 'PER MONTH',
     features: [
-      '2.5X XP Multiplier',
+      '2.5X XP Points',
       'Basic Pro Avatars',
       'Daily Energy Refill',
-      'Ad-Free Interface'
+      'No Ads'
     ],
     accent: 'border-white/10',
     btnText: 'GET MONTHLY'
@@ -44,11 +44,11 @@ const PLANS = [
     discount: 'SAVE 35%',
     popular: true,
     features: [
-      '5.0X XP Multiplier',
+      '5.0X XP Points',
       'All Premium Avatars',
-      'Unlimited Tournaments',
-      'Legendary Status Badge',
-      '10,000 Bonus Credits'
+      'Free Tournaments',
+      'Elite Status Badge',
+      '10,000 Extra Credits'
     ],
     accent: 'border-secondary',
     btnText: 'GET YEARLY'
@@ -65,10 +65,10 @@ export default function SubscriptionPage() {
     setStep('processing');
     
     const logs = [
-      "STARTING SECURE PAYMENT...",
+      "STARTING PAYMENT...",
       "CHECKING DETAILS...",
       "SYNCING DATA...",
-      "UPGRADING PERMISSIONS..."
+      "UPGRADING STATUS..."
     ];
 
     logs.forEach((log, i) => {
@@ -90,7 +90,7 @@ export default function SubscriptionPage() {
   if (step === 'processing') {
     return (
       <SceneContainer className="flex items-center justify-center bg-black">
-        <div className="max-w-md w-full p-10 modular-border bg-slate-950 flex flex-col gap-8 border-secondary/20 shadow-[0_0_50px_rgba(6,182,212,0.1)] items-center justify-center text-center">
+        <div className="max-w-md w-full p-10 modular-border bg-slate-950 flex flex-col gap-8 border-secondary/20 shadow-[0_0_50px_rgba(6,182,212,0.1)] items-center justify-center text-center animate-in zoom-in-95 duration-500">
            <div className="flex items-center gap-4 text-secondary animate-pulse">
               <Loader2 className="w-6 h-6 animate-spin" />
               <span className="text-[10px] font-black uppercase tracking-[0.4em] italic">SYNCING...</span>
@@ -114,13 +114,13 @@ export default function SubscriptionPage() {
         <div className="flex flex-col items-center text-center gap-10 animate-in zoom-in-95 duration-700">
            <div className="relative">
               <div className="absolute -inset-16 bg-primary/10 blur-[100px] rounded-full animate-pulse" />
-              <div className="w-32 h-32 modular-border border-primary flex items-center justify-center bg-black relative z-10 shadow-[0_0_50px_rgba(var(--primary),0.3)]">
+              <div className="w-32 h-32 modular-border border-primary flex items-center justify-center bg-black relative z-10">
                  <Crown className="w-14 h-14 text-primary drop-shadow-[0_0_20px_rgba(var(--primary),0.6)]" />
               </div>
            </div>
            <div className="space-y-4">
               <h1 className="text-4xl lg:text-5xl font-black italic uppercase tracking-tighter text-white glow-text-primary leading-none">PRO ACTIVE!</h1>
-              <p className="text-primary text-[10px] font-black uppercase tracking-[0.5em] italic">WELCOME TO THE ELITE CLUB</p>
+              <p className="text-primary text-[10px] font-black uppercase tracking-[0.5em] italic">WELCOME TO THE TEAM</p>
            </div>
            <div className="flex flex-col items-center gap-2">
               <div className="w-48 h-1 bg-white/5 modular-border overflow-hidden">
@@ -142,7 +142,7 @@ export default function SubscriptionPage() {
             <ChevronLeft className="w-5 h-5 text-white/40" />
           </Link>
           <div className="flex flex-col items-center">
-            <h1 className="text-[8px] font-black text-secondary tracking-[0.5em] uppercase mb-1 leading-none italic">UPGRADE PLAN</h1>
+            <h1 className="text-[8px] font-black text-secondary tracking-[0.5em] uppercase mb-1 leading-none italic">MEMBERSHIP</h1>
             <span className="text-xl lg:text-2xl font-black italic uppercase tracking-tighter leading-none text-white glow-text-secondary">PRO ACCESS</span>
           </div>
           <div className="w-10 h-10" />
@@ -152,10 +152,10 @@ export default function SubscriptionPage() {
           
           <div className="text-center space-y-6 max-w-3xl mx-auto">
              <div className="inline-flex px-4 py-1.5 modular-border border-secondary/20 bg-secondary/5">
-                <span className="text-[10px] font-black text-secondary uppercase tracking-[0.2em] italic">ELITE BENEFITS</span>
+                <span className="text-[10px] font-black text-secondary uppercase tracking-[0.2em] italic">LEVEL UP</span>
              </div>
              <h2 className="text-3xl lg:text-5xl font-black italic uppercase tracking-tighter leading-tight text-white">Unlock the <span className="text-secondary">Full Experience</span></h2>
-             <p className="text-white/40 text-[10px] lg:text-xs font-medium uppercase tracking-widest leading-relaxed italic">Choose a plan to level up faster and get exclusive prizes.</p>
+             <p className="text-white/40 text-[10px] lg:text-xs font-medium uppercase tracking-widest leading-relaxed italic">Get better rewards and unlimited energy.</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -187,7 +187,7 @@ export default function SubscriptionPage() {
                  </div>
 
                  <div className="space-y-4 flex-1">
-                    <p className="text-[8px] font-black text-white/20 uppercase tracking-[0.3em] mb-4 italic">WHAT YOU GET:</p>
+                    <p className="text-[8px] font-black text-white/20 uppercase tracking-[0.3em] mb-4 italic">BENEFITS:</p>
                     {plan.features.map((feat, i) => (
                        <div key={i} className="flex items-center gap-4 group/item">
                           <CheckCircle2 className={cn("w-4 h-4", plan.popular ? "text-secondary" : "text-white/40")} />
@@ -220,17 +220,16 @@ export default function SubscriptionPage() {
                    <thead>
                       <tr className="border-b border-white/5">
                          <th className="py-6 text-[9px] font-black uppercase text-white/20 tracking-[0.2em] italic">FEATURE</th>
-                         <th className="py-6 text-[9px] font-black uppercase text-white/30 tracking-[0.2em] italic text-center">STANDARD</th>
+                         <th className="py-6 text-[9px] font-black uppercase text-white/30 tracking-[0.2em] italic text-center">BASIC</th>
                          <th className="py-6 text-[9px] font-black uppercase text-secondary tracking-[0.3em] italic text-center glow-text-secondary">PRO</th>
                       </tr>
                    </thead>
                    <tbody className="divide-y divide-white/5">
                       {[
-                        { label: 'XP Multiplier', free: '1.0x', pro: 'Up to 5.0x' },
-                        { label: 'Energy Capacity', free: '10 Units', pro: 'UNLIMITED' },
-                        { label: 'Tournament Access', free: 'Limited', pro: 'UNLIMITED' },
-                        { label: 'Premium Avatars', free: 'Locked', pro: 'UNLOCKED' },
-                        { label: 'Daily Credits', free: 'Basic', pro: 'Extra Bonus' },
+                        { label: 'XP Speed', free: '1.0x', pro: '5.0x' },
+                        { label: 'Energy', free: '10 Units', pro: 'UNLIMITED' },
+                        { label: 'Tournaments', free: 'Limited', pro: 'FREE' },
+                        { label: 'Avatars', free: 'Basic', pro: 'ALL' },
                       ].map((row, i) => (
                          <tr key={i} className="group hover:bg-white/[0.02] transition-colors">
                             <td className="py-7 text-[11px] font-black uppercase italic text-white/60">{row.label}</td>
@@ -245,7 +244,7 @@ export default function SubscriptionPage() {
 
           <footer className="text-center space-y-6 pb-20 border-t border-white/5 pt-12">
              <Link href="/home" className="inline-flex items-center gap-3 text-[10px] font-black text-white/40 hover:text-white transition-all uppercase italic tracking-[0.2em] group">
-                BACK TO HOME <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
+                GO BACK <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
              </Link>
           </footer>
         </main>

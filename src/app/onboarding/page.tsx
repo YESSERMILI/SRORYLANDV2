@@ -39,10 +39,10 @@ export default function OnboardingPage() {
 
   return (
     <SceneContainer className="bg-black flex items-center justify-center">
-      <div className="flex-1 flex flex-col p-6 overflow-y-auto no-scrollbar max-w-lg mx-auto w-full py-12 lg:py-20 items-center justify-center">
+      <div className="flex-1 flex flex-col p-6 overflow-y-auto no-scrollbar max-w-lg mx-auto w-full py-12 lg:py-20 items-center justify-center animate-in fade-in duration-1000">
         
         {step === 1 && (
-          <div className="w-full flex flex-col items-center justify-center gap-12 animate-in fade-in slide-in-from-bottom-6 duration-700">
+          <div className="w-full flex flex-col items-center justify-center gap-12 animate-in slide-in-from-bottom-6 duration-700">
             <div className="space-y-4 text-center">
               <div className="inline-flex p-4 modular-border bg-secondary/5 border-secondary/20 mb-2">
                 <Terminal className="w-8 h-8 text-secondary" />
@@ -50,7 +50,7 @@ export default function OnboardingPage() {
               <h1 className="text-3xl lg:text-4xl font-black italic uppercase tracking-tighter text-white leading-none">
                 WELCOME TO <span className="text-secondary">QUIZ MIND</span>
               </h1>
-              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.6em] italic">PLEASE ENTER YOUR DETAILS</p>
+              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.6em] italic">ENTER YOUR DETAILS</p>
             </div>
             
             <div className="space-y-6 max-w-sm mx-auto w-full">
@@ -58,7 +58,7 @@ export default function OnboardingPage() {
                 <label className="text-[7px] font-black uppercase tracking-[0.3em] text-secondary/60 ml-1 italic">NICKNAME</label>
                 <Input 
                   className="h-14 bg-slate-950 modular-border border-white/5 text-sm font-black italic rounded-none focus:border-secondary text-white uppercase placeholder:text-white/10"
-                  placeholder="ENTER NICKNAME..."
+                  placeholder="NAME..."
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                 />
@@ -88,10 +88,10 @@ export default function OnboardingPage() {
         )}
 
         {step === 2 && (
-          <div className="w-full flex flex-col items-center gap-10 animate-in fade-in slide-in-from-right-6 duration-700">
+          <div className="w-full flex flex-col items-center gap-10 animate-in slide-in-from-right-6 duration-700">
             <div className="text-center space-y-4">
                <h1 className="text-3xl lg:text-4xl font-black italic uppercase tracking-tighter text-white leading-none">CHOOSE <span className="text-secondary">AVATAR</span></h1>
-              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.6em] italic">PICK YOUR VISUAL STYLE</p>
+              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.6em] italic">PICK YOUR STYLE</p>
             </div>
             
             <div className="grid grid-cols-2 gap-3 max-w-md mx-auto w-full">
@@ -126,7 +126,7 @@ export default function OnboardingPage() {
                 onClick={() => setStep(1)} 
                 className="text-[8px] font-black uppercase tracking-widest text-white/20 hover:text-white transition-colors py-2 italic"
               >
-                BACK TO DETAILS
+                BACK
               </button>
             </div>
           </div>
@@ -143,9 +143,9 @@ export default function OnboardingPage() {
 
             <div className="text-center space-y-4">
               <h1 className="text-3xl lg:text-4xl font-black italic uppercase tracking-tighter text-white leading-none">
-                YOU GOT <span className="text-secondary">REWARDS!</span>
+                YOU GOT <span className="text-secondary">GIFTS!</span>
               </h1>
-              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.4em] italic">STARTING GIFT UNLOCKED</p>
+              <p className="text-white/20 text-[7px] font-black uppercase tracking-[0.4em] italic">REWARDS UNLOCKED</p>
               
               <div className="grid grid-cols-2 gap-3 mt-8">
                 <div className="flex flex-col items-center gap-3 p-6 bg-slate-950 modular-border border-white/5">

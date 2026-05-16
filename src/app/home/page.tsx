@@ -40,7 +40,7 @@ export default function HomePage() {
       <main className="w-full max-w-7xl mx-auto p-4 lg:p-8 flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
         
         {/* ROW 1: PROFILE & PRIMARY ACTION */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div className="lg:col-span-8 flex flex-col gap-6">
             
             {/* PROFILE STRIP */}
@@ -83,7 +83,7 @@ export default function HomePage() {
             </div>
 
             {/* MATCH TYPES */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-in slide-in-from-bottom-8 duration-700 delay-200">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 animate-in slide-in-from-bottom-8 duration-700 delay-200">
               <Link href="/play?mode=ranked" className="modular-border p-8 flex items-center justify-between group bg-slate-900/60 border-primary/20 hover:bg-primary/10 transition-all">
                 <div className="flex items-center gap-6">
                   <div className="w-12 h-12 modular-border border-primary/40 flex items-center justify-center bg-primary/5">
@@ -112,7 +112,7 @@ export default function HomePage() {
           </div>
 
           {/* MAIN ACTION: ENTER ARENA */}
-          <Link href="/play" className="lg:col-span-4 modular-border bg-slate-950 p-8 flex flex-col justify-between group hover:border-secondary transition-all border-secondary/40 relative overflow-hidden min-h-[380px] animate-in zoom-in-95 duration-1000">
+          <Link href="/play" className="lg:col-span-4 modular-border bg-slate-950 p-8 flex flex-col justify-between group hover:border-secondary transition-all border-secondary/40 relative overflow-hidden animate-in zoom-in-95 duration-1000">
              <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-40 transition-opacity">
                 <Cpu className="w-6 h-6 text-secondary" />
              </div>
@@ -129,14 +129,14 @@ export default function HomePage() {
              </div>
              
              <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
-                <span className="text-[8px] font-black text-white/20 uppercase tracking-widest italic">VERSION_2.0</span>
+                <span className="text-[8px] font-black text-white/20 uppercase tracking-widest italic">V2.0</span>
                 <MousePointer2 className="w-4 h-4 text-secondary group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
              </div>
           </Link>
         </div>
 
         {/* ROW 2: TOURNAMENT & MISSIONS */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           <div className="lg:col-span-8 flex flex-col gap-6">
             
@@ -156,11 +156,11 @@ export default function HomePage() {
                   
                   <div className="space-y-3">
                     <h3 className="text-4xl lg:text-6xl font-black uppercase italic tracking-tighter leading-none text-white glow-text-primary">GRAND PRIX<br />SERIES</h3>
-                    <p className="text-xs text-white/40 uppercase font-medium tracking-tight max-w-md italic">Show your skill. Prize: 15,000 Credits.</p>
+                    <p className="text-xs text-white/40 uppercase font-medium tracking-tight max-w-md italic">Win big prizes. Total prize: 15,000 Credits.</p>
                     <div className="flex items-center gap-6 pt-6">
-                       <div className="h-14 px-10 bg-white text-black font-black uppercase italic text-[11px] tracking-widest hover:bg-primary hover:text-white transition-all modular-border border-none flex items-center justify-center">JOIN GAME</div>
+                       <div className="h-14 px-10 bg-secondary text-black font-black uppercase italic text-[11px] tracking-widest hover:bg-white transition-all modular-border border-none flex items-center justify-center">JOIN GAME</div>
                        <div className="flex items-center gap-2.5">
-                          <Ticket className="w-4 h-4 text-primary" />
+                          <Ticket className="w-4 h-4 text-secondary" />
                           <span className="text-xl font-black italic">3</span>
                        </div>
                     </div>
@@ -173,9 +173,9 @@ export default function HomePage() {
               <div className="flex items-center justify-between mb-8 border-b border-white/5 pb-6">
                 <div className="flex items-center gap-5">
                   <Terminal className="w-5 h-5 text-secondary" />
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/60 italic">DAILY QUESTS</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/60 italic">DAILY MISSIONS</h3>
                 </div>
-                <span className="text-[9px] font-black text-secondary/30 uppercase tracking-widest italic">NEW IN 14H</span>
+                <span className="text-[9px] font-black text-secondary/30 uppercase tracking-widest italic">REFRESHES IN 14H</span>
               </div>
               <div className="grid grid-cols-1 gap-3">
                 {DAILY_QUESTS.map((quest) => (
@@ -224,10 +224,10 @@ export default function HomePage() {
               
               <div className="space-y-3 pt-2">
                 <h3 className="text-3xl font-black text-white italic uppercase tracking-tight leading-none">
-                  {data.isPro ? "PRO STATUS: ACTIVE" : "GET PRO ACCESS"}
+                  {data.isPro ? "STATUS: PRO" : "GET PRO ACCESS"}
                 </h3>
                 <p className="text-[10px] text-white/30 uppercase font-medium leading-relaxed italic">
-                  {data.isPro ? "UNLIMITED ENERGY + 5X XP ENABLED." : "UNLOCK ELITE REWARDS & UNLIMITED ENERGY."}
+                  {data.isPro ? "UNLIMITED ENERGY ENABLED." : "UNLOCK BETTER REWARDS & ENERGY."}
                 </p>
               </div>
 
@@ -239,7 +239,7 @@ export default function HomePage() {
               ) : (
                 <div className="flex items-center gap-3 text-secondary py-4 px-6 modular-border border-secondary/20 bg-secondary/10">
                   <CheckCircle2 className="w-5 h-5" />
-                  <span className="text-[10px] font-black uppercase italic tracking-widest">ACTIVE</span>
+                  <span className="text-[10px] font-black uppercase italic tracking-widest">ENABLED</span>
                 </div>
               )}
             </Link>
@@ -247,12 +247,12 @@ export default function HomePage() {
             {/* SEASON PASS */}
             <div className="modular-border p-10 space-y-8 bg-slate-900/60 border-white/5 animate-in slide-in-from-right duration-700 delay-200">
               <div className="flex justify-between items-center border-b border-white/5 pb-6">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-secondary/80 italic">SEASON PASS</h4>
-                <div className="px-2.5 py-0.5 bg-secondary/20 text-secondary text-[9px] font-black uppercase italic">TIER {data.passLevel}</div>
+                <h4 className="text-[10px] font-black uppercase tracking-widest text-secondary/80 italic">PASS PROGRESS</h4>
+                <div className="px-2.5 py-0.5 bg-secondary/20 text-secondary text-[9px] font-black uppercase italic">LVL {data.passLevel}</div>
               </div>
               <div className="space-y-5">
                 <div className="flex justify-between text-[8px] font-black text-white/20 uppercase tracking-widest italic">
-                  <span>PROGRESS</span>
+                  <span>NEXT REWARD</span>
                   <span className="text-white/60">{data.passXp} / 1000 XP</span>
                 </div>
                 <div className="h-1.5 w-full bg-slate-950 border border-white/5 overflow-hidden p-[1px]">
@@ -271,7 +271,7 @@ export default function HomePage() {
             {/* ACTIVITY FEED */}
             <div className="modular-border p-8 flex-1 bg-slate-900/40 border-white/5 animate-in slide-in-from-right duration-700 delay-400">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-white/10 italic">RECENT ACTIVITY</h3>
+                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-white/10 italic">WORLD FEED</h3>
                 <Activity className="w-4 h-4 text-white/5" />
               </div>
               <NeuralFeed />

@@ -14,10 +14,8 @@ export default function SplashPage() {
   const { isLoaded, data } = useGameData();
 
   const statuses = [
-    "GETTING DATA...",
+    "LOADING...",
     "CONNECTING...",
-    "LOADING ARENA...",
-    "CHECKING...",
     "READY!",
   ];
 
@@ -52,7 +50,7 @@ export default function SplashPage() {
     <SceneContainer className="flex items-center justify-center bg-black overflow-hidden">
       <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden opacity-5 terminal-scanline" />
 
-      <div className="flex flex-col items-center gap-10 text-center relative z-10 max-w-sm w-full p-8">
+      <div className="flex flex-col items-center gap-10 text-center relative z-10 max-w-sm w-full p-8 animate-in zoom-in-95 duration-1000">
         <div className="relative">
           <div className="absolute -inset-10 bg-secondary/10 blur-[60px] rounded-full animate-pulse" />
           <div className="w-16 h-16 modular-border flex items-center justify-center bg-slate-950 relative z-10 border-white/10">
@@ -66,7 +64,7 @@ export default function SplashPage() {
           </h1>
           <div className="flex items-center justify-center gap-2">
             <Terminal className="w-3 h-3 text-secondary/40" />
-            <p className="text-[7px] font-black uppercase tracking-[0.4em] text-white/30 italic">VERSION_2.0</p>
+            <p className="text-[7px] font-black uppercase tracking-[0.4em] text-white/30 italic">VERSION 2.0</p>
           </div>
         </div>
 
@@ -84,8 +82,8 @@ export default function SplashPage() {
             </div>
           </div>
           <div className="flex justify-between px-1">
-             <span className="text-[6px] font-bold text-white/10 uppercase italic">CONNECTED</span>
              <span className="text-[6px] font-bold text-white/10 uppercase italic">ONLINE</span>
+             <span className="text-[6px] font-bold text-white/10 uppercase italic">SYNCED</span>
           </div>
         </div>
       </div>
