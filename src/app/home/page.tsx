@@ -3,7 +3,7 @@
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
-import { Coins, Trophy, Ticket, ChevronRight, Zap, Play, Star, Activity, ArrowUpRight } from "lucide-react";
+import { Coins, Trophy, Ticket, ChevronRight, Zap, ArrowUpRight, Activity } from "lucide-react";
 import Link from "next/link";
 import { Progress } from "@/components/ui/progress";
 import { NeuralFeed } from "@/components/game/NeuralFeed";
@@ -26,7 +26,7 @@ export default function HomePage() {
         
         {/* Modular Header Block */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 modular-border bg-slate-950/40 p-8 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="lg:col-span-8 modular-border bg-slate-900/40 p-8 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="flex items-center gap-6">
               <div className="w-20 h-20 rounded-2xl border border-white/10 p-1 bg-black overflow-hidden shadow-2xl">
                 <img src={data.avatar} alt="Profile" className="w-full h-full object-cover rounded-xl" />
@@ -34,12 +34,12 @@ export default function HomePage() {
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <h1 className="text-2xl font-black uppercase tracking-tight text-white">{data.username}</h1>
-                  <span className="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold rounded uppercase">Pro</span>
+                  <span className="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold rounded uppercase">Elite</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <p className="text-[10px] font-bold text-white/30 uppercase tracking-widest">Global Ranking #124</p>
                   <div className="w-1 h-1 rounded-full bg-white/10" />
-                  <p className="text-[10px] font-bold text-secondary uppercase tracking-widest">Verified Player</p>
+                  <p className="text-[10px] font-bold text-secondary uppercase tracking-widest">Verified</p>
                 </div>
               </div>
             </div>
@@ -66,9 +66,9 @@ export default function HomePage() {
                <Zap className="w-10 h-10 text-white fill-white/20" />
                <ArrowUpRight className="w-6 h-6 text-white/40 group-hover:text-white transition-colors" />
              </div>
-             <div className="space-y-1">
-               <h2 className="text-2xl font-black text-white uppercase italic tracking-tighter">Enter Matchmaking</h2>
-               <p className="text-[10px] font-bold text-white/60 uppercase tracking-widest">Current Multiplier: x2.5 XP</p>
+             <div className="space-y-1 text-white">
+               <h2 className="text-2xl font-black uppercase italic tracking-tighter">Enter Matchmaking</h2>
+               <p className="text-[10px] font-bold opacity-60 uppercase tracking-widest">Current Multiplier: x2.5 XP</p>
              </div>
              <Link href="/play" className="absolute inset-0 z-20" />
           </div>
@@ -81,7 +81,7 @@ export default function HomePage() {
           <div className="lg:col-span-8 flex flex-col gap-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {STATS.map((stat, i) => (
-                <div key={i} className="modular-border bg-slate-950/40 p-6 flex flex-col gap-4">
+                <div key={i} className="modular-border bg-slate-900/40 p-6 flex flex-col gap-4">
                   <stat.icon className={cn("w-6 h-6", stat.color)} />
                   <div>
                     <p className="text-2xl font-black text-white">{stat.value}</p>
@@ -91,7 +91,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="modular-border bg-slate-950/20 p-8 flex-1 min-h-[400px]">
+            <div className="modular-border bg-slate-900/20 p-8 flex-1 min-h-[400px]">
               <div className="flex items-center justify-between mb-8">
                 <h3 className="text-xs font-black uppercase tracking-[0.3em] text-white/40 italic">Global Intelligence Feed</h3>
                 <div className="flex gap-1">
@@ -105,7 +105,7 @@ export default function HomePage() {
 
           {/* Sidebar Modules */}
           <div className="lg:col-span-4 flex flex-col gap-6">
-            <div className="modular-border bg-slate-950/40 p-8 space-y-8">
+            <div className="modular-border bg-slate-900/40 p-8 space-y-8">
               <div className="flex justify-between items-center">
                 <h4 className="text-xs font-black uppercase tracking-widest text-primary">Season Pass</h4>
                 <span className="text-[10px] font-bold text-white/20 italic">LVL {data.passLevel}</span>
