@@ -90,16 +90,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          <Link href="/play" className="lg:col-span-4 modular-border bg-secondary p-8 flex flex-col justify-between group hover:bg-secondary/90 transition-all border-none shadow-[0_0_40px_rgba(6,182,212,0.2)]">
+          <Link href="/play" className="lg:col-span-4 modular-border bg-slate-900 p-8 flex flex-col justify-between group hover:border-secondary transition-all shadow-[0_0_40px_rgba(6,182,212,0.05)] border-white/5">
              <div className="flex justify-between items-start">
-               <div className="w-12 h-12 bg-slate-950 flex items-center justify-center modular-border border-slate-950">
+               <div className="w-12 h-12 modular-border border-secondary/40 flex items-center justify-center bg-secondary/5">
                  <Cpu className="w-6 h-6 text-secondary" />
                </div>
-               <ArrowUpRight className="w-6 h-6 text-slate-950/60 group-hover:text-slate-950 transition-colors" />
+               <ArrowUpRight className="w-6 h-6 text-white/20 group-hover:text-secondary transition-colors" />
              </div>
-             <div className="space-y-1 text-slate-950">
-               <h2 className="text-3xl font-black uppercase italic tracking-tighter leading-none">ENTER ARENA</h2>
-               <p className="text-[9px] font-black opacity-60 uppercase tracking-widest italic">ACTIVE MULTIPLIER: {data.isPro ? "X5.0" : "X2.5"} XP</p>
+             <div className="space-y-1">
+               <h2 className="text-3xl lg:text-5xl font-black uppercase italic tracking-tighter leading-none text-white group-hover:glow-text-secondary transition-all">ENTER ARENA</h2>
+               <p className="text-[9px] font-black text-secondary/60 uppercase tracking-widest italic">ACTIVE MULTIPLIER: {data.isPro ? "X5.0" : "X2.5"} XP</p>
              </div>
           </Link>
         </div>
