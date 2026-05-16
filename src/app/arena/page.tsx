@@ -135,7 +135,7 @@ function ArenaContent() {
     return (
       <div className="flex-1 flex flex-col items-center justify-center min-h-screen bg-black">
         <Loader2 className="w-16 h-16 text-primary animate-spin" />
-        <p className="mt-6 text-[11px] font-mono text-primary/60 uppercase tracking-[0.6em] animate-pulse">CONNECTING_NODE...</p>
+        <p className="mt-6 text-technical animate-pulse">CONNECTING_NODE...</p>
       </div>
     );
   }
@@ -152,7 +152,7 @@ function ArenaContent() {
             <ChevronLeft className="w-6 h-6" />
           </Link>
           <div className="flex flex-col">
-            <span className="text-[9px] font-mono text-primary/60 uppercase">NODE {currentQuestionIndex + 1} OF 5</span>
+            <span className="text-technical">NODE {currentQuestionIndex + 1} / 5</span>
             <h1 className="text-xl text-impact text-white">ARENA_SESSION</h1>
           </div>
         </div>
@@ -169,34 +169,34 @@ function ArenaContent() {
         </div>
       </div>
 
-      <div className="flex-1 max-w-4xl mx-auto w-full px-4 py-8 md:py-16 flex flex-col gap-6 md:gap-10 justify-center">
+      <div className="flex-1 max-w-4xl mx-auto w-full px-6 py-8 md:py-16 flex flex-col gap-8 md:gap-12 justify-center">
         
         {/* QUESTION PANEL */}
-        <div className="hud-glass p-8 md:p-20 rounded-[2.5rem] border border-white/10 relative overflow-hidden bg-primary/5 min-h-[320px] flex items-center justify-center shadow-2xl">
+        <div className="hud-glass p-8 md:p-16 rounded-[2.5rem] border border-white/10 relative overflow-hidden bg-primary/5 min-h-[300px] flex items-center justify-center shadow-2xl">
           <div className="absolute top-6 left-8 flex items-center gap-2">
             <Terminal className="w-4 h-4 text-primary/40" />
-            <span className="text-[9px] font-mono text-primary/40 uppercase italic tracking-widest">{currentQ.type}</span>
+            <span className="text-technical opacity-40">{currentQ.type}</span>
           </div>
 
           <div className="w-full text-center space-y-8 md:space-y-12">
              {currentQ.type === 'word-scramble' ? (
-                <div className="space-y-6">
-                  <p className="text-[11px] font-mono uppercase text-primary/60 tracking-[0.4em]">DECRYPT_THIS_NODE</p>
-                  <h2 className="text-5xl md:text-8xl text-impact text-primary tracking-normal animate-in zoom-in duration-500 glow-text-primary">
+                <div className="space-y-4">
+                  <p className="text-technical">DECRYPT_THIS_NODE</p>
+                  <h2 className="text-6xl md:text-9xl text-impact text-primary tracking-normal animate-in zoom-in duration-500">
                     {currentQ.scrambled}
                   </h2>
                 </div>
              ) : currentQ.type === 'missing-letters' ? (
-                <div className="space-y-6">
-                  <p className="text-[11px] font-mono uppercase text-primary/60 tracking-[0.4em]">REPAIR_DATA_STREAM</p>
-                  <h2 className="text-5xl md:text-8xl text-impact text-primary tracking-[0.2em] animate-in zoom-in duration-500 glow-text-primary">
+                <div className="space-y-4">
+                  <p className="text-technical">REPAIR_DATA_STREAM</p>
+                  <h2 className="text-6xl md:text-9xl text-impact text-primary tracking-[0.2em] animate-in zoom-in duration-500">
                     {currentQ.display}
                   </h2>
                 </div>
              ) : currentQ.type === 'emoji-clue' ? (
                 <div className="space-y-8">
-                  <p className="text-[11px] font-mono uppercase text-primary/60 tracking-[0.4em]">VISUAL_DECRYPTION</p>
-                  <div className="text-7xl md:text-9xl animate-bounce drop-shadow-[0_0_30px_rgba(230,255,0,0.3)]">
+                  <p className="text-technical">VISUAL_DECRYPTION</p>
+                  <div className="text-8xl md:text-[10rem] animate-bounce drop-shadow-[0_0_30px_rgba(6,182,212,0.3)]">
                     {currentQ.question}
                   </div>
                 </div>
@@ -209,15 +209,15 @@ function ArenaContent() {
         </div>
 
         {/* FEEDBACK TERMINAL */}
-        <div className="min-h-[100px] flex items-center justify-center">
+        <div className="min-h-[80px] flex items-center justify-center">
           {explanation ? (
-            <div className="hud-glass p-6 md:p-8 rounded-[2rem] border border-secondary/20 bg-secondary/5 flex items-start gap-6 animate-in slide-in-from-bottom-4 duration-300 w-full">
-              <div className="w-12 h-12 rounded-2xl bg-secondary/20 flex items-center justify-center shrink-0 shadow-lg">
+            <div className="hud-glass p-6 rounded-[2rem] border border-secondary/20 bg-secondary/5 flex items-start gap-5 animate-in slide-in-from-bottom-4 duration-300 w-full">
+              <div className="w-10 h-10 rounded-xl bg-secondary/20 flex items-center justify-center shrink-0">
                 <Lightbulb className="w-6 h-6 text-secondary" />
               </div>
-              <div className="space-y-1">
-                <p className="text-[9px] font-mono text-secondary uppercase tracking-widest">NEURAL_ANALYSIS</p>
-                <p className="text-base md:text-xl font-bold text-white italic leading-snug">{explanation}</p>
+              <div className="space-y-0.5">
+                <p className="text-technical text-secondary">NEURAL_ANALYSIS</p>
+                <p className="text-sm md:text-lg font-bold text-white italic leading-tight">{explanation}</p>
               </div>
             </div>
           ) : isCorrect === false ? (
@@ -248,15 +248,15 @@ function ArenaContent() {
                     onClick={() => handleAnswer(option)}
                     disabled={isCorrect !== null}
                     className={cn(
-                      "hud-glass p-8 md:p-10 rounded-[1.8rem] text-left transition-all border-2 flex items-center justify-between group overflow-hidden",
+                      "hud-glass p-6 md:p-8 rounded-[1.8rem] text-left transition-all border-2 flex items-center justify-between group overflow-hidden",
                       !isSelected && !showCorrect && "border-white/5 hover:border-primary/40 hover:scale-[1.02]",
-                      showCorrect && "bg-primary/20 border-primary text-primary scale-[1.03] shadow-[0_0_40px_rgba(230,255,0,0.2)]",
+                      showCorrect && "bg-primary/20 border-primary text-primary scale-[1.03] shadow-[0_0_40px_rgba(6,182,212,0.2)]",
                       showWrong && "bg-destructive/20 border-destructive text-destructive"
                     )}
                   >
-                    <span className="text-2xl md:text-3xl text-impact">{option}</span>
-                    {showCorrect && <CheckCircle2 className="w-8 h-8 animate-in zoom-in" />}
-                    {showWrong && <XCircle className="w-8 h-8 animate-in zoom-in" />}
+                    <span className="text-xl md:text-3xl text-impact">{option}</span>
+                    {showCorrect && <CheckCircle2 className="w-7 h-7 animate-in zoom-in" />}
+                    {showWrong && <XCircle className="w-7 h-7 animate-in zoom-in" />}
                   </button>
                 );
               })}
@@ -268,14 +268,14 @@ function ArenaContent() {
                 onChange={(e) => setWordInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAnswer(wordInput)}
                 disabled={isCorrect !== null}
-                placeholder="INPUT_DECRYPTION_STRING..."
+                placeholder="INPUT_DECRYPTION..."
                 className="h-20 md:h-24 text-3xl md:text-5xl text-center bg-black/60 border-2 border-white/10 text-white focus:border-primary text-impact rounded-[2rem] shadow-2xl"
                 autoFocus
               />
               <button 
                 onClick={() => handleAnswer(wordInput)}
                 disabled={!wordInput.trim() || isCorrect !== null}
-                className="h-16 md:h-20 w-full rounded-[1.8rem] bg-primary text-black text-impact text-2xl tracking-widest hover:scale-[1.02] active:scale-[0.98] disabled:opacity-20 transition-all shadow-[0_0_50px_rgba(230,255,0,0.3)]"
+                className="h-16 md:h-20 w-full rounded-[1.8rem] bg-primary text-black text-impact text-2xl tracking-widest hover:scale-[1.02] active:scale-[0.98] disabled:opacity-20 transition-all shadow-[0_0_50px_rgba(6,182,212,0.3)]"
               >
                 SUBMIT_LINK
               </button>
@@ -284,26 +284,26 @@ function ArenaContent() {
         </div>
 
         {/* POWER-UP TERMINAL */}
-        <div className="flex justify-center items-center gap-6 mt-6">
+        <div className="flex justify-center items-center gap-6">
            <button 
              onClick={handleFreeze}
              disabled={isCorrect !== null || isTimeFrozen}
              className="flex flex-col items-center gap-2 group disabled:opacity-30 transition-all hover:scale-110"
            >
-              <div className="w-16 h-16 rounded-2xl bg-secondary/10 border-2 border-secondary/20 flex items-center justify-center group-hover:bg-secondary group-hover:text-black shadow-xl">
-                <Snowflake className="w-7 h-7" />
+              <div className="w-14 h-14 rounded-2xl bg-secondary/10 border border-secondary/20 flex items-center justify-center group-hover:bg-secondary group-hover:text-black transition-all">
+                <Snowflake className="w-6 h-6" />
               </div>
-              <span className="text-[10px] font-mono uppercase text-secondary tracking-widest">FREEZE</span>
+              <span className="text-technical text-secondary/60">FREEZE</span>
            </button>
            <button 
              onClick={handlePowerUpTime}
              disabled={isCorrect !== null}
              className="flex flex-col items-center gap-2 group disabled:opacity-30 transition-all hover:scale-110"
            >
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 border-2 border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:text-black shadow-xl">
-                <Timer className="w-7 h-7" />
+              <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:text-black transition-all">
+                <Timer className="w-6 h-6" />
               </div>
-              <span className="text-[10px] font-mono uppercase text-primary tracking-widest">+10S_SYNC</span>
+              <span className="text-technical">SYNC</span>
            </button>
         </div>
       </div>
