@@ -198,7 +198,7 @@ export default function HomePage() {
                  <h4 className="text-4xl lg:text-5xl font-black uppercase italic text-white tracking-tighter leading-none glow-text-secondary">GRAND PRIX TOURNAMENT</h4>
                </div>
                <p className="text-xs text-white/50 font-medium leading-relaxed uppercase italic max-w-lg text-left">ACCELERATE YOUR KNOWLEDGE. GUARANTEED PRIZE POOL: 15,000 CREDITS. OPEN TO ALL NODES.</p>
-               <Link href="/events" className="inline-flex items-center justify-center h-16 bg-secondary text-slate-950 font-black text-xs uppercase tracking-[0.3em] hover:scale-[1.02] transition-all italic modular-border border-secondary shadow-[0_0_30px_rgba(6,182,212,0.3)] px-10">
+               <Link href="/events" className="inline-flex items-center justify-center h-16 bg-secondary text-slate-950 font-black text-sm uppercase tracking-[0.3em] hover:scale-[1.02] transition-all italic modular-border border-secondary shadow-[0_0_30px_rgba(6,182,212,0.3)] px-10">
                   JOIN TOURNAMENT PROTOCOL
                </Link>
             </div>
@@ -233,7 +233,7 @@ export default function HomePage() {
               {!data.isPro ? (
                 <Link 
                   href="/subscription" 
-                  className="flex items-center justify-between h-16 bg-primary text-white text-xs font-black uppercase tracking-widest hover:scale-[1.02] transition-all italic modular-border border-primary px-8 shadow-[0_0_30px_rgba(var(--primary),0.3)]"
+                  className="flex items-center justify-between h-16 bg-secondary text-slate-950 text-sm font-black uppercase tracking-widest hover:scale-[1.02] transition-all italic modular-border border-secondary shadow-[0_0_30px_rgba(6,182,212,0.3)] px-8"
                 >
                   <span>UPGRADE_TO_PRO</span>
                   <ArrowRight className="w-5 h-5" />
