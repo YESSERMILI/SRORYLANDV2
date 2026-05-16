@@ -24,10 +24,10 @@ export default function SplashPage() {
             } else {
               router.push("/home");
             }
-          }, 1000);
+          }, 800);
           return 100;
         }
-        return prev + 2.5;
+        return prev + 4;
       });
     }, 40);
 
@@ -36,23 +36,21 @@ export default function SplashPage() {
 
   return (
     <SceneContainer className="flex items-center justify-center bg-background">
-      <div className="flex flex-col items-center gap-16 text-center animate-in zoom-in duration-1000 max-w-md w-full px-12">
+      <div className="flex flex-col items-center gap-16 text-center animate-in zoom-in duration-700 max-w-sm w-full px-10">
         
-        {/* LOGO NODE */}
-        <div className="w-28 h-28 bento-card bg-primary/10 border-primary/40 flex items-center justify-center animate-float glow-primary">
-          <Cpu className="w-14 h-14 text-primary" />
+        <div className="w-24 h-24 bento-card bg-primary/10 border-primary/40 flex items-center justify-center animate-float glow-primary">
+          <Cpu className="w-12 h-12 text-primary" />
         </div>
         
         <div className="space-y-4">
-          <h1 className="text-7xl text-impact text-white leading-none">QUIZ MIND</h1>
-          <p className="text-technical text-primary animate-pulse">SYSTEM_INITIALIZING...</p>
+          <h1 className="text-6xl text-impact text-white leading-none">QUIZ MIND</h1>
+          <p className="text-technical text-primary animate-pulse">SYSTEM_LOADING...</p>
         </div>
 
-        {/* LOADING TRACKER */}
         <div className="w-full space-y-8">
-          <div className="flex justify-between items-end px-2">
-            <span className="text-technical text-white/20">SYNCING_DATA</span>
-            <span className="text-4xl font-black text-white italic">{Math.floor(progress)}%</span>
+          <div className="flex justify-between items-end px-1">
+            <span className="text-technical text-white/20">DATA_SYNC</span>
+            <span className="text-3xl font-black text-white italic">{Math.floor(progress)}%</span>
           </div>
           <div className="h-2 w-full bg-white/5 relative overflow-hidden modular-border border-white/10">
             <div 
@@ -60,7 +58,7 @@ export default function SplashPage() {
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className="text-technical text-white/10">PLEASE WAIT WHILE WE CONNECT TO THE ARENA</p>
+          <p className="text-technical text-white/10 italic">READY TO ENTER THE ARENA</p>
         </div>
       </div>
     </SceneContainer>

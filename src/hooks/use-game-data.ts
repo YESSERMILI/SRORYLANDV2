@@ -39,11 +39,11 @@ export interface GameData {
 }
 
 const DEFAULT_DATA: GameData = {
-  username: "Player",
+  username: "Commander",
   avatar: "https://picsum.photos/seed/12/200/200",
   level: 1,
   xp: 0,
-  coins: 999999999, // UNLIMITED COINS FOR TESTING
+  coins: 999999999,
   tickets: 99,
   energy: 10,
   rank: 'Bronze',
