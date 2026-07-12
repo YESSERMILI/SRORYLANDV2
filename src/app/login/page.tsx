@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
-import { ChevronRight, Lock, ShieldCheck, HelpCircle, FileText, Sparkles, BookOpen } from "lucide-react";
+import { ChevronRight, Lock, ShieldCheck, HelpCircle, FileText, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function LoginPage() {
@@ -18,7 +18,6 @@ export default function LoginPage() {
     e.preventDefault();
     if (phoneNumber.length >= 8 && password.length > 0) {
       setStatus("verifying");
-      // Short delay for the "Syncing" feel
       setTimeout(() => {
         setStatus("welcoming");
       }, 1200);
@@ -35,7 +34,7 @@ export default function LoginPage() {
     if (status === "opening") {
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 1500);
+      }, 1800);
       return () => clearTimeout(timer);
     }
   }, [status, router]);
@@ -43,14 +42,14 @@ export default function LoginPage() {
   return (
     <div className="h-[100dvh] w-full flex flex-col items-center justify-between p-8 bg-background overflow-hidden select-none relative">
       
-      {/* MAGICAL OVERLAY: WELCOME STAGE */}
+      {/* MAGICAL WELCOME STAGE */}
       {status === "welcoming" && (
-        <div className="absolute inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-700">
+        <div className="absolute inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-700 px-6">
           <div className="relative">
-            <Sparkles className="absolute -top-12 -left-12 w-8 h-8 text-secondary animate-pulse" />
-            <Sparkles className="absolute -bottom-10 -right-10 w-6 h-6 text-primary animate-bounce" />
-            <h2 className="text-5xl md:text-7xl font-brand italic text-primary tracking-tighter text-center animate-in zoom-in-95 duration-1000 shimmer-text">
-              Welcome<br/>Back
+            <Sparkles className="absolute -top-12 -left-8 w-8 h-8 text-secondary animate-pulse" />
+            <Sparkles className="absolute -bottom-10 -right-8 w-6 h-6 text-primary animate-bounce" />
+            <h2 className="text-5xl md:text-7xl font-brand italic text-primary tracking-tighter text-center whitespace-nowrap animate-in zoom-in-95 duration-1000">
+              Welcome Back
             </h2>
           </div>
           <p className="mt-8 text-foreground/40 font-brand uppercase tracking-[0.4em] text-[10px] italic animate-pulse">
@@ -59,16 +58,22 @@ export default function LoginPage() {
         </div>
       )}
 
-      {/* MAGICAL OVERLAY: BOOK OPENING STAGE */}
+      {/* MAGICAL BOOK OPENING STAGE */}
       {status === "opening" && (
         <div className="absolute inset-0 z-[200] perspective-[1500px] flex overflow-hidden">
-          {/* Left Page */}
+          {/* Left Page Stack */}
           <div className="w-1/2 h-full bg-primary relative origin-left animate-book-left shadow-2xl z-20 flex items-center justify-end pr-8">
-             <div className="w-1 h-3/4 bg-white/10 rounded-full" />
+             {/* Page edge detail */}
+             <div className="absolute inset-y-0 right-0 w-2 bg-white/20 border-r border-black/10" />
+             <div className="absolute inset-y-4 right-2 w-1 bg-white/10 rounded-full" />
+             <div className="absolute inset-y-12 right-4 w-1 bg-white/5 rounded-full" />
           </div>
-          {/* Right Page */}
+          {/* Right Page Stack */}
           <div className="w-1/2 h-full bg-primary relative origin-right animate-book-right shadow-2xl z-10 flex items-center justify-start pl-8">
-             <div className="w-1 h-3/4 bg-white/10 rounded-full" />
+             {/* Page edge detail */}
+             <div className="absolute inset-y-0 left-0 w-2 bg-white/20 border-l border-black/10" />
+             <div className="absolute inset-y-4 left-2 w-1 bg-white/10 rounded-full" />
+             <div className="absolute inset-y-12 left-4 w-1 bg-white/5 rounded-full" />
           </div>
         </div>
       )}
@@ -83,10 +88,10 @@ export default function LoginPage() {
         </div>
         <div className="text-center w-full">
           <h1 className="text-4xl md:text-5xl font-brand uppercase italic text-foreground tracking-tighter leading-none whitespace-nowrap">
-            WELCOME BACK
+            Welcome Back
           </h1>
           <p className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.3em] italic mt-3">
-            STORYLAND LIBRARY
+            StoryLand Library
           </p>
         </div>
       </div>
@@ -105,9 +110,10 @@ export default function LoginPage() {
               <svg width="24" height="16" viewBox="0 0 30 20" className="rounded-sm">
                 <rect width="30" height="20" fill="#E20E17"/>
                 <circle cx="15" cy="10" r="6" fill="#FFF"/>
-                <circle cx="15.5" cy="10" r="4.5" fill="#E20E17"/>
-                <circle cx="16.5" cy="10" r="4.5" fill="#FFF"/>
-                <path d="M14.5 8.5l.3.9h.9l-.7.5.3.9-.8-.6-.8.6.3-.9-.7-.5h.9z" fill="#E20E17"/>
+                <path d="M15 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm2 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" fill="#E20E17"/>
+                <circle cx="15.5" cy="10" r="3" fill="#E20E17"/>
+                <circle cx="16.5" cy="10" r="3" fill="#FFF"/>
+                <path d="M14 9.5l.3.8h.8l-.7.5.3.8-.7-.6-.7.6.3-.8-.7-.5h.8z" fill="#E20E17"/>
               </svg>
               <span className="text-sm font-brand text-foreground/60 font-bold">+216</span>
             </div>
@@ -182,30 +188,19 @@ export default function LoginPage() {
       </div>
 
       <style jsx global>{`
-        @keyframes shimmer {
-          0% { background-position: -200% center; }
-          100% { background-position: 200% center; }
-        }
-        .shimmer-text {
-          background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--primary)));
-          background-size: 200% auto;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          animation: shimmer 3s linear infinite;
-        }
         @keyframes book-left {
           0% { transform: rotateY(0deg); opacity: 1; }
-          100% { transform: rotateY(-110deg); opacity: 0.5; }
+          100% { transform: rotateY(-120deg); opacity: 0; }
         }
         @keyframes book-right {
           0% { transform: rotateY(0deg); opacity: 1; }
-          100% { transform: rotateY(110deg); opacity: 0.5; }
+          100% { transform: rotateY(120deg); opacity: 0; }
         }
         .animate-book-left {
-          animation: book-left 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+          animation: book-left 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
         }
         .animate-book-right {
-          animation: book-right 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+          animation: book-right 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
         }
         .perspective-1500 {
           perspective: 1500px;
