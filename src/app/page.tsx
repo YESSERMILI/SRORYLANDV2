@@ -20,7 +20,7 @@ export default function LandingPage() {
         
         {/* BRAND TEXT */}
         <div className="space-y-4 w-full px-2">
-          <h1 className="text-5xl md:text-7xl font-brand tracking-tighter leading-none uppercase italic break-words text-foreground">
+          <h1 className="text-6xl md:text-8xl font-brand tracking-tighter leading-none uppercase italic break-words text-foreground">
             STORY<span className="text-primary">LAND</span>
           </h1>
           
