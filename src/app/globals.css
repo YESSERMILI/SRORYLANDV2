@@ -23,7 +23,7 @@
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
     --ring: 221.2 83.2% 53.3%;
-    --radius: 1.5rem;
+    --radius: 2rem;
   }
 }
 
@@ -39,13 +39,9 @@
 }
 
 .magic-card {
-  @apply bg-white rounded-[2rem] shadow-xl border border-white/50 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
-}
-
-.text-story {
-  @apply font-bold tracking-tight text-slate-800;
+  @apply bg-white rounded-[2.5rem] shadow-xl border border-white/50 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
 }
 
 .btn-magical {
-  @apply px-8 py-4 rounded-full font-bold text-lg shadow-lg transition-all active:scale-95;
+  @apply px-10 py-5 rounded-full font-black text-lg shadow-lg transition-all active:scale-95;
 }
