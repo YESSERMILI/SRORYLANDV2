@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { ChevronRight, Lock, ShieldCheck, HelpCircle, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -114,10 +115,10 @@ export default function LoginPage() {
         </div>
         
         <div className="flex items-center gap-8 w-full justify-center">
-          <button type="button" className="text-[8px] font-brand font-bold text-foreground/20 uppercase tracking-[0.3em] italic hover:text-foreground/40 flex items-center gap-1">
+          <Link href="/regulations" className="text-[8px] font-brand font-bold text-foreground/20 uppercase tracking-[0.3em] italic hover:text-foreground/40 flex items-center gap-1">
             <FileText className="w-2.5 h-2.5" />
             Regulations
-          </button>
+          </Link>
           <span className="w-1 h-1 bg-foreground/10 rounded-full" />
           <button type="button" className="text-[8px] font-brand font-bold text-foreground/20 uppercase tracking-[0.3em] italic hover:text-foreground/40">
             Privacy
