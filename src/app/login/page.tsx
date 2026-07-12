@@ -26,15 +26,17 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (status === "welcoming") {
+      // Increased delay to make the "Welcome Back" text feel like it's charging longer
       const timer = setTimeout(() => {
         setStatus("opening");
-      }, 1200);
+      }, 2000); 
       return () => clearTimeout(timer);
     }
     if (status === "opening") {
+      // Matches the 1.5s animation duration in CSS
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 1500);
+      }, 1500); 
       return () => clearTimeout(timer);
     }
   }, [status, router]);
