@@ -10,7 +10,7 @@ export default function RegulationsPage() {
   const sections = [
     {
       title: "Our Mission",
-      content: "StoryLand is a safe place for Tunisian children to discover magic through stories. We promise to keep this library clean, happy, and full of wonder.",
+      content: "StoryLand is a safe place for every child to discover magic through stories. We promise to keep this library clean, happy, and full of wonder for everyone.",
       icon: <BookOpen className="w-5 h-5" />
     },
     {
@@ -71,7 +71,7 @@ export default function RegulationsPage() {
             Last Updated: March 2024
           </p>
           <p className="text-[10px] font-brand font-bold text-foreground/20 uppercase tracking-widest italic">
-            © StoryLand Tunisia
+            © StoryLand Project
           </p>
         </div>
       </div>

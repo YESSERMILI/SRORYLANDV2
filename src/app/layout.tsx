@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'STORYLAND | Tunisian Library of Wonders',
-  description: 'Magical stories for Tunisian kids and teenagers.',
+  title: 'STORYLAND | Library of Wonders',
+  description: 'Magical stories for curious kids and teenagers.',
 };
 
 export default function RootLayout({

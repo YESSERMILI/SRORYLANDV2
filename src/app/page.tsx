@@ -90,12 +90,12 @@ export default function LandingPage() {
           
           <div className="flex items-center justify-center gap-3 text-secondary font-brand uppercase tracking-[0.2em] text-[10px] italic">
             <span className="w-8 h-0.5 bg-secondary/20 rounded-full" />
-            Tunisian Tales
+            Library of Wonders
             <span className="w-8 h-0.5 bg-secondary/20 rounded-full" />
           </div>
 
           <p className="text-lg text-foreground/60 font-medium font-body leading-tight px-4">
-            Magic stories for <span className="text-primary font-bold italic underline decoration-primary/20">Tunisian kids</span>.
+            Magic stories for <span className="text-primary font-bold italic underline decoration-primary/20">curious kids</span>.
           </p>
         </div>
 
@@ -142,7 +142,7 @@ export default function LandingPage() {
       <footer className="w-full flex flex-col items-center gap-3 mb-6">
         <div className="flex items-center gap-2 text-foreground/20 font-brand uppercase text-[8px] tracking-[0.4em] italic">
           <BookOpen className="w-3 h-3" />
-          Tunisia Wonders
+          A World of Stories
         </div>
         <p className="text-foreground/10 font-brand uppercase text-[7px] tracking-[0.5em]">
           © 2024 StoryLand Project
