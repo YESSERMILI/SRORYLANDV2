@@ -10,7 +10,10 @@ import {
   Compass,
   Star,
   Clock,
-  Sparkles
+  Sparkles,
+  Map,
+  Zap,
+  Coffee
 } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -26,30 +29,36 @@ export default function HomePage() {
   const magicCatImage = PlaceHolderImages.find(img => img.id === "cat-magic");
   const animalCatImage = PlaceHolderImages.find(img => img.id === "cat-animals");
 
-  const teenShelfStories = [
-    { id: 1, title: "Atlas Giants", author: "Historical Mystery", img: PlaceHolderImages.find(i => i.id === "story-atlas"), tag: "Trending" },
-    { id: 2, title: "City of Silence", author: "Sci-Fi Teen", img: PlaceHolderImages.find(i => i.id === "story-city"), tag: "New" },
+  const teenShelf = [
+    { id: 1, title: "Atlas Giants", author: "Mystery", img: PlaceHolderImages.find(i => i.id === "story-atlas"), tag: "Trending" },
+    { id: 2, title: "City of Silence", author: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "story-city"), tag: "New" },
     { id: 3, title: "Hidden Oasis", author: "Adventure", img: PlaceHolderImages.find(i => i.id === "story-oasis"), tag: "Classic" },
   ];
 
+  const adventureShelf = [
+    { id: 4, title: "Emerald Path", author: "Nature", img: PlaceHolderImages.find(i => i.id === "story-forest"), tag: "Popular" },
+    { id: 5, title: "Sky Citadel", author: "Fantasy", img: PlaceHolderImages.find(i => i.id === "story-castle"), tag: "Top Pick" },
+    { id: 6, title: "Silver Jasmine", author: "Royal", img: heroImage, tag: "Editor's Choice" },
+  ];
+
   const MOODS = [
-    { name: "Feeling Brave?", color: "bg-primary/10 text-primary" },
-    { name: "Need a Laugh?", color: "bg-secondary/10 text-secondary" },
-    { name: "Magical Mood", color: "bg-accent/10 text-accent-foreground" },
-    { name: "Quick Read", color: "bg-foreground/5 text-foreground/60" },
+    { name: "Feeling Brave?", icon: Zap, color: "bg-primary/10 text-primary" },
+    { name: "Need a Laugh?", icon: Coffee, color: "bg-secondary/10 text-secondary" },
+    { name: "Magical Mood", icon: Sparkles, color: "bg-accent/10 text-accent-foreground" },
+    { name: "Quiet Time", icon: Clock, color: "bg-foreground/5 text-foreground/60" },
   ];
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center select-none animate-in fade-in duration-700 overflow-hidden">
       
-      {/* MINIMALIST HEADER */}
+      {/* HEADER: Elegant & Tactical */}
       <header className="w-full max-w-4xl px-6 pt-12 pb-6 flex items-center justify-between">
         <div className="flex flex-col">
           <h1 className="text-3xl font-brand italic text-foreground tracking-tighter leading-none mb-1">
-            Library of Wonders
+            StoryLand
           </h1>
           <p className="text-[10px] font-brand font-bold text-primary uppercase tracking-[0.2em] italic">
-            Welcome back, {data.username}
+            Library of Wonders
           </p>
         </div>
         <div className="w-12 h-12 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center text-primary shadow-sm">
@@ -57,7 +66,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* SEARCH EXPERIENCE */}
+      {/* SEARCH BAR */}
       <div className="w-full max-w-4xl px-6 mb-10 relative group">
         <div className="absolute left-10 top-1/2 -translate-y-1/2 text-primary/30">
           <Search className="w-5 h-5" />
@@ -71,7 +80,7 @@ export default function HomePage() {
 
       <main className="w-full max-w-4xl flex-1 overflow-y-auto no-scrollbar pb-32">
         
-        {/* EDITORIAL HERO */}
+        {/* HERO SECTION: TODAY'S PICK */}
         <section className="px-6 mb-14">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic flex items-center gap-2">
@@ -90,13 +99,13 @@ export default function HomePage() {
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute inset-0 p-10 flex flex-col justify-end">
-              <span className="px-3 py-1 bg-primary text-white rounded-lg text-[9px] font-brand font-bold uppercase tracking-widest w-fit mb-4 italic shadow-lg">Featured Story</span>
+              <span className="px-3 py-1 bg-primary text-white rounded-lg text-[9px] font-brand font-bold uppercase tracking-widest w-fit mb-4 italic shadow-lg">Featured Today</span>
               <h3 className="text-4xl md:text-5xl font-brand italic text-white tracking-tighter leading-none mb-2">The Jasmine Queen</h3>
               <p className="text-white/70 text-sm font-medium line-clamp-2 max-w-md leading-relaxed">A royal secret hidden deep within the silver jasmine fields of the forgotten kingdom.</p>
               
               <div className="flex items-center gap-4 mt-6">
                 <button className="h-12 px-8 bg-white text-primary rounded-xl font-brand text-sm flex items-center gap-2 active:scale-95 transition-all shadow-xl font-bold italic">
-                  Start Reading <ChevronRight className="w-4 h-4" />
+                  Read Now <ChevronRight className="w-4 h-4" />
                 </button>
                 <button className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all">
                   <Bookmark className="w-5 h-5" />
@@ -106,33 +115,34 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* MOOD DISCOVERY */}
+        {/* MOOD SELECTION */}
         <section className="px-6 mb-14">
           <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic mb-6">Explore by Mood</h2>
-          <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-6 px-6">
+          <div className="flex gap-4 overflow-x-auto no-scrollbar -mx-6 px-6">
             {MOODS.map((mood, i) => (
               <button key={i} className={cn(
-                "h-12 px-6 rounded-full font-brand text-sm whitespace-nowrap transition-all active:scale-95 border border-transparent hover:border-primary/10 shadow-sm",
+                "h-14 px-6 rounded-2xl font-brand text-sm whitespace-nowrap transition-all active:scale-95 border border-transparent hover:border-primary/10 shadow-sm flex items-center gap-3",
                 mood.color
               )}>
+                <mood.icon className="w-4 h-4" />
                 {mood.name}
               </button>
             ))}
           </div>
         </section>
 
-        {/* TEEN SHELF - EDITORIAL STYLE */}
+        {/* TEEN SHELF */}
         <section className="px-6 mb-14">
           <div className="flex items-center justify-between mb-8">
             <div className="space-y-1">
               <h2 className="text-2xl font-brand italic text-foreground tracking-tighter leading-none">Teen Originals</h2>
               <p className="text-[9px] font-brand font-bold text-foreground/30 uppercase tracking-[0.2em] italic">Curated for older readers</p>
             </div>
-            <button className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">Browse All</button>
+            <button className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">View All</button>
           </div>
           
           <div className="flex gap-8 overflow-x-auto no-scrollbar pb-6 -mx-6 px-6 snap-x">
-            {teenShelfStories.map((story) => (
+            {teenShelf.map((story) => (
               <div key={story.id} className="min-w-[200px] group cursor-pointer snap-start">
                 <div className="aspect-[2/3] rounded-[2.2rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-5 transition-all group-hover:-translate-y-2 group-hover:shadow-2xl shadow-lg">
                   {story.img && (
@@ -149,7 +159,6 @@ export default function HomePage() {
                       {story.tag}
                     </span>
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
                 <div className="px-1">
                   <h4 className="font-brand italic text-foreground tracking-tight leading-none text-xl mb-1.5">{story.title}</h4>
@@ -163,31 +172,75 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* CATEGORIES GRID */}
+        {/* ADVENTURE & ACTION SHELF */}
+        <section className="px-6 mb-14">
+          <div className="flex items-center justify-between mb-8">
+            <div className="space-y-1">
+              <h2 className="text-2xl font-brand italic text-foreground tracking-tighter leading-none">Adventure & Action</h2>
+              <p className="text-[9px] font-brand font-bold text-foreground/30 uppercase tracking-[0.2em] italic">Thrillers and epic journeys</p>
+            </div>
+            <button className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">View All</button>
+          </div>
+          
+          <div className="flex gap-8 overflow-x-auto no-scrollbar pb-6 -mx-6 px-6 snap-x">
+            {adventureShelf.map((story) => (
+              <div key={story.id} className="min-w-[200px] group cursor-pointer snap-start">
+                <div className="aspect-[2/3] rounded-[2.2rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-5 transition-all group-hover:-translate-y-2 group-hover:shadow-2xl shadow-lg">
+                  {story.img && (
+                    <Image 
+                      src={story.img.imageUrl} 
+                      alt={story.title} 
+                      fill 
+                      className="object-cover" 
+                      data-ai-hint={story.img.imageHint}
+                    />
+                  )}
+                  <div className="absolute top-4 left-4">
+                    <span className="px-2 py-1 bg-white/90 backdrop-blur-md rounded-md text-[8px] font-brand font-bold uppercase text-primary italic shadow-sm">
+                      {story.tag}
+                    </span>
+                  </div>
+                </div>
+                <div className="px-1">
+                  <h4 className="font-brand italic text-foreground tracking-tight leading-none text-xl mb-1.5">{story.title}</h4>
+                  <div className="flex items-center gap-2">
+                    <Map className="w-3 h-3 text-foreground/20" />
+                    <p className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-widest italic">{story.author}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* GENRES GRID */}
         <section className="px-6 mb-14">
           <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic mb-6">Discover Genres</h2>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { name: "Mystery", img: mysteryCatImage },
-              { name: "Magic", img: magicCatImage },
-              { name: "Animals", img: animalCatImage },
-              { name: "Sci-Fi", img: teenCatImage },
+              { name: "Mystery", img: mysteryCatImage, icon: Search },
+              { name: "Magic", img: magicCatImage, icon: Sparkles },
+              { name: "Animals", img: animalCatImage, icon: Compass },
+              { name: "Sci-Fi", img: teenCatImage, icon: Map },
             ].map((cat, i) => (
-              <button key={i} className="h-28 rounded-3xl bg-white border border-primary/5 flex items-center p-5 gap-4 hover:border-primary/20 transition-all group relative overflow-hidden shadow-sm">
-                <div className="w-16 h-16 rounded-2xl relative overflow-hidden shrink-0 border border-primary/5 shadow-inner">
-                  {cat.img && (
-                    <Image 
-                      src={cat.img.imageUrl} 
-                      alt={cat.name} 
-                      fill 
-                      className="object-cover group-hover:scale-110 transition-transform duration-500" 
-                      data-ai-hint={cat.img.imageHint}
-                    />
-                  )}
+              <button key={i} className="h-32 rounded-3xl bg-white border border-primary/5 flex flex-col p-5 justify-between hover:border-primary/20 transition-all group relative overflow-hidden shadow-sm">
+                <div className="flex justify-between items-start w-full relative z-10">
+                   <div className="w-12 h-12 rounded-2xl relative overflow-hidden border border-primary/5 shadow-inner">
+                    {cat.img && (
+                      <Image 
+                        src={cat.img.imageUrl} 
+                        alt={cat.name} 
+                        fill 
+                        className="object-cover group-hover:scale-110 transition-transform duration-500" 
+                        data-ai-hint={cat.img.imageHint}
+                      />
+                    )}
+                  </div>
+                  <cat.icon className="w-4 h-4 text-primary/40 group-hover:text-primary transition-colors" />
                 </div>
-                <span className="text-base font-brand font-bold text-foreground group-hover:text-primary transition-colors text-left italic tracking-tight">{cat.name}</span>
-                <div className="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                   <Compass className="w-20 h-20 rotate-12" />
+                <span className="text-xl font-brand italic text-foreground group-hover:text-primary transition-colors text-left tracking-tight z-10">{cat.name}</span>
+                <div className="absolute -right-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+                   <cat.icon className="w-24 h-24 rotate-12" />
                 </div>
               </button>
             ))}
@@ -196,7 +249,7 @@ export default function HomePage() {
 
       </main>
 
-      {/* TACTICAL FLOATING DOCK */}
+      {/* TACTICAL NAVIGATION DOCK */}
       <nav className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-2xl border border-primary/10 h-20 px-10 rounded-[2.5rem] flex items-center gap-14 z-50 shadow-[0_20px_50px_rgba(0,0,0,0.15)]">
          <button className="text-primary transition-all active:scale-90 relative">
            <BookOpen className="w-6 h-6" />

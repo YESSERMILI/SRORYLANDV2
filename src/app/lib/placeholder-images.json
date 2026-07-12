@@ -48,6 +48,18 @@
       "description": "Hidden desert oasis",
       "imageUrl": "https://picsum.photos/seed/desert-oasis/400/600",
       "imageHint": "desert oasis"
+    },
+    {
+      "id": "story-forest",
+      "description": "Enchanted forest",
+      "imageUrl": "https://picsum.photos/seed/enchanted-forest/400/600",
+      "imageHint": "enchanted forest"
+    },
+    {
+      "id": "story-castle",
+      "description": "Floating castle",
+      "imageUrl": "https://picsum.photos/seed/floating-castle/400/600",
+      "imageHint": "floating castle"
     }
   ]
 }
