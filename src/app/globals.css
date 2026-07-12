@@ -10,7 +10,7 @@
     --card-foreground: 340 60% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 340 60% 15%;
-    --primary: 340 60% 35%; /* Royal Berry */
+    --primary: 340 60% 35%; /* Royal Berry Red */
     --primary-foreground: 40 30% 98%;
     --secondary: 35 80% 50%; /* Saffron Gold */
     --secondary-foreground: 340 60% 15%;
@@ -23,7 +23,7 @@
     --border: 340 10% 90%;
     --input: 340 10% 90%;
     --ring: 340 60% 35%;
-    --radius: 1.5rem;
+    --radius: 1rem;
   }
 }
 
@@ -50,5 +50,5 @@
 }
 
 .magic-btn {
-  @apply px-8 py-4 rounded-full font-brand text-lg transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white border-none;
+  @apply px-8 py-5 rounded-2xl font-brand text-lg transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white border-none shadow-none;
 }
