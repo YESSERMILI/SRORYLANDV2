@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -33,10 +32,9 @@ export default function LandingPage() {
     if (!isDragging) return;
     setIsDragging(false);
     
-    // If slid past 60%, trigger navigation
+    // Snappy trigger: If slid past 60%, navigate immediately
     if (pixels > maxPath * 0.6) {
       setPixels(maxPath);
-      // Immediate navigation
       router.push("/login");
     } else {
       setPixels(0);
@@ -47,7 +45,7 @@ export default function LandingPage() {
     if (!isDragging || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const minX = rect.left + 8;
-    const currentX = clientX - minX - 32; // Center the touch point on the handle
+    const currentX = clientX - minX - 32; // Center handle on pointer
     const clampedX = Math.max(0, Math.min(currentX, maxPath));
     setPixels(clampedX);
   };
@@ -77,17 +75,16 @@ export default function LandingPage() {
   return (
     <div className="h-[100dvh] w-full flex flex-col items-center justify-between p-8 text-center bg-background overflow-hidden select-none">
       
-      {/* Top spacing */}
       <div className="h-4" />
 
-      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-12">
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-16">
         
         <div className="w-24 h-24 bg-primary/5 rounded-[2.5rem] flex items-center justify-center border-2 border-primary/10">
           <Sparkles className="w-12 h-12 text-primary" />
         </div>
         
-        <div className="space-y-4 w-full">
-          <h1 className="text-5xl font-brand tracking-tighter leading-none uppercase italic whitespace-nowrap text-foreground">
+        <div className="space-y-6 w-full">
+          <h1 className="text-5xl md:text-6xl font-brand tracking-tighter leading-none uppercase italic whitespace-nowrap text-foreground">
             STORYLAND
           </h1>
           
@@ -98,7 +95,7 @@ export default function LandingPage() {
           </div>
 
           <p className="text-lg text-foreground/60 font-medium font-body leading-tight px-4">
-            Magic stories for <span className="text-primary font-bold">Tunisian kids</span>.
+            Magic stories for <span className="text-primary font-bold italic underline decoration-primary/20">Tunisian kids</span>.
           </p>
         </div>
 
@@ -109,9 +106,9 @@ export default function LandingPage() {
           >
             <div 
               className="absolute inset-0 flex items-center justify-center pointer-events-none select-none transition-opacity duration-200"
-              style={{ opacity: Math.max(0, 1 - (pixels / (maxPath / 2))) }}
+              style={{ opacity: Math.max(0, 1 - (pixels / (maxPath / 0.5))) }}
             >
-              <span className="text-primary font-brand uppercase text-xs tracking-[0.2em]">
+              <span className="text-primary font-brand uppercase text-xs tracking-[0.2em] italic">
                 Begin Adventure
               </span>
             </div>
@@ -120,7 +117,7 @@ export default function LandingPage() {
               onMouseDown={handleStart}
               onTouchStart={handleStart}
               className={cn(
-                "h-16 w-16 bg-primary rounded-[1.5rem] flex items-center justify-center cursor-pointer z-10 touch-none",
+                "h-16 w-16 bg-primary rounded-[1.5rem] flex items-center justify-center cursor-pointer z-10 touch-none shadow-none",
                 !isDragging && "transition-transform duration-200 ease-out"
               )}
               style={{ transform: `translateX(${pixels}px)` }}
@@ -142,12 +139,12 @@ export default function LandingPage() {
         </div>
       </div>
 
-      <footer className="w-full flex flex-col items-center gap-2 mb-4">
-        <div className="flex items-center gap-2 text-foreground/30 font-brand uppercase text-[8px] tracking-[0.3em] italic">
+      <footer className="w-full flex flex-col items-center gap-3 mb-6">
+        <div className="flex items-center gap-2 text-foreground/20 font-brand uppercase text-[8px] tracking-[0.4em] italic">
           <BookOpen className="w-3 h-3" />
-          Discover Tunisia
+          Tunisia Wonders
         </div>
-        <p className="text-foreground/10 font-brand uppercase text-[7px] tracking-[0.4em]">
+        <p className="text-foreground/10 font-brand uppercase text-[7px] tracking-[0.5em]">
           © 2024 StoryLand Project
         </p>
       </footer>
