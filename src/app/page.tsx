@@ -11,16 +11,16 @@ export default function LandingPage() {
       <div className="h-12 w-full" />
 
       {/* HERO SECTION */}
-      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-8">
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-md mx-auto space-y-8">
         
         {/* LOGO ICON - FLAT, NO SHADOW, NO ANIMATION */}
         <div className="w-20 h-20 bg-primary/10 rounded-[2rem] flex items-center justify-center border-2 border-primary/20 mb-4">
           <Sparkles className="w-10 h-10 text-primary" />
         </div>
         
-        {/* BRAND TEXT */}
+        {/* BRAND TEXT - FORCED SINGLE LINE */}
         <div className="space-y-4 w-full px-2">
-          <h1 className="text-6xl md:text-8xl font-brand tracking-tighter leading-none uppercase italic break-words text-foreground">
+          <h1 className="text-5xl sm:text-7xl md:text-8xl font-brand tracking-tighter leading-none uppercase italic whitespace-nowrap text-foreground">
             STORY<span className="text-primary">LAND</span>
           </h1>
           
