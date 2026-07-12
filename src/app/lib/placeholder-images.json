@@ -1,41 +1,22 @@
-
 {
   "placeholderImages": [
     {
-      "id": "avatar-1",
-      "description": "Neon warrior avatar",
-      "imageUrl": "https://picsum.photos/seed/12/200/200",
-      "imageHint": "gaming avatar"
+      "id": "hero-magic",
+      "description": "Magical floating book",
+      "imageUrl": "https://picsum.photos/seed/magicbook/1200/800",
+      "imageHint": "magical book"
     },
     {
-      "id": "avatar-2",
-      "description": "Cyberpunk hacker avatar",
-      "imageUrl": "https://picsum.photos/seed/15/200/200",
-      "imageHint": "cyberpunk character"
+      "id": "story-jasmine",
+      "description": "Golden Jasmine illustration",
+      "imageUrl": "https://picsum.photos/seed/jasmine/600/400",
+      "imageHint": "tunisian jasmine"
     },
     {
-      "id": "avatar-3",
-      "description": "Retro arcade hero avatar",
-      "imageUrl": "https://picsum.photos/seed/22/200/200",
-      "imageHint": "pixel art hero"
-    },
-    {
-      "id": "event-banner-1",
-      "description": "Ramadan Tournament Banner",
-      "imageUrl": "https://picsum.photos/seed/99/600/300",
-      "imageHint": "futuristic festival"
-    },
-    {
-      "id": "reward-phone",
-      "description": "Smartphone prize",
-      "imageUrl": "https://picsum.photos/seed/101/400/400",
-      "imageHint": "modern smartphone"
-    },
-    {
-      "id": "reward-headphones",
-      "description": "Gaming headphones prize",
-      "imageUrl": "https://picsum.photos/seed/102/400/400",
-      "imageHint": "gaming headphones"
+      "id": "story-atlas",
+      "description": "Atlas mountains illustration",
+      "imageUrl": "https://picsum.photos/seed/mountain/600/400",
+      "imageHint": "atlas mountains"
     }
   ]
 }
