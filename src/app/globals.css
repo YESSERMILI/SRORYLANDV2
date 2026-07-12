@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --background: 210 100% 98%; /* Soft Mediterranean Sky */
+    --background: 0 0% 100%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 199 89% 48%; /* Azure Blue */
+    --primary: 199 89% 48%; /* Azure Blue - Mediterranean */
     --primary-foreground: 210 40% 98%;
-    --secondary: 41 96% 55%; /* Tunisian Gold */
+    --secondary: 38 92% 50%; /* Saffron Gold - Sahara */
     --secondary-foreground: 222 47% 11%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
@@ -30,10 +30,10 @@
 @layer base {
   * { @apply border-border; }
   body { 
-    @apply bg-background text-foreground antialiased; 
+    @apply bg-background text-foreground antialiased selection:bg-primary/20; 
     background-image: 
       radial-gradient(at 0% 0%, hsla(199, 89%, 90%, 0.4) 0, transparent 50%), 
-      radial-gradient(at 100% 100%, hsla(41, 96%, 90%, 0.4) 0, transparent 50%);
+      radial-gradient(at 100% 100%, hsla(38, 92%, 90%, 0.4) 0, transparent 50%);
     background-attachment: fixed;
   }
 }
@@ -44,4 +44,8 @@
 
 .btn-magical {
   @apply px-10 py-5 rounded-full font-black text-lg shadow-lg transition-all active:scale-95 flex items-center justify-center gap-3;
+}
+
+.text-storybook {
+  @apply font-headline tracking-tighter leading-none;
 }
