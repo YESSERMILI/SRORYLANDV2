@@ -13,12 +13,9 @@ export default function LandingPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [maxPath, setMaxPath] = useState(0);
 
-  // Initialize the max scrollable distance
   useEffect(() => {
     if (containerRef.current) {
       const rect = containerRef.current.getBoundingClientRect();
-      // Container has p-2 (8px), handle is w-16 (64px).
-      // Max travel = total width - handle width - total padding (16px)
       setMaxPath(rect.width - 64 - 16);
     }
   }, []);
@@ -27,12 +24,10 @@ export default function LandingPage() {
   
   const handleEnd = () => {
     setIsDragging(false);
-    // Lower threshold (40% for faster trigger)
-    const threshold = maxPath * 0.4;
+    const threshold = maxPath * 0.6;
     if (pixels > threshold) {
       setPixels(maxPath);
-      // Fast navigation
-      setTimeout(() => router.push("/library"), 100);
+      setTimeout(() => router.push("/login"), 100);
     } else {
       setPixels(0);
     }
@@ -41,8 +36,8 @@ export default function LandingPage() {
   const handleMove = (clientX: number) => {
     if (!isDragging || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const minX = rect.left + 8; // rect left + padding
-    const currentX = clientX - minX - 32; // -32 to center the handle on touch
+    const minX = rect.left + 8;
+    const currentX = clientX - minX - 32;
     const clampedX = Math.max(0, Math.min(currentX, maxPath));
     setPixels(clampedX);
   };
@@ -69,20 +64,16 @@ export default function LandingPage() {
   return (
     <div className="min-h-[100dvh] w-full flex flex-col items-center justify-between p-6 text-center bg-background relative overflow-hidden">
       
-      {/* Top Spacer for mobile layout balance */}
       <div className="h-12 w-full" />
 
-      {/* HERO SECTION */}
       <div className="flex-1 flex flex-col items-center justify-center w-full max-w-md mx-auto space-y-12">
         
-        {/* LOGO ICON - Flat, no animation */}
         <div className="w-24 h-24 bg-primary/5 rounded-[2.5rem] flex items-center justify-center border-2 border-primary/10">
           <Sparkles className="w-12 h-12 text-primary" />
         </div>
         
-        {/* BRAND TEXT - Quicksand, centered, one line */}
         <div className="space-y-6 w-full px-2">
-          <h1 className="text-4xl sm:text-5xl font-brand tracking-tight leading-none uppercase italic whitespace-nowrap text-foreground">
+          <h1 className="text-5xl font-brand tracking-tighter leading-none uppercase italic whitespace-nowrap text-foreground">
             STORY<span className="text-primary">LAND</span>
           </h1>
           
@@ -97,23 +88,20 @@ export default function LandingPage() {
           </p>
         </div>
 
-        {/* SLIDE TO START ACTION */}
         <div className="w-full pt-8 px-4">
           <div 
             ref={containerRef}
             className="h-20 w-full bg-primary/5 rounded-[2rem] relative flex items-center p-2 border-2 border-primary/10 overflow-hidden"
           >
-            {/* Background Text - centered in the track */}
             <div 
               className="absolute inset-0 flex items-center justify-center pointer-events-none select-none transition-opacity duration-200"
               style={{ opacity: Math.max(0, 1 - (pixels / (maxPath / 2))) }}
             >
               <span className="text-primary font-brand uppercase text-xs tracking-[0.2em]">
-                Slide to Adventure
+                Begin Your Adventure
               </span>
             </div>
 
-            {/* The Slide Handle */}
             <div 
               onMouseDown={handleStart}
               onTouchStart={handleStart}
@@ -129,7 +117,6 @@ export default function LandingPage() {
               )} />
             </div>
 
-            {/* Visual Fill Color behind the handle */}
             <div 
               className={cn(
                 "absolute left-0 top-0 bottom-0 bg-primary/10",
@@ -141,7 +128,6 @@ export default function LandingPage() {
         </div>
       </div>
 
-      {/* FOOTER */}
       <footer className="w-full py-6 flex flex-col items-center gap-2">
         <div className="flex items-center gap-2 text-foreground/30 font-brand uppercase text-[8px] tracking-[0.3em]">
           <BookOpen className="w-3 h-3" />
