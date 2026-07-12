@@ -16,6 +16,7 @@ export default function LandingPage() {
   useEffect(() => {
     if (containerRef.current) {
       const rect = containerRef.current.getBoundingClientRect();
+      // Handle width is 64px, padding total is 16px (8px each side)
       setMaxPath(rect.width - 64 - 16);
     }
   }, []);
@@ -24,10 +25,11 @@ export default function LandingPage() {
   
   const handleEnd = () => {
     setIsDragging(false);
-    const threshold = maxPath * 0.6;
+    const threshold = maxPath * 0.5; // Trigger navigation earlier for speed
     if (pixels > threshold) {
       setPixels(maxPath);
-      setTimeout(() => router.push("/login"), 100);
+      // Immediate navigation for snappier feel
+      router.push("/login");
     } else {
       setPixels(0);
     }
@@ -37,7 +39,7 @@ export default function LandingPage() {
     if (!isDragging || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const minX = rect.left + 8;
-    const currentX = clientX - minX - 32;
+    const currentX = clientX - minX - 32; // Center the touch point on the handle
     const clampedX = Math.max(0, Math.min(currentX, maxPath));
     setPixels(clampedX);
   };
@@ -50,7 +52,7 @@ export default function LandingPage() {
     if (isDragging) {
       window.addEventListener("mousemove", onMove);
       window.addEventListener("mouseup", onEnd);
-      window.addEventListener("touchmove", onTouchMove);
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
       window.addEventListener("touchend", onEnd);
     }
     return () => {
@@ -59,10 +61,10 @@ export default function LandingPage() {
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onEnd);
     };
-  }, [isDragging, maxPath]);
+  }, [isDragging, maxPath, pixels]);
 
   return (
-    <div className="min-h-[100dvh] w-full flex flex-col items-center justify-between p-6 text-center bg-background relative overflow-hidden">
+    <div className="h-[100dvh] w-full flex flex-col items-center justify-between p-6 text-center bg-background overflow-hidden select-none">
       
       <div className="h-12 w-full" />
 
@@ -84,7 +86,7 @@ export default function LandingPage() {
           </div>
 
           <p className="text-lg text-foreground/60 font-medium font-body leading-tight px-4">
-            Step into a world where every book is a portal to <span className="text-primary font-bold">Tunisian magic</span>.
+            Magic stories for <span className="text-primary font-bold">Tunisian children</span>.
           </p>
         </div>
 
@@ -98,7 +100,7 @@ export default function LandingPage() {
               style={{ opacity: Math.max(0, 1 - (pixels / (maxPath / 2))) }}
             >
               <span className="text-primary font-brand uppercase text-xs tracking-[0.2em]">
-                Begin Your Adventure
+                Slide to Begin
               </span>
             </div>
 
@@ -106,7 +108,7 @@ export default function LandingPage() {
               onMouseDown={handleStart}
               onTouchStart={handleStart}
               className={cn(
-                "h-16 w-16 bg-primary rounded-[1.5rem] flex items-center justify-center cursor-pointer z-10",
+                "h-16 w-16 bg-primary rounded-[1.5rem] flex items-center justify-center cursor-pointer z-10 touch-none",
                 !isDragging && "transition-transform duration-200 ease-out"
               )}
               style={{ transform: `translateX(${pixels}px)` }}
@@ -131,10 +133,10 @@ export default function LandingPage() {
       <footer className="w-full py-6 flex flex-col items-center gap-2">
         <div className="flex items-center gap-2 text-foreground/30 font-brand uppercase text-[8px] tracking-[0.3em]">
           <BookOpen className="w-3 h-3" />
-          EXPLORING SECTOR_TUNISIA
+          Discover Tunisia
         </div>
         <p className="text-foreground/20 font-brand uppercase text-[7px] tracking-[0.4em]">
-          © 2024 STORYLAND PROJECT • BEYOND THE SANDS
+          © 2024 StoryLand Project
         </p>
       </footer>
 

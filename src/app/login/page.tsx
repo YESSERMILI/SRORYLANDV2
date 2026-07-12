@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { Input } from "@/components/ui/input";
-import { ChevronRight, ShieldCheck, Lock, Phone } from "lucide-react";
+import { ChevronRight, Lock, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function LoginPage() {
@@ -20,41 +20,37 @@ export default function LoginPage() {
       setIsSubmitting(true);
       setTimeout(() => {
         router.push("/home");
-      }, 1200);
+      }, 1000);
     }
   };
 
   return (
-    <SceneContainer className="flex items-center justify-center p-6 bg-background">
+    <div className="h-[100dvh] w-full flex flex-col items-center justify-center p-6 bg-background overflow-hidden select-none">
       <div className="w-full max-w-sm flex flex-col items-center gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
         
-        {/* Creative Header */}
         <div className="text-center space-y-4">
-          <div className="w-20 h-20 rounded-[2rem] bg-primary/5 border-2 border-primary/20 flex items-center justify-center mx-auto text-primary relative">
-            <ShieldCheck className="w-10 h-10" />
+          <div className="w-20 h-20 rounded-[2rem] bg-primary/5 border-2 border-primary/10 flex items-center justify-center mx-auto text-primary relative">
+            <Lock className="w-10 h-10" />
           </div>
           
           <div className="space-y-1">
             <h1 className="text-4xl font-brand uppercase italic text-foreground tracking-tighter leading-tight">
-              GATEWAY <br/><span className="text-primary">PROTOCOL</span>
+              WELCOME <br/><span className="text-primary">BACK</span>
             </h1>
             <p className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic">
-              Tunisia_Sector_Library
+              StoryLand Library
             </p>
           </div>
         </div>
 
-        {/* Tactical Login Form */}
-        <form onSubmit={handleLogin} className="w-full space-y-4">
+        <form onSubmit={handleLogin} className="w-full space-y-6">
           
-          {/* Phone Input Group */}
           <div className="space-y-2">
             <label className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest pl-2 italic">
-              Mobile_Identity
+              Phone Number
             </label>
             <div className="relative">
               <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-2 pr-3 border-r border-primary/20">
-                {/* Correct Tunisian Flag */}
                 <svg width="24" height="16" viewBox="0 0 30 20" className="rounded-sm">
                   <rect width="30" height="20" fill="#E20E17"/>
                   <circle cx="15" cy="10" r="6" fill="#FFF"/>
@@ -74,10 +70,9 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {/* Password Input Group */}
           <div className="space-y-2">
             <label className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest pl-2 italic">
-              Access_Key
+              Password
             </label>
             <div className="relative">
               <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/30">
@@ -94,14 +89,13 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {/* Action Button */}
           <div className="pt-4">
             <button 
               type="submit"
               disabled={phoneNumber.length < 8 || !password || isSubmitting}
               className="w-full h-16 bg-primary text-white rounded-xl font-brand uppercase italic tracking-[0.2em] text-sm flex items-center justify-between px-8 active:scale-95 transition-all disabled:opacity-20 group"
             >
-              <span>{isSubmitting ? "INITIATING..." : "VERIFY_IDENTITY"}</span>
+              <span>{isSubmitting ? "Loading..." : "Login"}</span>
               <ChevronRight className={cn("w-6 h-6 transition-transform", !isSubmitting && "group-hover:translate-x-1")} />
             </button>
           </div>
@@ -110,10 +104,10 @@ export default function LoginPage() {
         <footer className="text-center">
           <div className="inline-flex items-center gap-2 text-[8px] font-brand uppercase tracking-[0.3em] text-foreground/20 italic">
             <Phone className="w-3 h-3" />
-            Secure_Link_Established
+            Secure Access
           </div>
         </footer>
       </div>
-    </SceneContainer>
+    </div>
   );
 }
