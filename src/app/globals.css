@@ -44,10 +44,6 @@
     font-family: 'Quicksand', sans-serif;
   }
 
-  .text-glow-azure {
-    text-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
-  }
-
   .magical-bg {
     background: radial-gradient(circle at top right, hsla(199, 89%, 48%, 0.05), transparent 40%),
                 radial-gradient(circle at bottom left, hsla(38, 92%, 50%, 0.05), transparent 40%);
@@ -55,5 +51,5 @@
 }
 
 .magic-btn {
-  @apply px-8 py-4 rounded-full font-brand text-lg shadow-xl transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white hover:bg-primary/90;
+  @apply px-8 py-4 rounded-full font-brand text-lg transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white hover:bg-primary/90;
 }
