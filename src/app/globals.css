@@ -30,7 +30,7 @@
 @layer base {
   * { @apply border-border; }
   body { 
-    @apply bg-background text-foreground antialiased selection:bg-primary/20; 
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 overflow-x-hidden; 
   }
 }
 
@@ -45,24 +45,15 @@
   }
 
   .text-glow-azure {
-    text-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+    text-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
   }
 
   .magical-bg {
-    background: radial-gradient(circle at top right, hsla(199, 89%, 48%, 0.08), transparent 40%),
-                radial-gradient(circle at bottom left, hsla(38, 92%, 50%, 0.08), transparent 40%);
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
+    background: radial-gradient(circle at top right, hsla(199, 89%, 48%, 0.05), transparent 40%),
+                radial-gradient(circle at bottom left, hsla(38, 92%, 50%, 0.05), transparent 40%);
   }
 }
 
 .magic-btn {
-  @apply px-10 py-6 rounded-full font-brand text-xl shadow-xl transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white hover:bg-primary/90 hover:shadow-primary/30 hover:-translate-y-1;
+  @apply px-8 py-4 rounded-full font-brand text-lg shadow-xl transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white hover:bg-primary/90;
 }

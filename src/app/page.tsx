@@ -5,49 +5,52 @@ import Link from "next/link";
 
 export default function LandingPage() {
   return (
-    <div className="min-h-[100dvh] flex flex-col items-center justify-center p-6 text-center magical-bg relative">
+    <div className="min-h-[100dvh] w-full flex flex-col items-center justify-between p-6 text-center magical-bg relative overflow-hidden">
       {/* DECORATIVE ELEMENTS */}
-      <div className="absolute top-20 left-10 w-32 h-32 bg-secondary/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 right-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl animate-pulse delay-700" />
+      <div className="absolute top-[-5%] left-[-10%] w-48 h-48 bg-secondary/5 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-[10%] right-[-5%] w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse delay-700" />
 
-      <div className="space-y-10 animate-in fade-in zoom-in duration-1000 relative z-10 max-w-2xl">
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-8 animate-in fade-in zoom-in duration-1000">
+        
         {/* MAGICAL ICON */}
-        <div className="w-28 h-28 bg-white rounded-[2.5rem] shadow-2xl flex items-center justify-center mx-auto mb-8 border-4 border-primary/10 animate-float">
-          <Sparkles className="w-14 h-14 text-primary" />
+        <div className="w-20 h-20 bg-white rounded-[2rem] shadow-xl flex items-center justify-center border-4 border-primary/5 animate-bounce mb-4">
+          <Sparkles className="w-10 h-10 text-primary" />
         </div>
         
         {/* HERO TEXT */}
-        <div className="space-y-6">
-          <h1 className="text-7xl md:text-9xl font-brand tracking-tighter leading-none uppercase italic text-glow-azure">
+        <div className="space-y-4 w-full px-2">
+          <h1 className="text-5xl md:text-7xl font-brand tracking-tighter leading-none uppercase italic text-glow-azure break-words">
             STORY<span className="text-primary">LAND</span>
           </h1>
           
-          <div className="flex items-center justify-center gap-4 text-secondary font-brand uppercase tracking-[0.4em] text-xs md:text-sm italic">
-            <span className="w-12 h-1 bg-secondary/20 rounded-full" />
+          <div className="flex items-center justify-center gap-3 text-secondary font-brand uppercase tracking-[0.2em] text-[10px] italic">
+            <span className="w-8 h-0.5 bg-secondary/20 rounded-full" />
             Tunisian Tales & Wonders
-            <span className="w-12 h-1 bg-secondary/20 rounded-full" />
+            <span className="w-8 h-0.5 bg-secondary/20 rounded-full" />
           </div>
 
-          <p className="text-xl md:text-2xl text-slate-700 font-medium font-body leading-relaxed px-4">
-            Step into a world where every book is a portal to <span className="text-primary font-bold">Tunisian magic</span>. Built for curious young minds.
+          <p className="text-lg text-slate-600 font-medium font-body leading-tight px-2">
+            Step into a world where every book is a portal to <span className="text-primary font-bold">Tunisian magic</span>.
           </p>
         </div>
 
         {/* CTA ACTION */}
-        <div className="flex flex-col items-center gap-6 pt-10">
-          <Link href="/library" className="magic-btn w-full md:w-auto">
-            Open the Vault <ChevronRight className="w-7 h-7" />
+        <div className="w-full pt-4">
+          <Link href="/library" className="magic-btn w-full">
+            Open the Vault <ChevronRight className="w-6 h-6" />
           </Link>
-          
-          <div className="flex items-center gap-2 text-slate-400 font-brand uppercase text-[10px] tracking-[0.4em]">
-            <BookOpen className="w-4 h-4" />
-            EXPLORING SECTOR_TUNISIA
-          </div>
         </div>
       </div>
 
-      <footer className="fixed bottom-8 text-slate-400 font-brand uppercase text-[9px] tracking-[0.5em] opacity-50">
-        © 2024 STORYLAND PROJECT • BEYOND THE SANDS
+      {/* FOOTER */}
+      <footer className="w-full pt-8 pb-4 flex flex-col items-center gap-2 opacity-40">
+        <div className="flex items-center gap-2 text-slate-500 font-brand uppercase text-[8px] tracking-[0.3em]">
+          <BookOpen className="w-3 h-3" />
+          EXPLORING SECTOR_TUNISIA
+        </div>
+        <p className="text-slate-400 font-brand uppercase text-[7px] tracking-[0.4em]">
+          © 2024 STORYLAND PROJECT • BEYOND THE SANDS
+        </p>
       </footer>
     </div>
   );
