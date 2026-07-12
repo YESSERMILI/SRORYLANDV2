@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 35 100% 98%; /* Soft Cream Background */
-    --foreground: 20 20% 15%;
+    --background: 140 30% 98%; /* Soft Minty White */
+    --foreground: 160 50% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 160 50% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 15 70% 50%; /* Deep Terracotta */
-    --primary-foreground: 35 100% 98%;
-    --secondary: 35 90% 60%; /* Warm Desert Gold */
-    --secondary-foreground: 20 20% 15%;
-    --muted: 35 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 35 90% 95%;
-    --accent-foreground: 222 47% 11%;
+    --popover-foreground: 160 50% 10%;
+    --primary: 160 80% 25%; /* Deep Oasis Emerald */
+    --primary-foreground: 140 30% 98%;
+    --secondary: 140 60% 50%; /* Playful Mint */
+    --secondary-foreground: 160 50% 10%;
+    --muted: 140 20% 94%;
+    --muted-foreground: 160 20% 40%;
+    --accent: 140 60% 90%;
+    --accent-foreground: 160 50% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 15 20% 90%;
-    --input: 15 20% 90%;
-    --ring: 15 70% 50%;
+    --border: 160 20% 90%;
+    --input: 160 20% 90%;
+    --ring: 160 80% 25%;
     --radius: 1.5rem;
   }
 }
@@ -50,5 +50,5 @@
 }
 
 .magic-btn {
-  @apply px-8 py-4 rounded-full font-brand text-lg transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white;
+  @apply px-8 py-4 rounded-full font-brand text-lg transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white border-none;
 }

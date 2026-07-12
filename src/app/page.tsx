@@ -13,8 +13,8 @@ export default function LandingPage() {
       {/* HERO SECTION */}
       <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-8">
         
-        {/* LOGO ICON */}
-        <div className="w-20 h-20 bg-primary/5 rounded-[2rem] flex items-center justify-center border-2 border-primary/10 mb-4">
+        {/* LOGO ICON - FLAT, NO SHADOW, NO ANIMATION */}
+        <div className="w-20 h-20 bg-primary/10 rounded-[2rem] flex items-center justify-center border-2 border-primary/20 mb-4">
           <Sparkles className="w-10 h-10 text-primary" />
         </div>
         
