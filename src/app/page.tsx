@@ -6,20 +6,21 @@ import Link from "next/link";
 export default function LandingPage() {
   return (
     <div className="min-h-[100dvh] w-full flex flex-col items-center justify-between p-6 text-center magical-bg relative overflow-hidden">
-      {/* DECORATIVE ELEMENTS - REMOVED SHADOWS */}
-      <div className="absolute top-[-5%] left-[-10%] w-48 h-48 bg-secondary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-[10%] right-[-5%] w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
+      
+      {/* HEADER SPACER */}
+      <div className="h-12 w-full" />
 
-      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-8 animate-in fade-in zoom-in duration-700">
+      {/* HERO SECTION */}
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-8">
         
-        {/* MAGICAL ICON - REMOVED BOUNCE ANIMATION & SHADOW */}
-        <div className="w-20 h-20 bg-white rounded-[2rem] flex items-center justify-center border-4 border-primary/5 mb-4">
+        {/* LOGO ICON */}
+        <div className="w-20 h-20 bg-primary/5 rounded-[2rem] flex items-center justify-center border-2 border-primary/10 mb-4">
           <Sparkles className="w-10 h-10 text-primary" />
         </div>
         
-        {/* HERO TEXT */}
+        {/* BRAND TEXT */}
         <div className="space-y-4 w-full px-2">
-          <h1 className="text-5xl md:text-7xl font-brand tracking-tighter leading-none uppercase italic break-words">
+          <h1 className="text-5xl md:text-7xl font-brand tracking-tighter leading-none uppercase italic break-words text-foreground">
             STORY<span className="text-primary">LAND</span>
           </h1>
           
@@ -29,7 +30,7 @@ export default function LandingPage() {
             <span className="w-8 h-0.5 bg-secondary/20 rounded-full" />
           </div>
 
-          <p className="text-lg text-slate-600 font-medium font-body leading-tight px-2">
+          <p className="text-lg text-foreground/60 font-medium font-body leading-tight px-2">
             Step into a world where every book is a portal to <span className="text-primary font-bold">Tunisian magic</span>.
           </p>
         </div>
@@ -42,13 +43,13 @@ export default function LandingPage() {
         </div>
       </div>
 
-      {/* FOOTER */}
-      <footer className="w-full pt-8 pb-4 flex flex-col items-center gap-2 opacity-40">
-        <div className="flex items-center gap-2 text-slate-500 font-brand uppercase text-[8px] tracking-[0.3em]">
+      {/* FOOTER - FIXED AT BOTTOM WITHOUT OVERLAP */}
+      <footer className="w-full py-4 flex flex-col items-center gap-2">
+        <div className="flex items-center gap-2 text-foreground/30 font-brand uppercase text-[8px] tracking-[0.3em]">
           <BookOpen className="w-3 h-3" />
           EXPLORING SECTOR_TUNISIA
         </div>
-        <p className="text-slate-400 font-brand uppercase text-[7px] tracking-[0.4em]">
+        <p className="text-foreground/20 font-brand uppercase text-[7px] tracking-[0.4em]">
           © 2024 STORYLAND PROJECT • BEYOND THE SANDS
         </p>
       </footer>

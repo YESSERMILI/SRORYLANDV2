@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 40 30% 98%; /* Jasmine Cream */
-    --foreground: 222 47% 11%;
+    --background: 35 100% 98%; /* Soft Cream Background */
+    --foreground: 20 20% 15%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 199 89% 48%; /* Mediterranean Azure */
-    --primary-foreground: 210 40% 98%;
-    --secondary: 38 92% 50%; /* Tunisian Saffron Gold */
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96.1%;
+    --primary: 15 70% 50%; /* Deep Terracotta */
+    --primary-foreground: 35 100% 98%;
+    --secondary: 35 90% 60%; /* Warm Desert Gold */
+    --secondary-foreground: 20 20% 15%;
+    --muted: 35 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 199 89% 95%;
+    --accent: 35 90% 95%;
     --accent-foreground: 222 47% 11%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 199 89% 48%;
-    --radius: 2rem;
+    --border: 15 20% 90%;
+    --input: 15 20% 90%;
+    --ring: 15 70% 50%;
+    --radius: 1.5rem;
   }
 }
 
@@ -45,11 +45,10 @@
   }
 
   .magical-bg {
-    background: radial-gradient(circle at top right, hsla(199, 89%, 48%, 0.05), transparent 40%),
-                radial-gradient(circle at bottom left, hsla(38, 92%, 50%, 0.05), transparent 40%);
+    background-color: hsl(var(--background));
   }
 }
 
 .magic-btn {
-  @apply px-8 py-4 rounded-full font-brand text-lg transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white hover:bg-primary/90;
+  @apply px-8 py-4 rounded-full font-brand text-lg transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white;
 }
