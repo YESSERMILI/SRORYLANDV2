@@ -24,54 +24,54 @@ export default function SplashPage() {
             } else {
               router.push("/home");
             }
-          }, 800);
+          }, 600);
           return 100;
         }
-        return prev + 1.5;
+        return prev + 2;
       });
-    }, 20);
+    }, 30);
 
     return () => clearInterval(interval);
   }, [isLoaded, data, router]);
 
   return (
-    <SceneContainer className="flex flex-col items-center justify-center min-h-[100dvh]">
-      <div className="w-full max-w-lg px-8 flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-1000">
+    <SceneContainer className="flex items-center justify-center p-6">
+      <div className="w-full max-w-lg flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-1000">
         
         {/* LOGO NODE */}
-        <div className="relative mb-16">
-          <div className="w-24 h-24 md:w-32 md:h-32 rounded-[2.5rem] bg-gradient-to-br from-primary to-secondary flex items-center justify-center animate-pulse shadow-[0_0_50px_rgba(6,182,212,0.4)] relative z-10">
-            <Shield className="w-12 h-12 md:w-16 md:h-16 text-black fill-black" />
+        <div className="relative mb-12">
+          <div className="w-24 h-24 md:w-32 md:h-32 rounded-[2.5rem] bg-gradient-to-br from-primary to-secondary flex items-center justify-center animate-pulse shadow-[0_0_60px_rgba(6,182,212,0.3)] relative z-10">
+            <Zap className="w-12 h-12 md:w-16 md:h-16 text-black fill-black" />
           </div>
-          <div className="absolute inset-0 bg-primary/20 blur-3xl animate-pulse -z-10" />
+          <div className="absolute inset-0 bg-primary/10 blur-3xl -z-10" />
         </div>
         
-        <div className="space-y-4 text-center">
+        <div className="space-y-3 text-center">
           <h1 className="text-6xl md:text-8xl text-impact text-white tracking-tighter leading-none">
-            STEALTH<span className="text-primary">ARENA</span>
+            QUIZ<span className="text-primary">MIND</span>
           </h1>
-          <div className="flex items-center justify-center gap-3">
-            <Cpu className="w-4 h-4 text-primary animate-spin" />
-            <p className="text-technical tracking-[0.4em]">INITIATING_SESSION</p>
+          <div className="flex items-center justify-center gap-2">
+            <Cpu className="w-4 h-4 text-primary/40 animate-spin" />
+            <p className="text-technical tracking-[0.5em] text-primary/40">SYSTEM_INIT_PROMPT</p>
           </div>
         </div>
 
         {/* LOADING PROGRESS */}
-        <div className="w-full mt-20 space-y-6">
+        <div className="w-full mt-24 space-y-4 max-w-xs">
           <div className="flex justify-between items-end px-1">
-            <span className="text-[10px] font-mono text-white/20 uppercase tracking-widest">Version_1.4.0</span>
-            <span className="text-4xl font-black italic text-primary">{Math.floor(progress)}%</span>
+            <span className="text-technical opacity-30 tracking-[0.2em]">VER_1.4.0</span>
+            <span className="text-2xl font-black italic text-primary">{Math.floor(progress)}%</span>
           </div>
-          <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden relative">
+          <div className="h-0.5 w-full bg-white/5 rounded-full overflow-hidden relative">
             <div 
-              className="h-full bg-primary transition-all duration-150 shadow-[0_0_20px_rgba(6,182,212,0.8)]"
+              className="h-full bg-primary transition-all duration-300 shadow-[0_0_20px_rgba(6,182,212,1)]"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
 
-        <div className="mt-12 opacity-10">
-           <p className="text-[8px] font-mono text-center uppercase tracking-[0.6em]">SECURE_NEURAL_LINK_ESTABLISHED</p>
+        <div className="mt-16 opacity-10">
+           <p className="text-[8px] font-mono text-center uppercase tracking-[0.8em]">SECURE_NEURAL_LINK_ACTIVE</p>
         </div>
       </div>
     </SceneContainer>

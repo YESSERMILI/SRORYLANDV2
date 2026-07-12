@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 0 0% 1%;
+    --background: 240 10% 2%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 3%;
+    --card: 240 10% 4%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 2%;
+    --popover: 240 10% 2%;
     --popover-foreground: 0 0% 98%;
-    --primary: 199 89% 48%; /* Electric Cyan */
+    --primary: 188 100% 47%; /* Electric Cyan */
     --primary-foreground: 0 0% 0%;
     --secondary: 270 91% 65%; /* Vivid Purple */
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 50%;
-    --accent: 199 89% 48%;
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 60%;
+    --accent: 188 100% 47%;
     --accent-foreground: 0 0% 0%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 12%;
-    --input: 0 0% 10%;
-    --ring: 199 89% 48%;
-    --radius: 1rem;
+    --border: 240 5% 12%;
+    --input: 240 5% 10%;
+    --ring: 188 100% 47%;
+    --radius: 1.25rem;
   }
 }
 
@@ -31,16 +31,15 @@
   * { @apply border-border; }
   body { 
     @apply bg-background text-foreground antialiased selection:bg-primary selection:text-black font-sans overflow-x-hidden; 
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
 .hud-glass {
-  @apply bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-2xl;
+  @apply bg-white/[0.02] backdrop-blur-2xl border border-white/5 shadow-2xl;
 }
 
 .hud-border {
-  @apply border border-white/10 hover:border-primary/40 transition-all duration-300;
+  @apply border border-white/5 hover:border-primary/30 transition-all duration-300;
 }
 
 .text-impact {
@@ -48,15 +47,15 @@
 }
 
 .text-technical {
-  @apply font-mono text-[9px] uppercase tracking-[0.2em] text-primary/60;
+  @apply font-mono text-[9px] uppercase tracking-[0.3em] text-primary/50;
 }
 
 .glow-primary {
-  box-shadow: 0 0 25px -5px hsl(var(--primary) / 0.5);
+  box-shadow: 0 0 30px -5px hsl(var(--primary) / 0.4);
 }
 
 .glow-secondary {
-  box-shadow: 0 0 25px -5px hsl(var(--secondary) / 0.5);
+  box-shadow: 0 0 30px -5px hsl(var(--secondary) / 0.4);
 }
 
 @keyframes scan-line {
@@ -65,9 +64,8 @@
 }
 
 .animate-scan {
-  animation: scan-line 6s linear infinite;
+  animation: scan-line 8s linear infinite;
 }
 
-/* Hide scrollbar */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
