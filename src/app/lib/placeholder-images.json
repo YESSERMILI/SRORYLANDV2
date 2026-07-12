@@ -1,22 +1,53 @@
+
 {
   "placeholderImages": [
     {
-      "id": "hero-magic",
-      "description": "Magical floating book",
-      "imageUrl": "https://picsum.photos/seed/magicbook/1200/800",
-      "imageHint": "magical book"
+      "id": "hero-jasmine",
+      "description": "Golden Jasmine illustration for featured story",
+      "imageUrl": "https://picsum.photos/seed/jasmine-hero/1200/800",
+      "imageHint": "jasmine flower"
     },
     {
-      "id": "story-jasmine",
-      "description": "Golden Jasmine illustration",
-      "imageUrl": "https://picsum.photos/seed/jasmine/600/400",
-      "imageHint": "tunisian jasmine"
+      "id": "cat-teens",
+      "description": "Teenager reading illustration",
+      "imageUrl": "https://picsum.photos/seed/teen-read/400/400",
+      "imageHint": "teenager reading"
+    },
+    {
+      "id": "cat-mystery",
+      "description": "Mysterious old key illustration",
+      "imageUrl": "https://picsum.photos/seed/mystery-key/400/400",
+      "imageHint": "mysterious key"
+    },
+    {
+      "id": "cat-magic",
+      "description": "Magical wand or spark illustration",
+      "imageUrl": "https://picsum.photos/seed/magic-spark/400/400",
+      "imageHint": "magic wand"
+    },
+    {
+      "id": "cat-animals",
+      "description": "Cute forest animal illustration",
+      "imageUrl": "https://picsum.photos/seed/forest-fox/400/400",
+      "imageHint": "cute fox"
     },
     {
       "id": "story-atlas",
-      "description": "Atlas mountains illustration",
-      "imageUrl": "https://picsum.photos/seed/mountain/600/400",
+      "description": "Atlas mountains landscape",
+      "imageUrl": "https://picsum.photos/seed/atlas-mtn/400/600",
       "imageHint": "atlas mountains"
+    },
+    {
+      "id": "story-city",
+      "description": "Futuristic city for teens",
+      "imageUrl": "https://picsum.photos/seed/future-city/400/600",
+      "imageHint": "cyberpunk city"
+    },
+    {
+      "id": "story-oasis",
+      "description": "Hidden desert oasis",
+      "imageUrl": "https://picsum.photos/seed/desert-oasis/400/600",
+      "imageHint": "desert oasis"
     }
   ]
 }
