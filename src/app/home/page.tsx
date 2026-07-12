@@ -13,7 +13,9 @@ import {
   Sparkles,
   Map,
   Zap,
-  Coffee
+  Coffee,
+  Sword,
+  Shield
 } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -28,6 +30,8 @@ export default function HomePage() {
   const mysteryCatImage = PlaceHolderImages.find(img => img.id === "cat-mystery");
   const magicCatImage = PlaceHolderImages.find(img => img.id === "cat-magic");
   const animalCatImage = PlaceHolderImages.find(img => img.id === "cat-animals");
+  const forestImage = PlaceHolderImages.find(img => img.id === "story-forest");
+  const castleImage = PlaceHolderImages.find(img => img.id === "story-castle");
 
   const teenShelf = [
     { id: 1, title: "Atlas Giants", author: "Mystery", img: PlaceHolderImages.find(i => i.id === "story-atlas"), tag: "Trending" },
@@ -36,8 +40,8 @@ export default function HomePage() {
   ];
 
   const adventureShelf = [
-    { id: 4, title: "Emerald Path", author: "Nature", img: PlaceHolderImages.find(i => i.id === "story-forest"), tag: "Popular" },
-    { id: 5, title: "Sky Citadel", author: "Fantasy", img: PlaceHolderImages.find(i => i.id === "story-castle"), tag: "Top Pick" },
+    { id: 4, title: "Emerald Path", author: "Nature", img: forestImage, tag: "Popular" },
+    { id: 5, title: "Sky Citadel", author: "Fantasy", img: castleImage, tag: "Top Pick" },
     { id: 6, title: "Silver Jasmine", author: "Royal", img: heroImage, tag: "Editor's Choice" },
   ];
 
@@ -48,10 +52,19 @@ export default function HomePage() {
     { name: "Quiet Time", icon: Clock, color: "bg-foreground/5 text-foreground/60" },
   ];
 
+  const GENRES = [
+    { name: "Mystery", img: mysteryCatImage, icon: Search },
+    { name: "Magic", img: magicCatImage, icon: Sparkles },
+    { name: "Animals", img: animalCatImage, icon: Compass },
+    { name: "Sci-Fi", img: teenCatImage, icon: Map },
+    { name: "Adventure", img: forestImage, icon: Sword },
+    { name: "Fantasy", img: castleImage, icon: Shield },
+  ];
+
   return (
     <div className="min-h-screen bg-background flex flex-col items-center select-none animate-in fade-in duration-700 overflow-hidden">
       
-      {/* HEADER: Elegant & Tactical */}
+      {/* HEADER */}
       <header className="w-full max-w-4xl px-6 pt-12 pb-6 flex items-center justify-between">
         <div className="flex flex-col">
           <h1 className="text-3xl font-brand italic text-foreground tracking-tighter leading-none mb-1">
@@ -80,7 +93,39 @@ export default function HomePage() {
 
       <main className="w-full max-w-4xl flex-1 overflow-y-auto no-scrollbar pb-32">
         
-        {/* HERO SECTION: TODAY'S PICK */}
+        {/* GENRES GRID - NOW UPPER */}
+        <section className="px-6 mb-14">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic">Discover Genres</h2>
+            <button className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">View All Genres</button>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {GENRES.map((cat, i) => (
+              <button key={i} className="h-28 rounded-3xl bg-white border border-primary/5 flex flex-col p-4 justify-between hover:border-primary/20 transition-all group relative overflow-hidden shadow-sm">
+                <div className="flex justify-between items-start w-full relative z-10">
+                   <div className="w-10 h-10 rounded-xl relative overflow-hidden border border-primary/5 shadow-inner">
+                    {cat.img && (
+                      <Image 
+                        src={cat.img.imageUrl} 
+                        alt={cat.name} 
+                        fill 
+                        className="object-cover group-hover:scale-110 transition-transform duration-500" 
+                        data-ai-hint={cat.img.imageHint}
+                      />
+                    )}
+                  </div>
+                  <cat.icon className="w-3.5 h-3.5 text-primary/40 group-hover:text-primary transition-colors" />
+                </div>
+                <span className="text-lg font-brand italic text-foreground group-hover:text-primary transition-colors text-left tracking-tight z-10">{cat.name}</span>
+                <div className="absolute -right-4 -bottom-4 opacity-[0.02] group-hover:opacity-[0.06] transition-opacity">
+                   <cat.icon className="w-20 h-20 rotate-12" />
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* HERO SECTION */}
         <section className="px-6 mb-14">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic flex items-center gap-2">
@@ -209,40 +254,6 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* GENRES GRID */}
-        <section className="px-6 mb-14">
-          <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic mb-6">Discover Genres</h2>
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              { name: "Mystery", img: mysteryCatImage, icon: Search },
-              { name: "Magic", img: magicCatImage, icon: Sparkles },
-              { name: "Animals", img: animalCatImage, icon: Compass },
-              { name: "Sci-Fi", img: teenCatImage, icon: Map },
-            ].map((cat, i) => (
-              <button key={i} className="h-32 rounded-3xl bg-white border border-primary/5 flex flex-col p-5 justify-between hover:border-primary/20 transition-all group relative overflow-hidden shadow-sm">
-                <div className="flex justify-between items-start w-full relative z-10">
-                   <div className="w-12 h-12 rounded-2xl relative overflow-hidden border border-primary/5 shadow-inner">
-                    {cat.img && (
-                      <Image 
-                        src={cat.img.imageUrl} 
-                        alt={cat.name} 
-                        fill 
-                        className="object-cover group-hover:scale-110 transition-transform duration-500" 
-                        data-ai-hint={cat.img.imageHint}
-                      />
-                    )}
-                  </div>
-                  <cat.icon className="w-4 h-4 text-primary/40 group-hover:text-primary transition-colors" />
-                </div>
-                <span className="text-xl font-brand italic text-foreground group-hover:text-primary transition-colors text-left tracking-tight z-10">{cat.name}</span>
-                <div className="absolute -right-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
-                   <cat.icon className="w-24 h-24 rotate-12" />
-                </div>
-              </button>
             ))}
           </div>
         </section>
