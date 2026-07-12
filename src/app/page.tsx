@@ -16,10 +16,11 @@ export default function LandingPage() {
   
   const handleEnd = () => {
     setIsDragging(false);
-    if (slideProgress > 80) {
+    // Lower threshold (60%) makes it feel faster/easier to trigger
+    if (slideProgress > 60) {
       setSlideProgress(100);
-      // Brief delay for visual completion
-      setTimeout(() => router.push("/library"), 200);
+      // Snappier transition delay
+      setTimeout(() => router.push("/library"), 150);
     } else {
       setSlideProgress(0);
     }
@@ -28,7 +29,7 @@ export default function LandingPage() {
   const handleMove = (clientX: number) => {
     if (!isDragging || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const width = rect.width - 64; // Subtract handle width
+    const width = rect.width - 64; // Handle width (w-16 = 64px)
     const offset = Math.max(0, Math.min(clientX - rect.left - 32, width));
     const progress = (offset / width) * 100;
     setSlideProgress(progress);
@@ -62,12 +63,12 @@ export default function LandingPage() {
       {/* HERO SECTION */}
       <div className="flex-1 flex flex-col items-center justify-center w-full max-w-md mx-auto space-y-12">
         
-        {/* LOGO ICON */}
+        {/* LOGO ICON - Static, no animation */}
         <div className="w-24 h-24 bg-primary/5 rounded-[2.5rem] flex items-center justify-center border-2 border-primary/10 shadow-none">
           <Sparkles className="w-12 h-12 text-primary" />
         </div>
         
-        {/* BRAND TEXT */}
+        {/* BRAND TEXT - Quicksand, centered, one line */}
         <div className="space-y-6 w-full px-2">
           <h1 className="text-5xl sm:text-6xl font-brand tracking-tighter leading-none uppercase italic whitespace-nowrap text-foreground">
             STORY<span className="text-primary">LAND</span>
@@ -92,10 +93,10 @@ export default function LandingPage() {
           >
             {/* Background Text - centered in the track */}
             <div 
-              className="absolute inset-0 flex items-center justify-center pointer-events-none select-none transition-opacity duration-300"
+              className="absolute inset-0 flex items-center justify-center pointer-events-none select-none transition-opacity duration-200"
               style={{ opacity: Math.max(0, 1 - (slideProgress / 50)) }}
             >
-              <span className="text-primary font-brand uppercase text-sm tracking-[0.2em] animate-pulse">
+              <span className="text-primary font-brand uppercase text-sm tracking-[0.2em]">
                 Slide to Adventure
               </span>
             </div>
@@ -106,7 +107,7 @@ export default function LandingPage() {
               onTouchStart={handleStart}
               className={cn(
                 "h-16 w-16 bg-primary rounded-[1.5rem] flex items-center justify-center cursor-pointer z-10 shadow-none",
-                !isDragging && "transition-all duration-300"
+                !isDragging && "transition-all duration-200"
               )}
               style={{ transform: `translateX(${slideProgress}%)` }}
             >
@@ -120,7 +121,7 @@ export default function LandingPage() {
             <div 
               className={cn(
                 "absolute left-0 top-0 bottom-0 bg-primary/10",
-                !isDragging && "transition-all duration-300"
+                !isDragging && "transition-all duration-200"
               )}
               style={{ width: `calc(${slideProgress}% + 64px)` }}
             />
