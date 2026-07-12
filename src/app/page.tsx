@@ -13,10 +13,12 @@ export default function LandingPage() {
   const [isDragging, setIsDragging] = useState(false);
 
   const handleStart = () => setIsDragging(true);
+  
   const handleEnd = () => {
     setIsDragging(false);
     if (slideProgress > 80) {
       setSlideProgress(100);
+      // Brief delay for visual completion
       setTimeout(() => router.push("/library"), 200);
     } else {
       setSlideProgress(0);
@@ -52,22 +54,22 @@ export default function LandingPage() {
   }, [isDragging]);
 
   return (
-    <div className="min-h-[100dvh] w-full flex flex-col items-center justify-between p-6 text-center magical-bg relative overflow-hidden">
+    <div className="min-h-[100dvh] w-full flex flex-col items-center justify-between p-6 text-center bg-background relative overflow-hidden">
       
-      {/* HEADER SPACER */}
+      {/* Top Spacer for mobile layout balance */}
       <div className="h-12 w-full" />
 
       {/* HERO SECTION */}
       <div className="flex-1 flex flex-col items-center justify-center w-full max-w-md mx-auto space-y-12">
         
-        {/* LOGO ICON - FLAT, NO SHADOW */}
-        <div className="w-24 h-24 bg-primary/10 rounded-[2.5rem] flex items-center justify-center border-2 border-primary/20">
+        {/* LOGO ICON */}
+        <div className="w-24 h-24 bg-primary/5 rounded-[2.5rem] flex items-center justify-center border-2 border-primary/10 shadow-none">
           <Sparkles className="w-12 h-12 text-primary" />
         </div>
         
         {/* BRAND TEXT */}
         <div className="space-y-6 w-full px-2">
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-brand tracking-tighter leading-none uppercase italic whitespace-nowrap text-foreground">
+          <h1 className="text-5xl sm:text-6xl font-brand tracking-tighter leading-none uppercase italic whitespace-nowrap text-foreground">
             STORY<span className="text-primary">LAND</span>
           </h1>
           
@@ -88,10 +90,10 @@ export default function LandingPage() {
             ref={containerRef}
             className="h-20 w-full bg-primary/5 rounded-[2rem] relative flex items-center p-2 border-2 border-primary/10 overflow-hidden"
           >
-            {/* Background Text */}
+            {/* Background Text - centered in the track */}
             <div 
-              className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
-              style={{ opacity: 1 - slideProgress / 100 }}
+              className="absolute inset-0 flex items-center justify-center pointer-events-none select-none transition-opacity duration-300"
+              style={{ opacity: Math.max(0, 1 - (slideProgress / 50)) }}
             >
               <span className="text-primary font-brand uppercase text-sm tracking-[0.2em] animate-pulse">
                 Slide to Adventure
@@ -103,20 +105,23 @@ export default function LandingPage() {
               onMouseDown={handleStart}
               onTouchStart={handleStart}
               className={cn(
-                "h-16 w-16 bg-primary rounded-[1.5rem] flex items-center justify-center cursor-pointer transition-transform duration-75 z-10",
+                "h-16 w-16 bg-primary rounded-[1.5rem] flex items-center justify-center cursor-pointer z-10 shadow-none",
                 !isDragging && "transition-all duration-300"
               )}
               style={{ transform: `translateX(${slideProgress}%)` }}
             >
               <ChevronRight className={cn(
-                "w-8 h-8 text-white animate-[bounce-right_1.5s_infinite]",
+                "w-8 h-8 text-white animate-bounce-right",
                 slideProgress > 90 && "animate-none"
               )} />
             </div>
 
-            {/* Visual Fill */}
+            {/* Visual Fill Color behind the handle */}
             <div 
-              className="absolute left-0 top-0 bottom-0 bg-primary/10 transition-all duration-75"
+              className={cn(
+                "absolute left-0 top-0 bottom-0 bg-primary/10",
+                !isDragging && "transition-all duration-300"
+              )}
               style={{ width: `calc(${slideProgress}% + 64px)` }}
             />
           </div>
@@ -138,6 +143,9 @@ export default function LandingPage() {
         @keyframes bounce-right {
           0%, 100% { transform: translateX(0); }
           50% { transform: translateX(6px); }
+        }
+        .animate-bounce-right {
+          animation: bounce-right 1.5s ease-in-out infinite;
         }
       `}</style>
     </div>
