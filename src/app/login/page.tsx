@@ -20,7 +20,7 @@ export default function LoginPage() {
       setStatus("verifying");
       setTimeout(() => {
         setStatus("welcoming");
-      }, 1200);
+      }, 800);
     }
   };
 
@@ -28,13 +28,13 @@ export default function LoginPage() {
     if (status === "welcoming") {
       const timer = setTimeout(() => {
         setStatus("opening");
-      }, 2200);
+      }, 1200);
       return () => clearTimeout(timer);
     }
     if (status === "opening") {
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 2500);
+      }, 1500);
       return () => clearTimeout(timer);
     }
   }, [status, router]);
@@ -44,59 +44,55 @@ export default function LoginPage() {
       
       {/* MAGICAL WELCOME STAGE */}
       {status === "welcoming" && (
-        <div className="absolute inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-700 px-6">
-          <h2 className="text-5xl md:text-7xl font-brand italic text-primary tracking-tighter text-center whitespace-nowrap animate-in zoom-in-95 duration-1000">
+        <div className="absolute inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-500 px-6">
+          <h2 className="text-4xl md:text-6xl font-brand italic text-primary tracking-tighter text-center whitespace-nowrap animate-in zoom-in-95 duration-700">
             Welcome Back
           </h2>
-          <p className="mt-8 text-foreground/40 font-brand uppercase tracking-[0.4em] text-[10px] italic animate-pulse">
-            Opening your story...
-          </p>
+          <div className="mt-8 h-1 w-24 bg-primary/20 rounded-full overflow-hidden">
+             <div className="h-full bg-primary animate-shimmer" style={{ width: '40%' }} />
+          </div>
         </div>
       )}
 
       {/* MAGICAL BOOK OPENING STAGE */}
       {status === "opening" && (
-        <div className="absolute inset-0 z-[200] perspective-[2000px] flex overflow-hidden">
+        <div className="absolute inset-0 z-[200] perspective-[2000px] flex overflow-hidden pointer-events-none">
           {/* Left Page Stack */}
           <div className="w-1/2 h-full bg-primary relative origin-left animate-book-left shadow-2xl z-20 flex items-center justify-end">
-             {/* Page edge detail for thickness */}
-             <div className="absolute inset-y-0 right-0 w-4 bg-white/20 border-r border-black/10 shadow-inner" />
+             <div className="absolute inset-y-0 right-0 w-4 bg-white/20 border-r border-black/10" />
              <div className="absolute inset-y-4 right-2 w-1 bg-white/10 rounded-full" />
-             <div className="absolute inset-y-12 right-4 w-1 bg-white/5 rounded-full" />
-             <div className="absolute inset-y-24 right-6 w-1 bg-white/5 rounded-full" />
+             <div className="absolute inset-y-12 right-4 w-0.5 bg-white/5 rounded-full" />
           </div>
           {/* Right Page Stack */}
           <div className="w-1/2 h-full bg-primary relative origin-right animate-book-right shadow-2xl z-10 flex items-center justify-start">
-             {/* Page edge detail for thickness */}
-             <div className="absolute inset-y-0 left-0 w-4 bg-white/20 border-l border-black/10 shadow-inner" />
+             <div className="absolute inset-y-0 left-0 w-4 bg-white/20 border-l border-black/10" />
              <div className="absolute inset-y-4 left-2 w-1 bg-white/10 rounded-full" />
-             <div className="absolute inset-y-12 left-4 w-1 bg-white/5 rounded-full" />
-             <div className="absolute inset-y-24 left-6 w-1 bg-white/5 rounded-full" />
+             <div className="absolute inset-y-12 left-4 w-0.5 bg-white/5 rounded-full" />
           </div>
         </div>
       )}
 
       {/* Top Section: Branding */}
       <div className={cn(
-        "w-full flex flex-col items-center gap-6 mt-6 transition-all duration-700",
+        "w-full flex flex-col items-center gap-6 mt-6 transition-all duration-500",
         status !== "idle" && "opacity-0 scale-95"
       )}>
-        <div className="w-20 h-20 rounded-[2rem] bg-primary/5 border-2 border-primary/10 flex items-center justify-center text-primary">
+        <div className="w-20 h-20 rounded-[2.5rem] bg-primary/5 border-2 border-primary/10 flex items-center justify-center text-primary">
           <Lock className="w-10 h-10" />
         </div>
-        <div className="text-center w-full">
-          <h1 className="text-4xl md:text-5xl font-brand uppercase italic text-foreground tracking-tighter leading-none whitespace-nowrap">
+        <div className="text-center w-full px-4">
+          <h1 className="text-4xl md:text-5xl font-brand uppercase italic text-foreground tracking-tighter leading-none whitespace-nowrap text-center">
             Welcome Back
           </h1>
           <p className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.3em] italic mt-3">
-            StoryLand Library
+            Library of Wonders
           </p>
         </div>
       </div>
 
       {/* Middle Section: Form */}
       <form onSubmit={handleLogin} className={cn(
-        "w-full max-w-sm flex flex-col gap-5 transition-all duration-700",
+        "w-full max-w-sm flex flex-col gap-5 transition-all duration-500",
         status !== "idle" && "opacity-0 translate-y-4"
       )}>
         <div className="space-y-2">
@@ -154,7 +150,7 @@ export default function LoginPage() {
         <div className="pt-2">
           <button 
             type="submit"
-            disabled={phoneNumber.length < 8 || !password || status === "verifying"}
+            disabled={phoneNumber.length < 8 || !password || status !== "idle"}
             className="w-full h-16 bg-primary text-white rounded-2xl font-brand uppercase italic tracking-[0.2em] text-sm flex items-center justify-between px-8 active:scale-95 transition-all disabled:opacity-20 group shadow-lg"
           >
             <span>{status === "verifying" ? "Syncing..." : "Open Library"}</span>
@@ -165,7 +161,7 @@ export default function LoginPage() {
 
       {/* Bottom Section */}
       <div className={cn(
-        "w-full max-w-sm flex flex-col items-center gap-6 mb-6 transition-all duration-700",
+        "w-full max-w-sm flex flex-col items-center gap-6 mb-6 transition-all duration-500",
         status !== "idle" && "opacity-0"
       )}>
         <div className="flex items-center gap-2 text-[9px] font-brand font-bold uppercase tracking-[0.2em] text-primary italic">
@@ -188,19 +184,26 @@ export default function LoginPage() {
       <style jsx global>{`
         @keyframes book-left {
           0% { transform: rotateY(0deg); opacity: 1; }
-          40% { opacity: 1; }
-          100% { transform: rotateY(-130deg); opacity: 0; }
+          30% { opacity: 1; }
+          100% { transform: rotateY(-110deg); opacity: 0; }
         }
         @keyframes book-right {
           0% { transform: rotateY(0deg); opacity: 1; }
-          40% { opacity: 1; }
-          100% { transform: rotateY(130deg); opacity: 0; }
+          30% { opacity: 1; }
+          100% { transform: rotateY(110deg); opacity: 0; }
+        }
+        @keyframes shimmer {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(300%); }
         }
         .animate-book-left {
-          animation: book-left 2.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+          animation: book-left 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
         }
         .animate-book-right {
-          animation: book-right 2.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+          animation: book-right 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+        }
+        .animate-shimmer {
+          animation: shimmer 1.5s infinite;
         }
         .perspective-2000 {
           perspective: 2000px;
