@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 40 30% 96%; /* Warm Parchment Cream */
-    --foreground: 260 40% 15%; /* Deep Midnight Indigo */
+    --background: 40 30% 98%; /* Soft Cream Jasmine */
+    --foreground: 340 60% 15%; /* Deep Berry Dark */
     --card: 0 0% 100%;
-    --card-foreground: 260 40% 15%;
+    --card-foreground: 340 60% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 260 40% 15%;
-    --primary: 260 60% 35%; /* Rich Indigo */
+    --popover-foreground: 340 60% 15%;
+    --primary: 340 60% 35%; /* Royal Berry */
     --primary-foreground: 40 30% 98%;
-    --secondary: 35 80% 50%; /* Warm Sunset Amber */
-    --secondary-foreground: 260 40% 15%;
+    --secondary: 35 80% 50%; /* Saffron Gold */
+    --secondary-foreground: 340 60% 15%;
     --muted: 40 10% 90%;
-    --muted-foreground: 260 10% 40%;
-    --accent: 35 80% 90%;
-    --accent-foreground: 260 40% 15%;
+    --muted-foreground: 340 10% 40%;
+    --accent: 340 80% 90%;
+    --accent-foreground: 340 60% 15%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 260 10% 90%;
-    --input: 260 10% 90%;
-    --ring: 260 60% 35%;
+    --border: 340 10% 90%;
+    --input: 340 10% 90%;
+    --ring: 340 60% 35%;
     --radius: 1.5rem;
   }
 }
