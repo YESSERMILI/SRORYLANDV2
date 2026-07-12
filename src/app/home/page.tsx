@@ -93,8 +93,8 @@ export default function HomePage() {
 
       <main className="w-full max-w-4xl flex-1 overflow-y-auto no-scrollbar pb-32">
         
-        {/* GENRES GRID - NOW UPPER */}
-        <section className="px-6 mb-14">
+        {/* GENRES GRID */}
+        <section className="px-6 mb-16">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic">Discover Genres</h2>
             <button className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">View All Genres</button>
@@ -125,14 +125,14 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* HERO SECTION */}
-        <section className="px-6 mb-14">
-          <div className="flex items-center justify-between mb-4">
+        {/* LIBRARIAN'S CHOICE HERO */}
+        <section className="px-6 mb-16">
+          <div className="flex items-center justify-between mb-6">
             <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-secondary" /> Librarian's Choice
             </h2>
           </div>
-          <div className="w-full aspect-[16/10] rounded-[2.5rem] bg-primary/5 border border-primary/10 relative overflow-hidden group cursor-pointer shadow-xl transition-all hover:scale-[1.01]">
+          <div className="w-full aspect-[16/10] rounded-[3rem] bg-primary/5 border border-primary/10 relative overflow-hidden group cursor-pointer shadow-2xl transition-all hover:scale-[1.01]">
             {heroImage && (
               <Image 
                 src={heroImage.imageUrl} 
@@ -142,18 +142,22 @@ export default function HomePage() {
                 data-ai-hint={heroImage.imageHint}
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            <div className="absolute inset-0 p-10 flex flex-col justify-end">
-              <span className="px-3 py-1 bg-primary text-white rounded-lg text-[9px] font-brand font-bold uppercase tracking-widest w-fit mb-4 italic shadow-lg">Featured Today</span>
-              <h3 className="text-4xl md:text-5xl font-brand italic text-white tracking-tighter leading-none mb-2">The Jasmine Queen</h3>
-              <p className="text-white/70 text-sm font-medium line-clamp-2 max-w-md leading-relaxed">A royal secret hidden deep within the silver jasmine fields of the forgotten kingdom.</p>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+            <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-end items-start text-left">
+              <span className="px-4 py-1.5 bg-primary text-white rounded-full text-[9px] font-brand font-bold uppercase tracking-widest mb-4 italic shadow-xl">Featured Today</span>
+              <h3 className="text-3xl md:text-5xl font-brand italic text-white tracking-tighter leading-none mb-4 max-w-xl">
+                The Jasmine Queen
+              </h3>
+              <p className="text-white/80 text-sm md:text-base font-medium line-clamp-2 max-w-lg leading-relaxed mb-8">
+                A royal secret hidden deep within the silver jasmine fields of the forgotten kingdom.
+              </p>
               
-              <div className="flex items-center gap-4 mt-6">
-                <button className="h-12 px-8 bg-white text-primary rounded-xl font-brand text-sm flex items-center gap-2 active:scale-95 transition-all shadow-xl font-bold italic">
-                  Read Now <ChevronRight className="w-4 h-4" />
+              <div className="flex items-center gap-4">
+                <button className="h-14 px-10 bg-white text-primary rounded-2xl font-brand text-base flex items-center gap-3 active:scale-95 transition-all shadow-xl font-bold italic group-hover:bg-primary group-hover:text-white">
+                  Read Now <ChevronRight className="w-5 h-5" />
                 </button>
-                <button className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all">
-                  <Bookmark className="w-5 h-5" />
+                <button className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-white hover:text-primary">
+                  <Bookmark className="w-6 h-6" />
                 </button>
               </div>
             </div>
@@ -161,7 +165,7 @@ export default function HomePage() {
         </section>
 
         {/* MOOD SELECTION */}
-        <section className="px-6 mb-14">
+        <section className="px-6 mb-16">
           <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic mb-6">Explore by Mood</h2>
           <div className="flex gap-4 overflow-x-auto no-scrollbar -mx-6 px-6">
             {MOODS.map((mood, i) => (
@@ -177,7 +181,7 @@ export default function HomePage() {
         </section>
 
         {/* TEEN SHELF */}
-        <section className="px-6 mb-14">
+        <section className="px-6 mb-16">
           <div className="flex items-center justify-between mb-8">
             <div className="space-y-1">
               <h2 className="text-2xl font-brand italic text-foreground tracking-tighter leading-none">Teen Originals</h2>
@@ -186,7 +190,7 @@ export default function HomePage() {
             <button className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">View All</button>
           </div>
           
-          <div className="flex gap-8 overflow-x-auto no-scrollbar pb-6 -mx-6 px-6 snap-x">
+          <div className="flex gap-6 overflow-x-auto no-scrollbar pb-6 -mx-6 px-6 snap-x">
             {teenShelf.map((story) => (
               <div key={story.id} className="min-w-[200px] group cursor-pointer snap-start">
                 <div className="aspect-[2/3] rounded-[2.2rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-5 transition-all group-hover:-translate-y-2 group-hover:shadow-2xl shadow-lg">
@@ -206,9 +210,9 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="px-1">
-                  <h4 className="font-brand italic text-foreground tracking-tight leading-none text-xl mb-1.5">{story.title}</h4>
+                  <h4 className="font-brand italic text-foreground tracking-tight leading-none text-xl mb-2">{story.title}</h4>
                   <div className="flex items-center gap-2">
-                    <Clock className="w-3 h-3 text-foreground/20" />
+                    <Clock className="w-3.5 h-3.5 text-foreground/20" />
                     <p className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-widest italic">{story.author}</p>
                   </div>
                 </div>
@@ -218,7 +222,7 @@ export default function HomePage() {
         </section>
 
         {/* ADVENTURE & ACTION SHELF */}
-        <section className="px-6 mb-14">
+        <section className="px-6 mb-16">
           <div className="flex items-center justify-between mb-8">
             <div className="space-y-1">
               <h2 className="text-2xl font-brand italic text-foreground tracking-tighter leading-none">Adventure & Action</h2>
@@ -227,7 +231,7 @@ export default function HomePage() {
             <button className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">View All</button>
           </div>
           
-          <div className="flex gap-8 overflow-x-auto no-scrollbar pb-6 -mx-6 px-6 snap-x">
+          <div className="flex gap-6 overflow-x-auto no-scrollbar pb-6 -mx-6 px-6 snap-x">
             {adventureShelf.map((story) => (
               <div key={story.id} className="min-w-[200px] group cursor-pointer snap-start">
                 <div className="aspect-[2/3] rounded-[2.2rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-5 transition-all group-hover:-translate-y-2 group-hover:shadow-2xl shadow-lg">
@@ -247,9 +251,9 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="px-1">
-                  <h4 className="font-brand italic text-foreground tracking-tight leading-none text-xl mb-1.5">{story.title}</h4>
+                  <h4 className="font-brand italic text-foreground tracking-tight leading-none text-xl mb-2">{story.title}</h4>
                   <div className="flex items-center gap-2">
-                    <Map className="w-3 h-3 text-foreground/20" />
+                    <Map className="w-3.5 h-3.5 text-foreground/20" />
                     <p className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-widest italic">{story.author}</p>
                   </div>
                 </div>
