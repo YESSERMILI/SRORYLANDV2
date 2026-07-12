@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 40 30% 98%; /* Jasmine Cream */
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 199 89% 48%; /* Azure Blue - Mediterranean */
+    --primary: 199 89% 48%; /* Mediterranean Azure */
     --primary-foreground: 210 40% 98%;
-    --secondary: 38 92% 50%; /* Saffron Gold - Sahara */
+    --secondary: 38 92% 50%; /* Tunisian Saffron Gold */
     --secondary-foreground: 222 47% 11%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
@@ -23,7 +23,7 @@
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
     --ring: 199 89% 48%;
-    --radius: 2.5rem;
+    --radius: 2rem;
   }
 }
 
@@ -31,21 +31,29 @@
   * { @apply border-border; }
   body { 
     @apply bg-background text-foreground antialiased selection:bg-primary/20; 
-    background-image: 
-      radial-gradient(at 0% 0%, hsla(199, 89%, 90%, 0.4) 0, transparent 50%), 
-      radial-gradient(at 100% 100%, hsla(38, 92%, 90%, 0.4) 0, transparent 50%);
-    background-attachment: fixed;
   }
 }
 
-.magic-card {
-  @apply bg-white rounded-[3rem] shadow-xl border border-white/50 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2;
+@layer utilities {
+  .font-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+  }
+  
+  .font-body {
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  .text-glow-azure {
+    text-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+  }
+
+  .magical-bg {
+    background: radial-gradient(circle at top right, hsla(199, 89%, 48%, 0.08), transparent 40%),
+                radial-gradient(circle at bottom left, hsla(38, 92%, 50%, 0.08), transparent 40%);
+  }
 }
 
-.btn-magical {
-  @apply px-10 py-5 rounded-full font-black text-lg shadow-lg transition-all active:scale-95 flex items-center justify-center gap-3;
-}
-
-.text-storybook {
-  @apply font-headline tracking-tighter leading-none;
+.magic-btn {
+  @apply px-10 py-6 rounded-full font-brand text-xl shadow-xl transition-all active:scale-95 flex items-center justify-center gap-3 bg-primary text-white hover:bg-primary/90 hover:shadow-primary/30 hover:-translate-y-1;
 }
