@@ -30,10 +30,13 @@ export default function LandingPage() {
   const handleStart = () => setIsDragging(true);
   
   const handleEnd = () => {
+    if (!isDragging) return;
     setIsDragging(false);
+    
     // If slid past 60%, trigger navigation
     if (pixels > maxPath * 0.6) {
       setPixels(maxPath);
+      // Immediate navigation
       router.push("/login");
     } else {
       setPixels(0);
@@ -52,7 +55,6 @@ export default function LandingPage() {
   useEffect(() => {
     const onMove = (e: MouseEvent) => handleMove(e.clientX);
     const onTouchMove = (e: TouchEvent) => {
-      // Prevent scrolling while sliding
       if (e.cancelable) e.preventDefault();
       handleMove(e.touches[0].clientX);
     };
@@ -75,7 +77,7 @@ export default function LandingPage() {
   return (
     <div className="h-[100dvh] w-full flex flex-col items-center justify-between p-8 text-center bg-background overflow-hidden select-none">
       
-      {/* Spacer for top balance */}
+      {/* Top spacing */}
       <div className="h-4" />
 
       <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-12">
@@ -86,7 +88,7 @@ export default function LandingPage() {
         
         <div className="space-y-4 w-full">
           <h1 className="text-5xl font-brand tracking-tighter leading-none uppercase italic whitespace-nowrap text-foreground">
-            STORY<span className="text-primary">LAND</span>
+            STORYLAND
           </h1>
           
           <div className="flex items-center justify-center gap-3 text-secondary font-brand uppercase tracking-[0.2em] text-[10px] italic">
@@ -110,7 +112,7 @@ export default function LandingPage() {
               style={{ opacity: Math.max(0, 1 - (pixels / (maxPath / 2))) }}
             >
               <span className="text-primary font-brand uppercase text-xs tracking-[0.2em]">
-                Slide to Begin
+                Begin Adventure
               </span>
             </div>
 
@@ -140,7 +142,7 @@ export default function LandingPage() {
         </div>
       </div>
 
-      <footer className="w-full flex flex-col items-center gap-2">
+      <footer className="w-full flex flex-col items-center gap-2 mb-4">
         <div className="flex items-center gap-2 text-foreground/30 font-brand uppercase text-[8px] tracking-[0.3em] italic">
           <BookOpen className="w-3 h-3" />
           Discover Tunisia

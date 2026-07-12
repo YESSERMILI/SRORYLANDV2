@@ -17,6 +17,7 @@ export default function LoginPage() {
     e.preventDefault();
     if (phoneNumber.length >= 8 && password.length > 0) {
       setIsSubmitting(true);
+      // Mock navigation
       setTimeout(() => {
         router.push("/onboarding");
       }, 1000);
@@ -26,16 +27,16 @@ export default function LoginPage() {
   return (
     <div className="h-[100dvh] w-full flex flex-col items-center justify-between p-8 bg-background overflow-hidden select-none">
       
-      {/* Top Section */}
+      {/* Header Section */}
       <div className="w-full flex flex-col items-center gap-4 mt-8">
         <div className="w-20 h-20 rounded-[2rem] bg-primary/5 border-2 border-primary/10 flex items-center justify-center text-primary">
           <Lock className="w-10 h-10" />
         </div>
-        <div className="text-center space-y-1">
-          <h1 className="text-4xl font-brand uppercase italic text-foreground tracking-tighter leading-tight">
-            WELCOME <br/><span className="text-primary">BACK</span>
+        <div className="text-center">
+          <h1 className="text-4xl font-brand uppercase italic text-foreground tracking-tighter leading-tight whitespace-nowrap">
+            WELCOME BACK
           </h1>
-          <p className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic">
+          <p className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic mt-2">
             StoryLand Library
           </p>
         </div>
@@ -50,11 +51,12 @@ export default function LoginPage() {
           </label>
           <div className="relative">
             <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-2 pr-3 border-r border-primary/20">
-              <svg width="24" height="16" viewBox="0 0 30 20" className="rounded-sm">
+              <svg width="24" height="16" viewBox="0 0 30 20" className="rounded-sm shadow-sm">
                 <rect width="30" height="20" fill="#E20E17"/>
                 <circle cx="15" cy="10" r="6" fill="#FFF"/>
-                <path d="M16.5 10a4.8 4.8 0 1 1-2.2-4.1 5.5 5.5 0 1 0 0 8.2 4.8 4.8 0 0 1 2.2-4.1z" fill="#E20E17"/>
-                <path d="M14.9 8.5l.3.9h1l-.8.6.3.9-.8-.6-.8.6.3-.9-.8-.6h1z" fill="#E20E17" transform="translate(-0.5, 0.5)"/>
+                <circle cx="15.5" cy="10" r="4.5" fill="#E20E17"/>
+                <circle cx="16.5" cy="10" r="4.5" fill="#FFF"/>
+                <path d="M14.5 8.5l.3.9h.9l-.7.5.3.9-.8-.6-.8.6.3-.9-.7-.5h.9z" fill="#E20E17"/>
               </svg>
               <span className="text-sm font-brand text-foreground/60 font-bold">+216</span>
             </div>
