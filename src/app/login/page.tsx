@@ -1,33 +1,83 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
-import { ChevronRight, Lock, ShieldCheck, HelpCircle, FileText } from "lucide-react";
+import { ChevronRight, Lock, ShieldCheck, HelpCircle, FileText, Sparkles, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function LoginPage() {
   const router = useRouter();
   const [phoneNumber, setPhoneNumber] = useState("");
   const [password, setPassword] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<"idle" | "verifying" | "welcoming" | "opening">("idle");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (phoneNumber.length >= 8 && password.length > 0) {
-      setIsSubmitting(true);
+      setStatus("verifying");
+      // Short delay for the "Syncing" feel
       setTimeout(() => {
-        router.push("/home");
-      }, 1000);
+        setStatus("welcoming");
+      }, 1200);
     }
   };
 
+  useEffect(() => {
+    if (status === "welcoming") {
+      const timer = setTimeout(() => {
+        setStatus("opening");
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+    if (status === "opening") {
+      const timer = setTimeout(() => {
+        router.push("/home");
+      }, 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [status, router]);
+
   return (
-    <div className="h-[100dvh] w-full flex flex-col items-center justify-between p-8 bg-background overflow-hidden select-none">
+    <div className="h-[100dvh] w-full flex flex-col items-center justify-between p-8 bg-background overflow-hidden select-none relative">
       
+      {/* MAGICAL OVERLAY: WELCOME STAGE */}
+      {status === "welcoming" && (
+        <div className="absolute inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-700">
+          <div className="relative">
+            <Sparkles className="absolute -top-12 -left-12 w-8 h-8 text-secondary animate-pulse" />
+            <Sparkles className="absolute -bottom-10 -right-10 w-6 h-6 text-primary animate-bounce" />
+            <h2 className="text-5xl md:text-7xl font-brand italic text-primary tracking-tighter text-center animate-in zoom-in-95 duration-1000 shimmer-text">
+              Welcome<br/>Back
+            </h2>
+          </div>
+          <p className="mt-8 text-foreground/40 font-brand uppercase tracking-[0.4em] text-[10px] italic animate-pulse">
+            Opening your story...
+          </p>
+        </div>
+      )}
+
+      {/* MAGICAL OVERLAY: BOOK OPENING STAGE */}
+      {status === "opening" && (
+        <div className="absolute inset-0 z-[200] perspective-[1500px] flex overflow-hidden">
+          {/* Left Page */}
+          <div className="w-1/2 h-full bg-primary relative origin-left animate-book-left shadow-2xl z-20 flex items-center justify-end pr-8">
+             <div className="w-1 h-3/4 bg-white/10 rounded-full" />
+          </div>
+          {/* Right Page */}
+          <div className="w-1/2 h-full bg-primary relative origin-right animate-book-right shadow-2xl z-10 flex items-center justify-start pl-8">
+             <div className="w-1 h-3/4 bg-white/10 rounded-full" />
+          </div>
+        </div>
+      )}
+
       {/* Top Section: Branding */}
-      <div className="w-full flex flex-col items-center gap-6 mt-6">
+      <div className={cn(
+        "w-full flex flex-col items-center gap-6 mt-6 transition-all duration-700",
+        status !== "idle" && "opacity-0 scale-95"
+      )}>
         <div className="w-20 h-20 rounded-[2rem] bg-primary/5 border-2 border-primary/10 flex items-center justify-center text-primary">
           <Lock className="w-10 h-10" />
         </div>
@@ -42,8 +92,10 @@ export default function LoginPage() {
       </div>
 
       {/* Middle Section: Form */}
-      <form onSubmit={handleLogin} className="w-full max-w-sm flex flex-col gap-5">
-        
+      <form onSubmit={handleLogin} className={cn(
+        "w-full max-w-sm flex flex-col gap-5 transition-all duration-700",
+        status !== "idle" && "opacity-0 translate-y-4"
+      )}>
         <div className="space-y-2">
           <label className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest pl-2 italic">
             Phone Number
@@ -90,7 +142,7 @@ export default function LoginPage() {
           <div className="flex justify-end pr-2">
             <button type="button" className="text-[9px] font-brand font-bold text-foreground/40 uppercase hover:text-primary transition-colors flex items-center gap-1 italic">
               <HelpCircle className="w-3 h-3" />
-              Forgot Password?
+              Forgot?
             </button>
           </div>
         </div>
@@ -98,17 +150,20 @@ export default function LoginPage() {
         <div className="pt-2">
           <button 
             type="submit"
-            disabled={phoneNumber.length < 8 || !password || isSubmitting}
+            disabled={phoneNumber.length < 8 || !password || status === "verifying"}
             className="w-full h-16 bg-primary text-white rounded-2xl font-brand uppercase italic tracking-[0.2em] text-sm flex items-center justify-between px-8 active:scale-95 transition-all disabled:opacity-20 group"
           >
-            <span>{isSubmitting ? "Syncing..." : "Login"}</span>
-            <ChevronRight className={cn("w-6 h-6 transition-transform", !isSubmitting && "group-hover:translate-x-1")} />
+            <span>{status === "verifying" ? "Syncing..." : "Open Library"}</span>
+            <ChevronRight className={cn("w-6 h-6 transition-transform", status === "idle" && "group-hover:translate-x-1")} />
           </button>
         </div>
       </form>
 
-      {/* Bottom Section: Footer Links & Security */}
-      <div className="w-full max-w-sm flex flex-col items-center gap-6 mb-6">
+      {/* Bottom Section */}
+      <div className={cn(
+        "w-full max-w-sm flex flex-col items-center gap-6 mb-6 transition-all duration-700",
+        status !== "idle" && "opacity-0"
+      )}>
         <div className="flex items-center gap-2 text-[9px] font-brand font-bold uppercase tracking-[0.2em] text-primary italic">
           <ShieldCheck className="w-4 h-4" />
           Secure Access Verified
@@ -125,6 +180,37 @@ export default function LoginPage() {
           </button>
         </div>
       </div>
+
+      <style jsx global>{`
+        @keyframes shimmer {
+          0% { background-position: -200% center; }
+          100% { background-position: 200% center; }
+        }
+        .shimmer-text {
+          background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--primary)));
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: shimmer 3s linear infinite;
+        }
+        @keyframes book-left {
+          0% { transform: rotateY(0deg); opacity: 1; }
+          100% { transform: rotateY(-110deg); opacity: 0.5; }
+        }
+        @keyframes book-right {
+          0% { transform: rotateY(0deg); opacity: 1; }
+          100% { transform: rotateY(110deg); opacity: 0.5; }
+        }
+        .animate-book-left {
+          animation: book-left 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+        }
+        .animate-book-right {
+          animation: book-right 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+        }
+        .perspective-1500 {
+          perspective: 1500px;
+        }
+      `}</style>
     </div>
   );
 }

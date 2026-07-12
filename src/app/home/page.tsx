@@ -1,171 +1,152 @@
+
 "use client";
 
 import { SceneContainer } from "@/components/game/SceneContainer";
 import { NavBar } from "@/components/game/NavBar";
 import { useGameData } from "@/hooks/use-game-data";
 import { 
-  Coins, 
-  Ticket, 
-  Zap, 
-  LogOut,
-  ArrowUpRight,
-  Trophy,
-  Shield,
-  Flame,
-  Globe,
-  Activity
+  BookOpen, 
+  Sparkles, 
+  Search, 
+  Heart, 
+  Clock, 
+  Star,
+  ChevronRight,
+  Bookmark
 } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
+const FEATURED_STORIES = [
+  { id: 1, title: "The Jasmine Queen", author: "Tunisian Folk", category: "Fantasy", rating: 4.8 },
+  { id: 2, title: "Atlas Giants", author: "Ancient Tale", category: "Mythology", rating: 4.9 },
+  { id: 3, title: "The Hidden Oasis", author: "Desert Mystery", category: "Adventure", rating: 4.7 }
+];
+
 export default function HomePage() {
-  const { data, logout } = useGameData();
+  const { data } = useGameData();
 
   return (
-    <SceneContainer className="md:pl-24 pb-24 md:pb-0">
-      <NavBar />
+    <div className="min-h-screen bg-background flex flex-col items-center p-6 md:p-10 select-none animate-in fade-in duration-1000">
       
-      <main className="max-w-6xl mx-auto p-4 md:p-10 flex flex-col gap-8 w-full animate-in fade-in duration-700">
+      {/* HEADER AREA */}
+      <header className="w-full max-w-4xl flex items-center justify-between mb-12">
+        <div className="flex flex-col">
+          <p className="text-[10px] font-brand font-bold text-primary uppercase tracking-[0.3em] italic">
+            Reader ID: {data.username}
+          </p>
+          <h1 className="text-3xl font-brand italic text-foreground tracking-tighter">
+            Library of Wonders
+          </h1>
+        </div>
+        <div className="w-12 h-12 rounded-2xl bg-primary/5 border-2 border-primary/10 flex items-center justify-center text-primary">
+          <BookOpen className="w-6 h-6" />
+        </div>
+      </header>
+
+      {/* SEARCH BAR */}
+      <div className="w-full max-w-4xl mb-12 relative group">
+        <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-foreground/20 group-focus-within:text-primary transition-colors" />
+        <input 
+          type="text" 
+          placeholder="Search for magic..."
+          className="w-full h-16 bg-primary/5 border-2 border-primary/10 rounded-[1.8rem] pl-16 pr-8 font-brand text-lg focus:border-primary outline-none transition-all placeholder:text-foreground/10"
+        />
+      </div>
+
+      <main className="w-full max-w-4xl space-y-16 pb-24">
         
-        {/* HUD HEADER */}
-        <header className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-primary/5 border border-primary/20 flex items-center justify-center">
-              <Shield className="w-6 h-6 text-primary" />
-            </div>
-            <div>
-              <p className="text-technical">CMD_ACTIVE</p>
-              <h1 className="text-2xl md:text-3xl text-impact text-white">COMMAND_CENTER</h1>
-            </div>
+        {/* DISCOVER SECTION */}
+        <section className="space-y-6">
+          <div className="flex items-center justify-between px-2">
+            <h2 className="text-xl font-brand italic text-foreground uppercase tracking-tighter flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-secondary" /> Discover
+            </h2>
+            <button className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic">View All</button>
           </div>
           
-          <button onClick={logout} className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-destructive/10 hover:text-destructive transition-all">
-            <LogOut className="w-4 h-4" />
-          </button>
-        </header>
-
-        {/* DASHBOARD GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          
-          {/* PROFILE NODE */}
-          <div className="md:col-span-5 lg:col-span-4 hud-glass p-8 rounded-[2.5rem] flex flex-col justify-between hud-border">
-            <div className="space-y-8">
-              <div className="flex items-center gap-6">
-                <div className="w-20 h-20 rounded-[1.8rem] border-2 border-primary/20 p-1 relative bg-black/60 overflow-hidden shadow-2xl">
-                  <img src={data.avatar} alt="Avatar" className="w-full h-full object-cover rounded-[1.4rem]" />
-                  <div className="absolute -bottom-1 -right-1 bg-primary text-black text-[9px] font-black px-2 py-0.5 rounded italic">LVL {data.level}</div>
-                </div>
-                <div className="space-y-1">
-                  <h2 className="text-2xl text-impact text-white leading-tight">{data.username}</h2>
-                  <div className="flex items-center gap-2 text-primary/60 font-mono text-[9px] uppercase tracking-wider">
-                    <Flame className="w-3.5 h-3.5" />
-                    {data.streak} DAY STREAK
+          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x">
+            {FEATURED_STORIES.map((story) => (
+              <div 
+                key={story.id}
+                className="min-w-[280px] h-[380px] bg-primary/5 border-2 border-primary/10 rounded-[2.5rem] p-8 flex flex-col justify-between snap-start group hover:border-primary transition-all relative overflow-hidden"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <span className="px-3 py-1 bg-secondary/10 border border-secondary/20 rounded-full text-[8px] font-brand font-bold text-secondary uppercase tracking-widest">
+                      {story.category}
+                    </span>
                   </div>
+                  <h3 className="text-4xl font-brand italic text-foreground leading-none tracking-tighter group-hover:text-primary transition-colors">
+                    {story.title}
+                  </h3>
+                  <p className="text-[10px] font-brand font-bold text-foreground/30 uppercase tracking-widest">{story.author}</p>
                 </div>
-              </div>
 
-              <div className="space-y-3">
-                <div className="flex justify-between text-technical">
-                  <span>XP_PROGRESS</span>
-                  <span className="text-white/40">{data.xp % 1000} / 1000</span>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1 text-secondary">
+                    <Star className="w-4 h-4 fill-secondary" />
+                    <span className="text-sm font-brand font-bold">{story.rating}</span>
+                  </div>
+                  <button className="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center active:scale-90 transition-all">
+                    <Bookmark className="w-5 h-5" />
+                  </button>
                 </div>
-                <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
-                  <div className="h-full bg-primary transition-all duration-1000 shadow-[0_0_15px_rgba(6,182,212,0.6)]" style={{ width: `${(data.xp % 1000) / 10}%` }} />
-                </div>
               </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 pt-8 border-t border-white/5 mt-8">
-              <div className="space-y-1">
-                <p className="text-technical">MATCHES</p>
-                <p className="text-2xl text-impact text-white">{data.stats.battles}</p>
-              </div>
-              <div className="space-y-1 text-right">
-                <p className="text-technical">WIN_RATE</p>
-                <p className="text-2xl text-impact text-secondary">{data.stats.winRate}%</p>
-              </div>
-            </div>
+            ))}
           </div>
+        </section>
 
-          {/* INSTANT ARENA ACTION */}
-          <Link href="/play" className="md:col-span-7 lg:col-span-5 relative hud-glass p-10 rounded-[2.5rem] flex flex-col justify-between overflow-hidden group bg-primary/5 hud-border hover:scale-[1.01] transition-all">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700" />
-            
-            <div className="space-y-6 relative z-10">
-              <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center shadow-[0_0_40px_rgba(6,182,212,0.3)] group-hover:scale-110 transition-transform">
-                <Zap className="w-7 h-7 text-black fill-black" />
-              </div>
-              <div className="space-y-1">
-                <span className="text-technical">OPERATIONAL_MODE</span>
-                <h3 className="text-7xl md:text-9xl text-impact text-white">PLAY<br/>NOW</h3>
-              </div>
-            </div>
-            
-            <div className="flex items-center justify-between mt-12 relative z-10">
-              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-black/40 border border-white/5 text-[9px] font-mono text-white/40">
-                <Globe className="w-3.5 h-3.5 text-primary animate-pulse" />
-                14.2K PLAYERS_SYNCED
-              </div>
-              <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-primary group-hover:text-black group-hover:border-primary transition-all">
-                <ArrowUpRight className="w-6 h-6" />
-              </div>
-            </div>
-          </Link>
-
-          {/* ASSET NODES */}
-          <div className="md:col-span-12 lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-4">
-            <div className="hud-glass p-8 rounded-[2rem] flex flex-col justify-center gap-2 border-secondary/10 bg-secondary/5 hud-border">
-              <div className="flex items-center justify-between">
-                <Coins className="w-6 h-6 text-secondary" />
-                <span className="text-technical text-secondary/40">CREDITS</span>
-              </div>
-              <p className="text-3xl text-impact text-white">{data.coins.toLocaleString()}</p>
-            </div>
-            
-            <div className="hud-glass p-8 rounded-[2rem] flex flex-col justify-center gap-2 border-primary/10 bg-primary/5 hud-border">
-              <div className="flex items-center justify-between">
-                <Ticket className="w-6 h-6 text-primary" />
-                <span className="text-technical text-primary/40">ARENA_PASSES</span>
-              </div>
-              <p className="text-3xl text-impact text-white">{data.tickets}</p>
-            </div>
+        {/* READING LOG */}
+        <section className="space-y-6">
+           <div className="flex items-center gap-2 px-2">
+            <Clock className="w-4 h-4 text-primary" />
+            <h2 className="text-xl font-brand italic text-foreground uppercase tracking-tighter">Your Journey</h2>
           </div>
-        </div>
-
-        {/* SECONDARY NODES */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12">
-          <Link href="/events" className="hud-glass relative h-56 rounded-[2.5rem] overflow-hidden group hud-border">
-            <img src="https://picsum.photos/seed/cyber/1200/500" className="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:opacity-30 transition-all duration-1000 grayscale group-hover:grayscale-0" alt="Events" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/20 to-transparent p-10 flex flex-col justify-between z-10">
-              <div className="space-y-2">
-                <div className="inline-flex px-3 py-1 rounded bg-secondary/10 border border-secondary/30 text-secondary text-[9px] font-black uppercase italic">LIVE_CIRCUIT</div>
-                <h3 className="text-5xl text-impact text-white">GRAND_SLAM</h3>
-              </div>
-              <div className="flex items-center gap-3">
-                 <span className="text-technical">COLLECT_RARE_ASSETS</span>
-                 <ArrowUpRight className="w-4 h-4 text-primary" />
-              </div>
-            </div>
-          </Link>
-
-          <Link href="/leaderboards" className="hud-glass p-10 rounded-[2.5rem] flex items-center justify-between group hud-border">
-            <div className="space-y-6">
-              <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-center group-hover:bg-primary transition-all duration-300">
-                <Trophy className="w-7 h-7 text-white group-hover:text-black" />
-              </div>
-              <div>
-                <p className="text-technical">GLOBAL_RANK</p>
-                <h4 className="text-4xl text-impact text-white">TOP 4%</h4>
-              </div>
-            </div>
-            <div className="text-right">
-              <span className="text-[10px] font-mono text-white/20 block mb-1">DIVISION</span>
-              <span className="text-4xl text-impact text-primary italic">{data.rank}</span>
-            </div>
-          </Link>
-        </div>
+          
+          <div className="grid grid-cols-1 gap-4">
+             <div className="p-6 rounded-[2rem] bg-primary/5 border-2 border-primary/10 flex items-center justify-between">
+                <div className="flex items-center gap-6">
+                   <div className="w-16 h-16 rounded-2xl bg-background border border-primary/10 flex items-center justify-center">
+                      <BookOpen className="w-8 h-8 text-primary/40" />
+                   </div>
+                   <div>
+                      <h4 className="text-lg font-brand italic text-foreground leading-tight">Current Level</h4>
+                      <p className="text-[10px] font-brand font-bold text-primary uppercase tracking-[0.2em] italic">Young Scholar</p>
+                   </div>
+                </div>
+                <div className="text-right">
+                   <p className="text-2xl font-brand italic text-primary tracking-tighter">LVL {data.level}</p>
+                   <div className="w-24 h-1.5 bg-primary/10 rounded-full mt-2">
+                      <div className="h-full bg-primary rounded-full" style={{ width: '40%' }} />
+                   </div>
+                </div>
+             </div>
+          </div>
+        </section>
 
       </main>
-    </SceneContainer>
+
+      {/* NAVIGATION BAR - CUSTOM STORYLAND VERSION */}
+      <nav className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-background/80 backdrop-blur-xl border-2 border-primary/10 h-20 px-8 rounded-[2rem] flex items-center gap-12 z-50 shadow-2xl">
+         <button className="text-primary"><BookOpen className="w-6 h-6" /></button>
+         <button className="text-foreground/20 hover:text-primary transition-colors"><Search className="w-6 h-6" /></button>
+         <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg active:scale-90 transition-all">
+            <Sparkles className="w-5 h-5" />
+         </div>
+         <button className="text-foreground/20 hover:text-primary transition-colors"><Heart className="w-6 h-6" /></button>
+         <button className="text-foreground/20 hover:text-primary transition-colors"><Clock className="w-6 h-6" /></button>
+      </nav>
+
+      <style jsx global>{`
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
+    </div>
   );
 }
