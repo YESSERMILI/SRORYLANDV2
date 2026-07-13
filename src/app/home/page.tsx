@@ -9,29 +9,24 @@ import {
   Bookmark,
   ChevronRight,
   Compass,
-  Star,
-  Clock,
   Sparkles,
   Map,
   Zap,
   Coffee,
   Sword,
-  Shield
+  Shield,
+  Clock
 } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 
 export default function HomePage() {
-  const { data } = useGameData();
+  const { data, isLoaded } = useGameData();
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
 
-  // Reference images from the central store
+  // Safely find images
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-jasmine");
-  const teenCatImage = PlaceHolderImages.find(img => img.id === "cat-teens");
-  const mysteryCatImage = PlaceHolderImages.find(img => img.id === "cat-mystery");
-  const magicCatImage = PlaceHolderImages.find(img => img.id === "cat-magic");
-  const animalCatImage = PlaceHolderImages.find(img => img.id === "cat-animals");
   const forestImage = PlaceHolderImages.find(img => img.id === "story-forest");
   const castleImage = PlaceHolderImages.find(img => img.id === "story-castle");
 
@@ -52,10 +47,10 @@ export default function HomePage() {
   ];
 
   const GENRES = [
-    { name: "Mystery", img: mysteryCatImage, icon: Search },
-    { name: "Magic", img: magicCatImage, icon: Sparkles },
-    { name: "Animals", img: animalCatImage, icon: Compass },
-    { name: "Sci-Fi", img: teenCatImage, icon: Map },
+    { name: "Mystery", img: PlaceHolderImages.find(i => i.id === "cat-mystery"), icon: Search },
+    { name: "Magic", img: PlaceHolderImages.find(i => i.id === "cat-magic"), icon: Sparkles },
+    { name: "Animals", img: PlaceHolderImages.find(i => i.id === "cat-animals"), icon: Compass },
+    { name: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "cat-teens"), icon: Map },
     { name: "Adventure", img: forestImage, icon: Sword },
     { name: "Fantasy", img: castleImage, icon: Shield },
   ];
@@ -65,8 +60,10 @@ export default function HomePage() {
     return ALL_STORIES.filter(s => s.moods.includes(selectedMood));
   }, [selectedMood, ALL_STORIES]);
 
+  if (!isLoaded) return null;
+
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center select-none animate-in fade-in duration-700 overflow-hidden">
+    <div className="min-h-screen bg-background flex flex-col items-center select-none animate-in fade-in duration-700 overflow-x-hidden">
       
       {/* HEADER */}
       <header className="w-full max-w-4xl px-6 pt-12 pb-6 flex items-center justify-between">
@@ -95,12 +92,12 @@ export default function HomePage() {
         />
       </div>
 
-      <main className="w-full max-w-4xl flex-1 overflow-y-auto no-scrollbar pb-32">
+      <main className="w-full max-w-4xl flex-1 pb-32 overflow-x-hidden">
         
         {/* MOOD SELECTION */}
         <section className="px-6 mb-12">
           <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic mb-4">Explore by Mood</h2>
-          <div className="flex gap-3 overflow-x-auto no-scrollbar">
+          <div className="flex gap-3 overflow-x-auto no-scrollbar py-1">
             {MOODS.map((mood, i) => (
               <button 
                 key={i} 
@@ -316,16 +313,6 @@ export default function HomePage() {
          <button className="text-foreground/20 hover:text-primary transition-all active:scale-90"><Bookmark className="w-5 h-5" /></button>
          <button className="text-foreground/20 hover:text-primary transition-all active:scale-90"><Clock className="w-5 h-5" /></button>
       </nav>
-
-      <style jsx global>{`
-        .no-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-        .no-scrollbar {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}</style>
     </div>
   );
 }
