@@ -12,8 +12,8 @@ import {
   Coffee,
   Clock,
   User,
-  Map,
-  Compass
+  Compass,
+  Sword
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -216,9 +216,43 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ADVENTURE & ACTION */}
+        <section>
+          <div className="flex items-center justify-between mb-6">
+            <div className="space-y-0.5">
+              <h2 className="text-xl font-brand italic text-foreground tracking-tighter leading-none flex items-center gap-2">
+                <Compass className="w-5 h-5 text-secondary" /> Adventure & Action
+              </h2>
+              <p className="text-[8px] font-brand font-bold text-foreground/30 uppercase tracking-[0.2em] italic">For the brave explorers</p>
+            </div>
+          </div>
+          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-6 px-6">
+            {ALL_STORIES.filter(s => s.moods.includes("Adventure")).map((story) => (
+              <div key={story.id} className="min-w-[160px] group cursor-pointer">
+                <div className="aspect-[2/3] rounded-[1.8rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-4 transition-all group-hover:-translate-y-1 group-hover:shadow-xl shadow-md">
+                  {story.img && (
+                    <Image 
+                      src={story.img.imageUrl} 
+                      alt={story.title} 
+                      fill 
+                      className="object-cover" 
+                      data-ai-hint={story.img.imageHint}
+                    />
+                  )}
+                </div>
+                <div className="px-1 text-center">
+                  <h4 className="font-brand italic text-foreground tracking-tight leading-none text-base mb-1.5">{story.title}</h4>
+                  <p className="text-[9px] font-brand font-bold text-foreground/40 uppercase tracking-widest italic">{story.author}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
       </main>
 
       <NavBar />
     </div>
   );
 }
+
