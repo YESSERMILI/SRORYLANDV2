@@ -15,7 +15,8 @@ import {
   Coffee,
   Sword,
   Shield,
-  Clock
+  Clock,
+  User
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -76,13 +77,8 @@ export default function HomePage() {
             Library of Wonders
           </p>
         </div>
-        <Link href="/profile" className="w-12 h-12 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center text-primary shadow-sm relative overflow-hidden group hover:border-primary transition-all">
-          <Image 
-            src={data.avatar} 
-            alt="Profile" 
-            fill 
-            className="object-cover group-hover:scale-110 transition-transform" 
-          />
+        <Link href="/profile" className="w-12 h-12 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center text-primary shadow-sm hover:bg-primary hover:text-white transition-all">
+          <User className="w-6 h-6" />
         </Link>
       </header>
 
@@ -237,7 +233,7 @@ export default function HomePage() {
             <button className="text-[9px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">View All</button>
           </div>
           
-          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2 px-1">
             {ALL_STORIES.slice(0, 3).map((story) => (
               <div key={story.id} className="min-w-[160px] group cursor-pointer">
                 <div className="aspect-[2/3] rounded-[1.8rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-4 transition-all group-hover:-translate-y-1 group-hover:shadow-xl shadow-md">
@@ -278,7 +274,7 @@ export default function HomePage() {
             <button className="text-[9px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">View All</button>
           </div>
           
-          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2 px-1">
             {ALL_STORIES.slice(3).map((story) => (
               <div key={story.id} className="min-w-[160px] group cursor-pointer">
                 <div className="aspect-[2/3] rounded-[1.8rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-4 transition-all group-hover:-translate-y-1 group-hover:shadow-xl shadow-md">
