@@ -25,24 +25,27 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (status === "welcoming") {
-      // Restore the longer "charging" message duration
+      // Increased "welcoming" speed to feel more substantial
       const timer = setTimeout(() => {
         setStatus("opening");
-      }, 1500); 
+      }, 2500); 
       return () => clearTimeout(timer);
     }
     if (status === "opening") {
-      // Balance the reveal timing to 900ms (within 1.5s animation)
-      // This allows the white background to blend perfectly with the reveal
+      // Trigger navigation towards the end of the 1.5s book animation
+      // Balanced to allow the fade-out to feel seamless
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 900); 
+      }, 1200); 
       return () => clearTimeout(timer);
     }
   }, [status, router]);
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col items-center justify-between p-8 bg-background overflow-hidden select-none relative">
+    <div className={cn(
+      "h-[100dvh] w-full flex flex-col items-center justify-between p-8 bg-background overflow-hidden select-none relative transition-opacity duration-1000",
+      status === "opening" && "opacity-0"
+    )}>
       
       {/* MAGICAL WELCOME STAGE */}
       {status === "welcoming" && (
@@ -56,7 +59,7 @@ export default function LoginPage() {
         </div>
       )}
 
-      {/* MAGICAL BOOK OPENING STAGE - Restored bg-background (white) */}
+      {/* MAGICAL BOOK OPENING STAGE */}
       {status === "opening" && (
         <div className="absolute inset-0 z-[200] perspective-[2000px] flex overflow-hidden pointer-events-none bg-background">
           {/* Left Page Stack */}
