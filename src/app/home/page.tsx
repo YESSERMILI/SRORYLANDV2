@@ -63,7 +63,7 @@ export default function HomePage() {
   if (!isLoaded) return null;
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center select-none animate-in fade-in duration-700 overflow-x-hidden">
+    <div className="min-h-screen bg-background flex flex-col items-center select-none overflow-x-hidden">
       
       {/* HEADER */}
       <header className="w-full max-w-4xl px-6 pt-12 pb-6 flex items-center justify-between">

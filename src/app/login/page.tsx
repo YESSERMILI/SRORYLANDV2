@@ -26,17 +26,18 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (status === "welcoming") {
-      // Increased delay to make the "Welcome Back" text feel like it's charging longer
+      // "Charging" the welcome message
       const timer = setTimeout(() => {
         setStatus("opening");
-      }, 2000); 
+      }, 1500); 
       return () => clearTimeout(timer);
     }
     if (status === "opening") {
-      // Matches the 1.5s animation duration in CSS
+      // Start navigation SOONER (600ms) while animation is 1.5s
+      // This makes the reveal feel instant as the book is still swinging open
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 1500); 
+      }, 600); 
       return () => clearTimeout(timer);
     }
   }, [status, router]);
@@ -50,7 +51,7 @@ export default function LoginPage() {
           <h2 className="text-4xl md:text-6xl font-brand italic text-primary tracking-tighter text-center whitespace-nowrap animate-in zoom-in-95 duration-700">
             Welcome Back
           </h2>
-          <div className="mt-8 h-1 w-24 bg-primary/20 rounded-full overflow-hidden">
+          <div className="mt-8 h-1.5 w-32 bg-primary/10 rounded-full overflow-hidden">
              <div className="h-full bg-primary animate-shimmer" style={{ width: '40%' }} />
           </div>
         </div>
@@ -58,18 +59,18 @@ export default function LoginPage() {
 
       {/* MAGICAL BOOK OPENING STAGE */}
       {status === "opening" && (
-        <div className="absolute inset-0 z-[200] perspective-[2000px] flex overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 z-[200] perspective-[2000px] flex overflow-hidden pointer-events-none bg-black">
           {/* Left Page Stack */}
-          <div className="w-1/2 h-full bg-primary relative origin-left animate-book-left shadow-2xl z-20 flex items-center justify-end">
-             <div className="absolute inset-y-0 right-0 w-4 bg-white/20 border-r border-black/10" />
-             <div className="absolute inset-y-4 right-2 w-1 bg-white/10 rounded-full" />
-             <div className="absolute inset-y-12 right-4 w-0.5 bg-white/5 rounded-full" />
+          <div className="w-1/2 h-full bg-primary relative origin-left animate-book-left shadow-[20px_0_50px_rgba(0,0,0,0.5)] z-20 flex items-center justify-end">
+             <div className="absolute inset-y-0 right-0 w-6 bg-white/10 border-r border-black/10" />
+             <div className="absolute inset-y-0 right-2 w-1 bg-white/5 rounded-full" />
+             <div className="absolute inset-y-0 right-4 w-0.5 bg-white/5 rounded-full" />
           </div>
           {/* Right Page Stack */}
-          <div className="w-1/2 h-full bg-primary relative origin-right animate-book-right shadow-2xl z-10 flex items-center justify-start">
-             <div className="absolute inset-y-0 left-0 w-4 bg-white/20 border-l border-black/10" />
-             <div className="absolute inset-y-4 left-2 w-1 bg-white/10 rounded-full" />
-             <div className="absolute inset-y-12 left-4 w-0.5 bg-white/5 rounded-full" />
+          <div className="w-1/2 h-full bg-primary relative origin-right animate-book-right shadow-[-20px_0_50px_rgba(0,0,0,0.5)] z-10 flex items-center justify-start">
+             <div className="absolute inset-y-0 left-0 w-6 bg-white/10 border-l border-black/10" />
+             <div className="absolute inset-y-0 left-2 w-1 bg-white/5 rounded-full" />
+             <div className="absolute inset-y-0 left-4 w-0.5 bg-white/5 rounded-full" />
           </div>
         </div>
       )}
@@ -103,14 +104,7 @@ export default function LoginPage() {
           </label>
           <div className="relative">
             <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-2 pr-3 border-r border-primary/20">
-              <svg width="24" height="16" viewBox="0 0 30 20" className="rounded-sm shadow-sm">
-                <rect width="30" height="20" fill="#E20E17"/>
-                <circle cx="15" cy="10" r="6" fill="#FFF"/>
-                <path d="M15 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm2 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" fill="#E20E17"/>
-                <circle cx="15.5" cy="10" r="3" fill="#E20E17"/>
-                <circle cx="16.5" cy="10" r="3" fill="#FFF"/>
-                <path d="M14 9.5l.3.8h.8l-.7.5.3.8-.7-.6-.7.6.3-.8-.7-.5h.8z" fill="#E20E17"/>
-              </svg>
+              <div className="w-6 h-4 bg-primary/20 rounded-sm overflow-hidden" />
               <span className="text-sm font-brand text-foreground/60 font-bold">+216</span>
             </div>
             <Input 
@@ -186,13 +180,11 @@ export default function LoginPage() {
       <style jsx global>{`
         @keyframes book-left {
           0% { transform: rotateY(0deg); opacity: 1; }
-          30% { opacity: 1; }
-          100% { transform: rotateY(-110deg); opacity: 0; }
+          100% { transform: rotateY(-130deg); opacity: 0; }
         }
         @keyframes book-right {
           0% { transform: rotateY(0deg); opacity: 1; }
-          30% { opacity: 1; }
-          100% { transform: rotateY(110deg); opacity: 0; }
+          100% { transform: rotateY(130deg); opacity: 0; }
         }
         @keyframes shimmer {
           0% { transform: translateX(-100%); }
@@ -206,9 +198,6 @@ export default function LoginPage() {
         }
         .animate-shimmer {
           animation: shimmer 1.5s infinite;
-        }
-        .perspective-2000 {
-          perspective: 2000px;
         }
       `}</style>
     </div>
