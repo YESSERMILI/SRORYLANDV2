@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { 
   ChevronLeft, 
@@ -20,21 +20,13 @@ import { cn } from "@/lib/utils";
 /**
  * @fileOverview The detail view for a specific story.
  * Fixed non-scrollable layout optimized for a mobile viewport.
+ * Removed entry animation for a direct loading experience.
  */
 
 export default function StoryDetailPage() {
   const router = useRouter();
   const params = useParams();
   const id = params.id as string;
-  const [isOpening, setIsOpening] = useState(true);
-
-  useEffect(() => {
-    // Increased duration for a more noticeable and calm transition
-    const timer = setTimeout(() => {
-      setIsOpening(false);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
 
   // Mock data retrieval based on ID
   const story = useMemo(() => {
@@ -54,22 +46,6 @@ export default function StoryDetailPage() {
   return (
     <div className="h-[100dvh] w-full bg-background flex flex-col items-center select-none overflow-hidden relative">
       
-      {/* ENHANCED PAGE LOADER */}
-      {isOpening && (
-        <div className="absolute inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-out fade-out duration-1000 fill-mode-forwards">
-          <div className="relative flex flex-col items-center gap-6 animate-in zoom-in-95 duration-700">
-            <div className="w-24 h-24 rounded-[2rem] bg-primary/5 border border-primary/10 flex items-center justify-center text-primary shadow-xl">
-              <BookOpen className="w-12 h-12 animate-pulse" />
-            </div>
-            <div className="space-y-1 text-center">
-              <p className="text-[10px] font-brand font-bold text-primary uppercase tracking-[0.4em] italic animate-pulse">
-                Consulting Archives
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* IMMERSIVE HERO HEADER - 40% height */}
       <div className="w-full h-[40dvh] relative overflow-hidden group shrink-0">
         {imageData && (
