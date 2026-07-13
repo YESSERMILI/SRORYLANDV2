@@ -4,12 +4,13 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
-import { ChevronRight, Lock, ShieldCheck, HelpCircle, FileText, Sparkles } from "lucide-react";
+import { ChevronRight, Lock, ShieldCheck, HelpCircle, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
  * @fileOverview Login page for StoryLand.
- * Features a high-fidelity 'Celestial Bloom' transition instead of the previous book animation.
+ * Features a high-fidelity 'Celestial Bloom' transition.
+ * Updated for professional transparency and seamless UI exit.
  */
 
 export default function LoginPage() {
@@ -32,13 +33,13 @@ export default function LoginPage() {
     if (status === "welcoming") {
       const timer = setTimeout(() => {
         setStatus("opening");
-      }, 2000); 
+      }, 1500); 
       return () => clearTimeout(timer);
     }
     if (status === "opening") {
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 1600); 
+      }, 1200); 
       return () => clearTimeout(timer);
     }
   }, [status, router]);
@@ -48,57 +49,60 @@ export default function LoginPage() {
       
       {/* MAGICAL WELCOME STAGE */}
       {status === "welcoming" && (
-        <div className="absolute inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in duration-500 px-6">
-          <h2 className="text-4xl md:text-6xl font-brand italic text-primary tracking-tighter text-center whitespace-nowrap animate-in zoom-in-95 duration-700">
-            Welcome Back
-          </h2>
-          <div className="mt-8 h-1.5 w-32 bg-primary/10 rounded-full overflow-hidden">
+        <div className="absolute inset-0 z-[100] flex flex-col items-center justify-center animate-in fade-in duration-700 px-6 pointer-events-none">
+          <div className="relative">
+             <div className="absolute inset-0 bg-primary/10 blur-3xl rounded-full scale-150 animate-pulse" />
+             <h2 className="text-4xl md:text-6xl font-brand italic text-primary tracking-tighter text-center whitespace-nowrap relative z-10 animate-in zoom-in-95 slide-in-from-bottom-4 duration-1000">
+               Welcome Back
+             </h2>
+          </div>
+          <div className="mt-8 h-1 w-32 bg-primary/10 rounded-full overflow-hidden relative z-10">
              <div className="h-full bg-primary animate-shimmer" style={{ width: '100%' }} />
           </div>
         </div>
       )}
 
-      {/* NEW CELESTIAL BLOOM ANIMATION */}
+      {/* NEW CELESTIAL BLOOM ANIMATION - NOW TRANSPARENT */}
       {status === "opening" && (
-        <div className="absolute inset-0 z-[200] flex items-center justify-center bg-background pointer-events-none">
+        <div className="absolute inset-0 z-[200] flex items-center justify-center pointer-events-none">
           <div className="relative flex items-center justify-center">
             {/* Core Bloom Ring */}
-            <div className="absolute w-4 h-4 rounded-full bg-primary animate-bloom shadow-[0_0_100px_rgba(var(--primary),0.8)]" />
-            <div className="absolute w-4 h-4 rounded-full border-4 border-primary/20 animate-bloom-delayed" />
+            <div className="absolute w-4 h-4 rounded-full bg-primary animate-bloom shadow-[0_0_150px_rgba(var(--primary),1)]" />
+            <div className="absolute w-4 h-4 rounded-full border-[10px] border-primary/40 animate-bloom-delayed" />
             
             {/* Starburst Particles */}
-            {[...Array(40)].map((_, i) => (
+            {[...Array(50)].map((_, i) => (
               <div 
                 key={i}
                 className="absolute w-1 h-1 bg-primary rounded-full animate-starburst"
                 style={{
-                  '--angle': `${(i * 360) / 40}deg`,
-                  '--dist': `${150 + Math.random() * 400}px`,
-                  '--size': `${Math.random() * 4 + 2}px`,
-                  animationDelay: `${Math.random() * 0.4}s`
+                  '--angle': `${(i * 360) / 50}deg`,
+                  '--dist': `${300 + Math.random() * 600}px`,
+                  '--size': `${Math.random() * 6 + 2}px`,
+                  animationDelay: `${Math.random() * 0.3}s`
                 } as any}
               />
             ))}
           </div>
           
-          {/* Final Transition Flash */}
-          <div className="absolute inset-0 bg-primary opacity-0 animate-final-flash" />
+          {/* Radial Final Wash */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary))_0%,transparent_100%)] opacity-0 animate-final-wash" />
         </div>
       )}
 
       {/* IDLE / VERIFYING STAGE: LOGIN FORM */}
       <div className={cn(
-        "w-full flex-1 flex flex-col items-center justify-between transition-all duration-700",
-        status !== "idle" && status !== "verifying" && "opacity-0 scale-95 pointer-events-none"
+        "w-full flex-1 flex flex-col items-center justify-between transition-all duration-1000 ease-in-out",
+        (status === "welcoming" || status === "opening") && "opacity-0 scale-105 blur-2xl translate-y-8 pointer-events-none"
       )}>
         {/* Top Section: Branding */}
         <div className="w-full flex flex-col items-center gap-6 mt-6">
-          <div className="w-20 h-20 rounded-[2.5rem] bg-primary/5 border-2 border-primary/10 flex items-center justify-center text-primary">
+          <div className="w-20 h-20 rounded-[2.5rem] bg-primary/5 border-2 border-primary/10 flex items-center justify-center text-primary shadow-sm">
             <Lock className="w-10 h-10" />
           </div>
           <div className="text-center w-full px-4">
             <h1 className="text-4xl md:text-5xl font-brand uppercase italic text-foreground tracking-tighter leading-none whitespace-nowrap text-center">
-              Welcome Back
+              StoryLand
             </h1>
             <p className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.3em] italic mt-3">
               Library of Wonders
@@ -120,7 +124,7 @@ export default function LoginPage() {
               <Input 
                 type="tel"
                 placeholder="00 000 000"
-                className="h-16 w-full pl-32 bg-primary/5 border-2 border-primary/10 rounded-2xl text-lg font-brand focus:border-primary transition-all text-foreground placeholder:text-foreground/10"
+                className="h-16 w-full pl-32 bg-white border-2 border-primary/5 rounded-2xl text-lg font-brand focus:border-primary transition-all text-foreground placeholder:text-foreground/10 shadow-sm"
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, "").slice(0, 8))}
                 required
@@ -139,7 +143,7 @@ export default function LoginPage() {
               <Input 
                 type="password"
                 placeholder="••••••••"
-                className="h-16 w-full pl-12 bg-primary/5 border-2 border-primary/10 rounded-2xl text-lg font-brand focus:border-primary transition-all text-foreground placeholder:text-foreground/10"
+                className="h-16 w-full pl-12 bg-white border-2 border-primary/5 rounded-2xl text-lg font-brand focus:border-primary transition-all text-foreground placeholder:text-foreground/10 shadow-sm"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -147,7 +151,6 @@ export default function LoginPage() {
             </div>
             <div className="flex justify-end pr-2">
               <Link href="#" className="text-[9px] font-brand font-bold text-foreground/40 uppercase hover:text-primary transition-colors flex items-center gap-1 italic">
-                <HelpCircle className="w-3 h-3" />
                 Forgot?
               </Link>
             </div>
@@ -173,8 +176,7 @@ export default function LoginPage() {
           </div>
           
           <div className="flex items-center gap-8 w-full justify-center">
-            <Link href="/regulations" className="text-[8px] font-brand font-bold text-foreground/20 uppercase tracking-[0.3em] italic hover:text-foreground/40 flex items-center gap-1">
-              <FileText className="w-2.5 h-2.5" />
+            <Link href="/regulations" className="text-[8px] font-brand font-bold text-foreground/20 uppercase tracking-[0.3em] italic hover:text-foreground/40">
               Regulations
             </Link>
             <span className="w-1 h-1 bg-foreground/10 rounded-full" />
@@ -187,37 +189,39 @@ export default function LoginPage() {
 
       <style jsx global>{`
         @keyframes bloom {
-          0% { transform: scale(1); opacity: 1; filter: blur(0px); }
-          100% { transform: scale(60); opacity: 0; filter: blur(20px); }
+          0% { transform: scale(0.5); opacity: 0; filter: blur(5px); }
+          30% { opacity: 1; filter: blur(0px); }
+          100% { transform: scale(100); opacity: 0; filter: blur(20px); }
         }
         @keyframes bloom-delayed {
-          0% { transform: scale(1); opacity: 0; }
-          30% { opacity: 0.5; }
-          100% { transform: scale(100); opacity: 0; }
+          0% { transform: scale(0.5); opacity: 0; }
+          40% { opacity: 0.6; }
+          100% { transform: scale(140); opacity: 0; }
         }
         @keyframes starburst {
           0% { transform: rotate(var(--angle)) translateX(0) scale(1); opacity: 1; }
           100% { transform: rotate(var(--angle)) translateX(var(--dist)) scale(0); opacity: 0; }
         }
-        @keyframes final-flash {
-          0%, 60% { opacity: 0; }
-          100% { opacity: 1; }
+        @keyframes final-wash {
+          0%, 40% { opacity: 0; }
+          80% { opacity: 1; }
+          100% { opacity: 0; }
         }
         @keyframes shimmer {
           0% { transform: translateX(-100%); }
           100% { transform: translateX(100%); }
         }
         .animate-bloom {
-          animation: bloom 1.6s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+          animation: bloom 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
         }
         .animate-bloom-delayed {
-          animation: bloom-delayed 1.6s cubic-bezier(0.645, 0.045, 0.355, 1) 0.2s forwards;
+          animation: bloom-delayed 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) 0.15s forwards;
         }
         .animate-starburst {
-          animation: starburst 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+          animation: starburst 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
-        .animate-final-flash {
-          animation: final-flash 1.6s forwards;
+        .animate-final-wash {
+          animation: final-wash 2s forwards;
         }
         .animate-shimmer {
           animation: shimmer 1.2s infinite linear;
