@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 /**
  * @fileOverview The detail view for a specific story.
  * Fixed non-scrollable layout optimized for a mobile viewport.
- * Removed entry animation for a direct loading experience.
+ * High-contrast navigation controls for visibility over any image.
  */
 
 export default function StoryDetailPage() {
@@ -59,19 +59,19 @@ export default function StoryDetailPage() {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
         
-        {/* NAV CONTROLS */}
+        {/* NAV CONTROLS - HIGH CONTRAST */}
         <div className="absolute top-10 left-6 right-6 flex items-center justify-between z-10">
           <button 
             onClick={() => router.back()}
-            className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white active:scale-90 transition-all"
+            className="w-11 h-11 rounded-2xl bg-background/80 backdrop-blur-xl border border-primary/20 flex items-center justify-center text-primary active:scale-90 transition-all shadow-sm"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
           <div className="flex gap-3">
-            <button className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white active:scale-90 transition-all">
+            <button className="w-11 h-11 rounded-2xl bg-background/80 backdrop-blur-xl border border-primary/20 flex items-center justify-center text-primary active:scale-90 transition-all shadow-sm">
               <Share2 className="w-4 h-4" />
             </button>
-            <button className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white active:scale-90 transition-all">
+            <button className="w-11 h-11 rounded-2xl bg-background/80 backdrop-blur-xl border border-primary/20 flex items-center justify-center text-primary active:scale-90 transition-all shadow-sm">
               <Bookmark className="w-4 h-4" />
             </button>
           </div>
