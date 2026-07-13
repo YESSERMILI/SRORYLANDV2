@@ -9,7 +9,8 @@ import {
   Clock, 
   ChevronRight,
   User,
-  Music
+  Music,
+  Zap
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -68,9 +69,12 @@ export default function BedtimeStoriesPage() {
               <h3 className="text-4xl font-brand italic text-foreground tracking-tighter">Night Echoes</h3>
               <p className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic">Ambient Storytelling</p>
             </div>
-            <button className="h-14 px-10 bg-primary text-white rounded-2xl font-brand italic font-bold shadow-lg active:scale-95 transition-all">
-              Start Sleep Stream
-            </button>
+            <Link 
+              href="/bedtime/stream"
+              className="h-14 px-10 bg-primary text-white rounded-2xl font-brand italic font-bold shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2"
+            >
+              <Zap className="w-4 h-4 fill-current" /> Start Sleep Stream
+            </Link>
           </div>
         </section>
 
