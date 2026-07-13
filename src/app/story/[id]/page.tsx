@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
@@ -30,9 +29,10 @@ export default function StoryDetailPage() {
   const [isOpening, setIsOpening] = useState(true);
 
   useEffect(() => {
+    // Increased duration for a more noticeable and calm transition
     const timer = setTimeout(() => {
       setIsOpening(false);
-    }, 1000);
+    }, 2000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -54,11 +54,18 @@ export default function StoryDetailPage() {
   return (
     <div className="h-[100dvh] w-full bg-background flex flex-col items-center select-none overflow-hidden relative">
       
-      {/* SIMPLIFIED PAGE LOADER */}
+      {/* ENHANCED PAGE LOADER */}
       {isOpening && (
-        <div className="absolute inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-out fade-out duration-700 fill-mode-forwards">
-          <div className="relative animate-in zoom-in-95 duration-500">
-            <BookOpen className="w-12 h-12 text-primary animate-pulse" />
+        <div className="absolute inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-out fade-out duration-1000 fill-mode-forwards">
+          <div className="relative flex flex-col items-center gap-6 animate-in zoom-in-95 duration-700">
+            <div className="w-24 h-24 rounded-[2rem] bg-primary/5 border border-primary/10 flex items-center justify-center text-primary shadow-xl">
+              <BookOpen className="w-12 h-12 animate-pulse" />
+            </div>
+            <div className="space-y-1 text-center">
+              <p className="text-[10px] font-brand font-bold text-primary uppercase tracking-[0.4em] italic animate-pulse">
+                Consulting Archives
+              </p>
+            </div>
           </div>
         </div>
       )}
