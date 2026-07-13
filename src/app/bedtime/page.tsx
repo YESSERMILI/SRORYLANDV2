@@ -57,11 +57,11 @@ export default function BedtimeStoriesPage() {
   if (!isLoaded) return null;
 
   return (
-    <div className="min-h-screen bg-[#050505] text-primary-foreground flex flex-col items-center select-none overflow-x-hidden pb-32 relative">
+    <div className="min-h-screen bg-[hsl(340,60%,2%)] text-primary-foreground flex flex-col items-center select-none overflow-x-hidden pb-32 relative">
       
-      {/* ENHANCED ANIMATED STAR BACKGROUND */}
+      {/* DENSE ANIMATED STAR BACKGROUND */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        {[...Array(60)].map((_, i) => (
+        {[...Array(120)].map((_, i) => (
           <div 
             key={i}
             className="absolute bg-white rounded-full opacity-0 animate-twinkle"
@@ -70,8 +70,8 @@ export default function BedtimeStoriesPage() {
               left: `${Math.random() * 100}%`,
               width: `${Math.random() * 2 + 0.5}px`,
               height: `${Math.random() * 2 + 0.5}px`,
-              animationDelay: `${Math.random() * 8}s`,
-              animationDuration: `${4 + Math.random() * 6}s`
+              animationDelay: `${Math.random() * 10}s`,
+              animationDuration: `${3 + Math.random() * 7}s`
             }}
           />
         ))}
@@ -97,7 +97,7 @@ export default function BedtimeStoriesPage() {
       <main className="w-full max-w-4xl px-6 space-y-12 relative z-10">
         
         {/* FEATURED BEDTIME STORY NODE */}
-        <section className="w-full aspect-[16/10] rounded-[3rem] bg-primary/10 border border-primary/30 relative overflow-hidden group shadow-[0_0_50px_rgba(var(--primary),0.15)]">
+        <section className="w-full aspect-[16/10] rounded-[3rem] bg-primary/10 border border-primary/30 relative overflow-hidden group shadow-[0_0_60px_rgba(var(--primary),0.2)]">
           <Image 
             src="https://picsum.photos/seed/night-story/800/600" 
             alt="Bedtime Featured" 
@@ -105,7 +105,7 @@ export default function BedtimeStoriesPage() {
             className="object-cover opacity-60 transition-transform duration-1000 group-hover:scale-110" 
             data-ai-hint="sleeping bear"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[hsl(340,60%,2%)] via-transparent to-transparent" />
           <div className="absolute inset-0 p-8 flex flex-col items-start justify-end gap-3">
             <span className="px-3 py-1 bg-primary text-white rounded-full text-[9px] font-brand font-bold uppercase tracking-widest italic shadow-lg">
               Tonight's Lullaby
@@ -114,7 +114,7 @@ export default function BedtimeStoriesPage() {
             <p className="text-sm text-white/80 font-body italic max-w-xs leading-snug drop-shadow-sm">A 2-minute rhythmic tale to drift away to.</p>
             <Link 
               href="/story/lullaby-1/read"
-              className="mt-4 h-14 px-8 bg-primary text-white rounded-2xl font-brand italic font-bold shadow-[0_0_40px_rgba(var(--primary),0.4)] active:scale-95 transition-all flex items-center justify-center gap-2 border-none"
+              className="mt-4 h-14 px-8 bg-primary text-white rounded-2xl font-brand italic font-bold shadow-[0_0_40px_rgba(var(--primary),0.5)] active:scale-95 transition-all flex items-center justify-center gap-2 border-none"
             >
               <BookOpen className="w-5 h-5" /> Start Reading
             </Link>

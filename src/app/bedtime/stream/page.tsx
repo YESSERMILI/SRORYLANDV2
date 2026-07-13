@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -20,6 +19,7 @@ import { cn } from "@/lib/utils";
 /**
  * @fileOverview The Sleep Stream System Hub.
  * Optimized for low-light environments and long-duration bedside use.
+ * Themed to match the Royal Berry nocturnal archive.
  */
 
 const AMBIENT_NODES = [
@@ -57,7 +57,7 @@ export default function SleepStreamPage() {
 
   return (
     <div className={cn(
-      "min-h-screen bg-[#050505] flex flex-col items-center justify-between transition-all duration-1000 overflow-hidden select-none",
+      "min-h-screen bg-[hsl(340,60%,2%)] flex flex-col items-center justify-between transition-all duration-1000 overflow-hidden select-none",
       isDimmed ? "opacity-10 scale-95" : "opacity-100 scale-100"
     )}>
       
@@ -93,7 +93,7 @@ export default function SleepStreamPage() {
           </div>
           
           {/* Atmospheric Glows */}
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0%,transparent_70%)] blur-3xl" />
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(var(--primary),0.05)_0%,transparent_70%)] blur-3xl" />
         </div>
 
         <div className="text-center space-y-2">
