@@ -345,6 +345,16 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          
+          {/* SEE MORE BUTTON */}
+          <div className="mt-8 flex justify-center">
+            <Link 
+              href="/categories"
+              className="h-12 px-10 bg-primary/5 border border-primary/10 rounded-2xl flex items-center justify-center text-[10px] font-brand font-bold text-primary uppercase tracking-[0.3em] italic hover:bg-primary hover:text-white transition-all shadow-sm active:scale-95"
+            >
+              See more adventures
+            </Link>
+          </div>
         </section>
 
       </main>
