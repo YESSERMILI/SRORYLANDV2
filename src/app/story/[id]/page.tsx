@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo } from "react";
@@ -16,19 +17,13 @@ import {
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
-
-/**
- * @fileOverview The detail view for a specific story.
- * Fixed non-scrollable layout optimized for a mobile viewport.
- * High-contrast navigation controls for visibility over any image.
- */
+import Link from "next/link";
 
 export default function StoryDetailPage() {
   const router = useRouter();
   const params = useParams();
   const id = params.id as string;
 
-  // Mock data retrieval based on ID
   const story = useMemo(() => {
     const stories = [
       { id: "1", title: "Atlas Giants", author: "Mystery Archives", img: "story-atlas", resume: "Deep within the shifting sands of the Atlas Mountains lies a secret that has been buried for millennia. Follow the journey of a young explorer who discovers that the mountains themselves might be more alive than anyone ever imagined.", moods: ["Brave", "Adventure"] },
@@ -46,7 +41,6 @@ export default function StoryDetailPage() {
   return (
     <div className="h-[100dvh] w-full bg-background flex flex-col items-center select-none overflow-hidden relative">
       
-      {/* IMMERSIVE HERO HEADER - 40% height */}
       <div className="w-full h-[40dvh] relative overflow-hidden group shrink-0">
         {imageData && (
           <Image 
@@ -59,7 +53,6 @@ export default function StoryDetailPage() {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
         
-        {/* NAV CONTROLS - HIGH CONTRAST */}
         <div className="absolute top-10 left-6 right-6 flex items-center justify-between z-10">
           <button 
             onClick={() => router.back()}
@@ -78,11 +71,9 @@ export default function StoryDetailPage() {
         </div>
       </div>
 
-      {/* CONTENT AREA - 60% height */}
       <main className="w-full max-w-2xl px-8 -mt-10 relative z-20 flex flex-col justify-between flex-1 pb-8 overflow-hidden">
         
         <div className="space-y-6 overflow-hidden flex flex-col pt-4">
-          {/* TITLE & TAGS */}
           <div className="space-y-3">
             <div className="flex gap-2">
               {story.moods.map((mood, i) => (
@@ -101,7 +92,6 @@ export default function StoryDetailPage() {
             </div>
           </div>
 
-          {/* RESUME / ABOUT */}
           <section className="space-y-3 flex-1 overflow-y-auto no-scrollbar">
             <h2 className="text-[10px] font-brand font-bold text-primary uppercase tracking-[0.3em] italic">About this story</h2>
             <p className="text-base md:text-lg font-body text-foreground/70 leading-relaxed italic">
@@ -109,7 +99,6 @@ export default function StoryDetailPage() {
             </p>
           </section>
 
-          {/* STATS ROW */}
           <div className="flex items-center gap-6 py-4 border-y border-primary/5 shrink-0">
             <div className="flex flex-col gap-0.5">
               <span className="text-[7px] font-brand font-bold text-foreground/30 uppercase tracking-widest italic">Reading Time</span>
@@ -126,9 +115,9 @@ export default function StoryDetailPage() {
           </div>
         </div>
 
-        {/* ACTION GRID */}
         <section className="grid grid-cols-1 gap-3 pt-4 shrink-0">
-          <button 
+          <Link 
+            href={`/story/${id}/read`}
             className="w-full h-16 bg-primary text-white rounded-[1.5rem] flex items-center justify-between px-6 group active:scale-[0.98] transition-all shadow-lg shadow-primary/20"
           >
             <div className="flex items-center gap-4">
@@ -138,17 +127,23 @@ export default function StoryDetailPage() {
               <span className="text-lg font-brand italic font-bold tracking-tight">Read Now</span>
             </div>
             <Play className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </Link>
 
           <div className="grid grid-cols-2 gap-3">
-            <button className="h-16 bg-secondary text-white rounded-[1.5rem] flex items-center justify-center gap-3 active:scale-[0.98] transition-all shadow-md shadow-secondary/20">
+            <Link 
+              href={`/story/${id}/play`}
+              className="h-16 bg-secondary text-white rounded-[1.5rem] flex items-center justify-center gap-3 active:scale-[0.98] transition-all shadow-md shadow-secondary/20"
+            >
               <Headphones className="w-4 h-4" />
-              <span className="font-brand italic font-bold text-base">Listen</span>
-            </button>
-            <button className="h-16 bg-foreground text-white rounded-[1.5rem] flex items-center justify-center gap-3 active:scale-[0.98] transition-all shadow-md shadow-foreground/10">
+              <span className="font-brand italic font-bold text-base">Play</span>
+            </Link>
+            <Link 
+              href={`/story/${id}/watch`}
+              className="h-16 bg-foreground text-white rounded-[1.5rem] flex items-center justify-center gap-3 active:scale-[0.98] transition-all shadow-md shadow-foreground/10"
+            >
               <Play className="w-4 h-4" />
               <span className="font-brand italic font-bold text-base">Watch</span>
-            </button>
+            </Link>
           </div>
         </section>
 
