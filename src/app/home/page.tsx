@@ -15,7 +15,9 @@ import {
   Compass,
   Map,
   Shield,
-  LayoutGrid
+  LayoutGrid,
+  Headphones,
+  Play
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -224,13 +226,21 @@ export default function HomePage() {
                 </p>
               </div>
               
-              <div className="flex items-center gap-3 w-full justify-center max-w-xs animate-in fade-in slide-in-from-bottom-4 duration-700">
-                <Link href="/story/jasmine-hero" className="h-12 md:h-14 flex-1 bg-white text-primary rounded-2xl font-brand italic font-bold text-base md:text-lg flex items-center justify-center gap-2 active:scale-95 transition-all shadow-xl">
-                  Read Now <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
+              <div className="flex items-center gap-2 w-full justify-center max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-700 px-4">
+                <Link href="/story/jasmine-hero/read" className="h-12 md:h-14 flex-[2] bg-white text-primary rounded-2xl font-brand italic font-bold text-sm md:text-base flex items-center justify-center active:scale-95 transition-all shadow-xl whitespace-nowrap">
+                  Read Now
                 </Link>
-                <button className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-white hover:text-primary shadow-lg">
-                  <Bookmark className="w-5 h-5 md:w-6 md:h-6" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <Link href="/story/jasmine-hero/play" className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-secondary hover:text-white shadow-lg">
+                    <Headphones className="w-5 h-5" />
+                  </Link>
+                  <Link href="/story/jasmine-hero/watch" className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-foreground hover:text-white shadow-lg">
+                    <Play className="w-5 h-5" />
+                  </Link>
+                  <button className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-primary hover:text-white shadow-lg">
+                    <Bookmark className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
