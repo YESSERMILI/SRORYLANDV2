@@ -25,18 +25,15 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (status === "welcoming") {
-      // Increased "welcoming" speed to feel more substantial
       const timer = setTimeout(() => {
         setStatus("opening");
-      }, 2500); 
+      }, 2000); 
       return () => clearTimeout(timer);
     }
     if (status === "opening") {
-      // Trigger navigation towards the end of the 1.5s book animation
-      // Balanced to allow the fade-out to feel seamless
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 1200); 
+      }, 1300); 
       return () => clearTimeout(timer);
     }
   }, [status, router]);
@@ -54,25 +51,35 @@ export default function LoginPage() {
             Welcome Back
           </h2>
           <div className="mt-8 h-1.5 w-32 bg-primary/10 rounded-full overflow-hidden">
-             <div className="h-full bg-primary animate-shimmer" style={{ width: '40%' }} />
+             <div className="h-full bg-primary animate-shimmer" style={{ width: '100%' }} />
           </div>
         </div>
       )}
 
-      {/* MAGICAL BOOK OPENING STAGE */}
+      {/* ENHANCED MAGICAL BOOK OPENING STAGE */}
       {status === "opening" && (
-        <div className="absolute inset-0 z-[200] perspective-[2000px] flex overflow-hidden pointer-events-none bg-background">
-          {/* Left Page Stack */}
-          <div className="w-1/2 h-full bg-primary relative origin-left animate-book-left shadow-[20px_0_50px_rgba(0,0,0,0.5)] z-20 flex items-center justify-end">
-             <div className="absolute inset-y-0 right-0 w-6 bg-white/10 border-r border-black/10" />
-             <div className="absolute inset-y-0 right-2 w-1 bg-white/5 rounded-full" />
-             <div className="absolute inset-y-0 right-4 w-0.5 bg-white/5 rounded-full" />
-          </div>
-          {/* Right Page Stack */}
-          <div className="w-1/2 h-full bg-primary relative origin-right animate-book-right shadow-[-20px_0_50px_rgba(0,0,0,0.5)] z-10 flex items-center justify-start">
-             <div className="absolute inset-y-0 left-0 w-6 bg-white/10 border-l border-black/10" />
-             <div className="absolute inset-y-0 left-2 w-1 bg-white/5 rounded-full" />
-             <div className="absolute inset-y-0 left-4 w-0.5 bg-white/5 rounded-full" />
+        <div className="absolute inset-0 z-[200] perspective-[2500px] flex items-center justify-center overflow-hidden pointer-events-none bg-background">
+          {/* Inner Light Burst */}
+          <div className="absolute inset-0 bg-primary/20 blur-[120px] animate-pulse-fast opacity-0 animate-fade-in-delayed" />
+          
+          <div className="flex w-full h-full relative">
+            {/* Left Page Stack */}
+            <div className="w-1/2 h-full bg-primary relative origin-right animate-book-left shadow-[40px_0_80px_rgba(0,0,0,0.4)] z-20 flex flex-col justify-center border-r border-black/10">
+               {/* Page Thickness Effect */}
+               <div className="absolute inset-y-0 right-0 w-8 bg-white/5 border-r border-black/5" />
+               <div className="absolute inset-y-0 right-2 w-4 bg-white/10" />
+               <div className="absolute inset-y-0 right-4 w-2 bg-white/5" />
+               <div className="absolute inset-y-0 right-6 w-1 bg-white/5" />
+            </div>
+
+            {/* Right Page Stack */}
+            <div className="w-1/2 h-full bg-primary relative origin-left animate-book-right shadow-[-40px_0_80px_rgba(0,0,0,0.4)] z-10 flex flex-col justify-center border-l border-black/10">
+               {/* Page Thickness Effect */}
+               <div className="absolute inset-y-0 left-0 w-8 bg-white/5 border-l border-black/5" />
+               <div className="absolute inset-y-0 left-2 w-4 bg-white/10" />
+               <div className="absolute inset-y-0 left-4 w-2 bg-white/5" />
+               <div className="absolute inset-y-0 left-6 w-1 bg-white/5" />
+            </div>
           </div>
         </div>
       )}
@@ -182,24 +189,34 @@ export default function LoginPage() {
       <style jsx global>{`
         @keyframes book-left {
           0% { transform: rotateY(0deg); opacity: 1; }
-          100% { transform: rotateY(-130deg); opacity: 0; }
+          100% { transform: rotateY(-140deg); opacity: 0; }
         }
         @keyframes book-right {
           0% { transform: rotateY(0deg); opacity: 1; }
-          100% { transform: rotateY(130deg); opacity: 0; }
+          100% { transform: rotateY(140deg); opacity: 0; }
         }
         @keyframes shimmer {
           0% { transform: translateX(-100%); }
-          100% { transform: translateX(300%); }
+          100% { transform: translateX(100%); }
+        }
+        @keyframes fade-in-delayed {
+          0%, 30% { opacity: 0; }
+          100% { opacity: 1; }
         }
         .animate-book-left {
-          animation: book-left 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+          animation: book-left 1.6s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
         }
         .animate-book-right {
-          animation: book-right 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+          animation: book-right 1.6s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
         }
         .animate-shimmer {
-          animation: shimmer 1.5s infinite;
+          animation: shimmer 1.2s infinite linear;
+        }
+        .animate-fade-in-delayed {
+          animation: fade-in-delayed 1s forwards;
+        }
+        .animate-pulse-fast {
+          animation: pulse 1s infinite alternate;
         }
       `}</style>
     </div>
