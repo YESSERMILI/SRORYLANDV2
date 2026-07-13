@@ -18,6 +18,7 @@ import {
   Clock
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 
@@ -75,9 +76,14 @@ export default function HomePage() {
             Library of Wonders
           </p>
         </div>
-        <div className="w-12 h-12 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center text-primary shadow-sm">
-          <BookOpen className="w-6 h-6" />
-        </div>
+        <Link href="/profile" className="w-12 h-12 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center text-primary shadow-sm relative overflow-hidden group hover:border-primary transition-all">
+          <Image 
+            src={data.avatar} 
+            alt="Profile" 
+            fill 
+            className="object-cover group-hover:scale-110 transition-transform" 
+          />
+        </Link>
       </header>
 
       {/* SEARCH BAR */}
