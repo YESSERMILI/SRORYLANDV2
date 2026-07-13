@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * @fileOverview Login page for StoryLand.
- * Features a high-fidelity 'Celestial Bloom' transition.
+ * Features a direct transparent fade transition after the welcome message.
  * Optimized to eliminate white flashes and ensure a seamless Royal Berry entry.
  */
 
@@ -17,7 +17,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [phoneNumber, setPhoneNumber] = useState("");
   const [password, setPassword] = useState("");
-  const [status, setStatus] = useState<"idle" | "verifying" | "welcoming" | "opening">("idle");
+  const [status, setStatus] = useState<"idle" | "verifying" | "welcoming">("idle");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,16 +31,10 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (status === "welcoming") {
-      const timer = setTimeout(() => {
-        setStatus("opening");
-      }, 1500); 
-      return () => clearTimeout(timer);
-    }
-    if (status === "opening") {
-      // The push happens exactly as the bloom hits maximum coverage
+      // Delay to allow the "Welcome Back" message to be seen before navigation
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 1600); 
+      }, 1800); 
       return () => clearTimeout(timer);
     }
   }, [status, router]);
@@ -63,41 +57,10 @@ export default function LoginPage() {
         </div>
       )}
 
-      {/* REFINED CELESTIAL BLOOM - NO WHITE FLASH */}
-      {status === "opening" && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center pointer-events-none overflow-hidden">
-          {/* Base Layer: Anchors the Berry tone immediately to prevent white bleed */}
-          <div className="absolute inset-0 bg-primary animate-fade-berry-fast" />
-          
-          <div className="relative flex items-center justify-center">
-            {/* Core Bloom Ring */}
-            <div className="absolute w-4 h-4 rounded-full bg-white animate-bloom shadow-[0_0_150px_rgba(var(--primary),1)]" />
-            <div className="absolute w-4 h-4 rounded-full border-[10px] border-white/40 animate-bloom-delayed" />
-            
-            {/* Starburst Particles */}
-            {[...Array(60)].map((_, i) => (
-              <div 
-                key={i}
-                className="absolute w-1 h-1 bg-white rounded-full animate-starburst"
-                style={{
-                  '--angle': `${(i * 360) / 60}deg`,
-                  '--dist': `${400 + Math.random() * 800}px`,
-                  '--size': `${Math.random() * 8 + 3}px`,
-                  animationDelay: `${Math.random() * 0.4}s`
-                } as any}
-              />
-            ))}
-          </div>
-          
-          {/* Opaque Final Wash: Fills the screen with Royal Berry and STAYS OPAQUE to prevent white flash on route change */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary))_0%,hsl(var(--primary))_100%)] opacity-0 animate-final-wash fill-mode-forwards" />
-        </div>
-      )}
-
       {/* IDLE / VERIFYING STAGE: LOGIN FORM */}
       <div className={cn(
         "w-full flex-1 flex flex-col items-center justify-between transition-all duration-1000 ease-in-out",
-        (status === "welcoming" || status === "opening") && "opacity-0 scale-105 blur-2xl translate-y-8 pointer-events-none"
+        status === "welcoming" && "opacity-0 scale-105 blur-2xl translate-y-8 pointer-events-none"
       )}>
         {/* Top Section: Branding */}
         <div className="w-full flex flex-col items-center gap-6 mt-6">
@@ -192,52 +155,12 @@ export default function LoginPage() {
       </div>
 
       <style jsx global>{`
-        @keyframes bloom {
-          0% { transform: scale(0.5); opacity: 0; filter: blur(5px); }
-          20% { opacity: 1; filter: blur(0px); }
-          100% { transform: scale(100); opacity: 0; filter: blur(20px); }
-        }
-        @keyframes bloom-delayed {
-          0% { transform: scale(0.5); opacity: 0; }
-          40% { opacity: 0.8; }
-          100% { transform: scale(140); opacity: 0; }
-        }
-        @keyframes starburst {
-          0% { transform: rotate(var(--angle)) translateX(0) scale(1); opacity: 1; }
-          100% { transform: rotate(var(--angle)) translateX(var(--dist)) scale(0); opacity: 0; }
-        }
-        @keyframes final-wash {
-          0% { opacity: 0; transform: scale(0.8); }
-          100% { opacity: 1; transform: scale(2.5); }
-        }
-        @keyframes fade-berry-fast {
-          0% { opacity: 0; }
-          100% { opacity: 1; }
-        }
         @keyframes shimmer {
           0% { transform: translateX(-100%); }
           100% { transform: translateX(100%); }
         }
-        .animate-bloom {
-          animation: bloom 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
-        }
-        .animate-bloom-delayed {
-          animation: bloom-delayed 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) 0.1s forwards;
-        }
-        .animate-starburst {
-          animation: starburst 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-        }
-        .animate-final-wash {
-          animation: final-wash 2s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
-        }
-        .animate-fade-berry-fast {
-          animation: fade-berry-fast 0.4s ease-out forwards;
-        }
         .animate-shimmer {
           animation: shimmer 1.2s infinite linear;
-        }
-        .fill-mode-forwards {
-          animation-fill-mode: forwards;
         }
       `}</style>
     </div>
