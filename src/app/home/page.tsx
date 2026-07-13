@@ -13,7 +13,8 @@ import {
   Clock,
   User,
   Compass,
-  Sword
+  Map,
+  Shield
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,6 +35,9 @@ export default function HomePage() {
     { id: 3, title: "Hidden Oasis", author: "Adventure", img: PlaceHolderImages.find(i => i.id === "story-oasis"), tag: "Classic", moods: ["Brave", "Adventure"] },
     { id: 4, title: "Emerald Path", author: "Nature", img: PlaceHolderImages.find(i => i.id === "story-emerald"), tag: "Popular", moods: ["Quiet", "Magical"] },
     { id: 5, title: "Sky Citadel", author: "Fantasy", img: castleImage, tag: "Top Pick", moods: ["Brave", "Magical", "Laugh"] },
+    { id: 6, title: "Silver Key", author: "Mystery", img: PlaceHolderImages.find(i => i.id === "cat-mystery"), tag: "New", moods: ["Mystery", "Magical"] },
+    { id: 7, title: "Fox Forest", author: "Animals", img: PlaceHolderImages.find(i => i.id === "cat-animals"), tag: "Popular", moods: ["Quiet", "Magical"] },
+    { id: 8, title: "Star Nebula", author: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "cat-scifi"), tag: "Trending", moods: ["Adventure", "Mystery"] },
   ], [castleImage]);
 
   const MOODS = [
@@ -184,12 +188,14 @@ export default function HomePage() {
         <section>
           <div className="flex items-center justify-between mb-6">
             <div className="space-y-0.5">
-              <h2 className="text-xl font-brand italic text-foreground tracking-tighter leading-none">Teen Originals</h2>
+              <h2 className="text-xl font-brand italic text-foreground tracking-tighter leading-none flex items-center gap-2">
+                <Shield className="w-5 h-5 text-primary" /> Teen Originals
+              </h2>
               <p className="text-[8px] font-brand font-bold text-foreground/30 uppercase tracking-[0.2em] italic">Curated for older readers</p>
             </div>
           </div>
           <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-6 px-6">
-            {ALL_STORIES.slice(0, 3).map((story) => (
+            {ALL_STORIES.slice(0, 5).map((story) => (
               <div key={story.id} className="min-w-[160px] group cursor-pointer">
                 <div className="aspect-[2/3] rounded-[1.8rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-4 transition-all group-hover:-translate-y-1 group-hover:shadow-xl shadow-md">
                   {story.img && (
@@ -255,4 +261,3 @@ export default function HomePage() {
     </div>
   );
 }
-
