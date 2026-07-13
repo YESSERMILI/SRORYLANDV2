@@ -4,13 +4,13 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
-import { ChevronRight, Lock, ShieldCheck, HelpCircle, FileText } from "lucide-react";
+import { ChevronRight, Lock, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
  * @fileOverview Login page for StoryLand.
  * Features a high-fidelity 'Celestial Bloom' transition.
- * Updated for professional transparency and seamless UI exit.
+ * Optimized to eliminate white flashes and ensure a seamless Royal Berry entry.
  */
 
 export default function LoginPage() {
@@ -37,9 +37,10 @@ export default function LoginPage() {
       return () => clearTimeout(timer);
     }
     if (status === "opening") {
+      // The push happens exactly as the bloom hits maximum coverage
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 1400); 
+      }, 1600); 
       return () => clearTimeout(timer);
     }
   }, [status, router]);
@@ -62,22 +63,22 @@ export default function LoginPage() {
         </div>
       )}
 
-      {/* NEW CELESTIAL BLOOM ANIMATION - NO WHITE FLASH */}
+      {/* REFINED CELESTIAL BLOOM - NO WHITE FLASH */}
       {status === "opening" && (
-        <div className="absolute inset-0 z-[200] flex items-center justify-center pointer-events-none overflow-hidden">
-          {/* Deep Berry Anchor to prevent white flash */}
-          <div className="absolute inset-0 bg-primary/5 animate-fade-dark-berry" />
+        <div className="fixed inset-0 z-[200] flex items-center justify-center pointer-events-none overflow-hidden">
+          {/* Base Layer: Anchors the Berry tone immediately to prevent white bleed */}
+          <div className="absolute inset-0 bg-primary animate-fade-berry-fast" />
           
           <div className="relative flex items-center justify-center">
             {/* Core Bloom Ring */}
-            <div className="absolute w-4 h-4 rounded-full bg-primary animate-bloom shadow-[0_0_150px_rgba(var(--primary),1)]" />
-            <div className="absolute w-4 h-4 rounded-full border-[10px] border-primary/40 animate-bloom-delayed" />
+            <div className="absolute w-4 h-4 rounded-full bg-white animate-bloom shadow-[0_0_150px_rgba(var(--primary),1)]" />
+            <div className="absolute w-4 h-4 rounded-full border-[10px] border-white/40 animate-bloom-delayed" />
             
             {/* Starburst Particles */}
             {[...Array(60)].map((_, i) => (
               <div 
                 key={i}
-                className="absolute w-1 h-1 bg-primary rounded-full animate-starburst"
+                className="absolute w-1 h-1 bg-white rounded-full animate-starburst"
                 style={{
                   '--angle': `${(i * 360) / 60}deg`,
                   '--dist': `${400 + Math.random() * 800}px`,
@@ -88,8 +89,8 @@ export default function LoginPage() {
             ))}
           </div>
           
-          {/* Radial Final Wash - Deeper Red */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary))_0%,transparent_80%)] opacity-0 animate-final-wash" />
+          {/* Opaque Final Wash: Fills the screen with Royal Berry and STAYS OPAQUE to prevent white flash on route change */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary))_0%,hsl(var(--primary))_100%)] opacity-0 animate-final-wash fill-mode-forwards" />
         </div>
       )}
 
@@ -153,9 +154,9 @@ export default function LoginPage() {
               />
             </div>
             <div className="flex justify-end pr-2">
-              <Link href="#" className="text-[9px] font-brand font-bold text-foreground/40 uppercase hover:text-primary transition-colors flex items-center gap-1 italic">
+              <button type="button" className="text-[9px] font-brand font-bold text-foreground/40 uppercase hover:text-primary transition-colors flex items-center gap-1 italic">
                 Forgot?
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -206,11 +207,10 @@ export default function LoginPage() {
           100% { transform: rotate(var(--angle)) translateX(var(--dist)) scale(0); opacity: 0; }
         }
         @keyframes final-wash {
-          0%, 40% { opacity: 0; transform: scale(0.8); }
-          70% { opacity: 1; transform: scale(1.2); }
-          100% { opacity: 0; transform: scale(1.5); }
+          0% { opacity: 0; transform: scale(0.8); }
+          100% { opacity: 1; transform: scale(2.5); }
         }
-        @keyframes fade-dark-berry {
+        @keyframes fade-berry-fast {
           0% { opacity: 0; }
           100% { opacity: 1; }
         }
@@ -228,13 +228,16 @@ export default function LoginPage() {
           animation: starburst 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
         .animate-final-wash {
-          animation: final-wash 1.6s forwards;
+          animation: final-wash 2s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
         }
-        .animate-fade-dark-berry {
-          animation: fade-dark-berry 0.6s ease-out forwards;
+        .animate-fade-berry-fast {
+          animation: fade-berry-fast 0.4s ease-out forwards;
         }
         .animate-shimmer {
           animation: shimmer 1.2s infinite linear;
+        }
+        .fill-mode-forwards {
+          animation-fill-mode: forwards;
         }
       `}</style>
     </div>
