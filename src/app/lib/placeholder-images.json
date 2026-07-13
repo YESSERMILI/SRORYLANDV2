@@ -32,6 +32,12 @@
       "imageHint": "cute fox"
     },
     {
+      "id": "cat-scifi",
+      "description": "Nebula space illustration",
+      "imageUrl": "https://picsum.photos/seed/nebula-space/400/400",
+      "imageHint": "deep space"
+    },
+    {
       "id": "story-atlas",
       "description": "Atlas mountains landscape",
       "imageUrl": "https://picsum.photos/seed/atlas-mtn/400/600",
@@ -60,6 +66,12 @@
       "description": "Floating castle",
       "imageUrl": "https://picsum.photos/seed/floating-castle/400/600",
       "imageHint": "floating castle"
+    },
+    {
+      "id": "story-emerald",
+      "description": "Emerald forest path",
+      "imageUrl": "https://picsum.photos/seed/emerald-path/400/600",
+      "imageHint": "emerald path"
     }
   ]
 }

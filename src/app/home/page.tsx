@@ -36,10 +36,10 @@ export default function HomePage() {
     { id: 1, title: "Atlas Giants", author: "Mystery", img: PlaceHolderImages.find(i => i.id === "story-atlas"), tag: "Trending", moods: ["Brave", "Adventure"] },
     { id: 2, title: "City of Silence", author: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "story-city"), tag: "New", moods: ["Quiet", "Mystery"] },
     { id: 3, title: "Hidden Oasis", author: "Adventure", img: PlaceHolderImages.find(i => i.id === "story-oasis"), tag: "Classic", moods: ["Brave", "Adventure"] },
-    { id: 4, title: "Emerald Path", author: "Nature", img: forestImage, tag: "Popular", moods: ["Quiet", "Magical"] },
+    { id: 4, title: "Emerald Path", author: "Nature", img: PlaceHolderImages.find(i => i.id === "story-emerald"), tag: "Popular", moods: ["Quiet", "Magical"] },
     { id: 5, title: "Sky Citadel", author: "Fantasy", img: castleImage, tag: "Top Pick", moods: ["Brave", "Magical", "Laugh"] },
     { id: 6, title: "Silver Jasmine", author: "Royal", img: heroImage, tag: "Editor's Choice", moods: ["Magical", "Quiet", "Laugh"] },
-  ], [forestImage, castleImage, heroImage]);
+  ], [castleImage, heroImage]);
 
   const MOODS = [
     { name: "Brave", icon: Zap, color: "bg-primary/10 text-primary" },
@@ -52,9 +52,9 @@ export default function HomePage() {
     { name: "Mystery", img: PlaceHolderImages.find(i => i.id === "cat-mystery"), icon: Search },
     { name: "Magic", img: PlaceHolderImages.find(i => i.id === "cat-magic"), icon: Sparkles },
     { name: "Animals", img: PlaceHolderImages.find(i => i.id === "cat-animals"), icon: Compass },
-    { name: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "cat-teens"), icon: Map },
+    { name: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "cat-scifi"), icon: Map },
     { name: "Adventure", img: forestImage, icon: Sword },
-    { name: "Fantasy", img: castleImage, icon: Shield },
+    { name: "Fantasy", img: PlaceHolderImages.find(i => i.id === "cat-magic"), icon: Shield },
   ];
 
   const filteredStories = useMemo(() => {
@@ -96,6 +96,35 @@ export default function HomePage() {
 
       <main className="w-full max-w-4xl flex-1 pb-32 overflow-x-hidden">
         
+        {/* GENRES GRID */}
+        <section className="px-6 mb-12">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic">Discover Genres</h2>
+            <button className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">View All</button>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            {GENRES.map((cat, i) => (
+              <button key={i} className="h-24 rounded-2xl bg-white border border-primary/5 flex flex-col p-3 justify-between hover:border-primary/20 transition-all group relative overflow-hidden shadow-sm text-left">
+                <div className="w-8 h-8 rounded-lg relative overflow-hidden border border-primary/5 shadow-inner">
+                  {cat.img && (
+                    <Image 
+                      src={cat.img.imageUrl} 
+                      alt={cat.name} 
+                      fill 
+                      className="object-cover group-hover:scale-110 transition-transform duration-500" 
+                      data-ai-hint={cat.img.imageHint}
+                    />
+                  )}
+                </div>
+                <span className="text-sm font-brand italic text-foreground group-hover:text-primary transition-colors tracking-tight z-10">{cat.name}</span>
+                <div className="absolute -right-2 -bottom-2 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+                   <cat.icon className="w-12 h-12 rotate-12" />
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
         {/* MOOD SELECTION */}
         <section className="mb-12">
           <div className="px-6 mb-4">
@@ -155,35 +184,6 @@ export default function HomePage() {
           </section>
         )}
 
-        {/* GENRES GRID */}
-        <section className="px-6 mb-12">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic">Discover Genres</h2>
-            <button className="text-[10px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">View All</button>
-          </div>
-          <div className="grid grid-cols-3 gap-3">
-            {GENRES.map((cat, i) => (
-              <button key={i} className="h-24 rounded-2xl bg-white border border-primary/5 flex flex-col p-3 justify-between hover:border-primary/20 transition-all group relative overflow-hidden shadow-sm text-left">
-                <div className="w-8 h-8 rounded-lg relative overflow-hidden border border-primary/5 shadow-inner">
-                  {cat.img && (
-                    <Image 
-                      src={cat.img.imageUrl} 
-                      alt={cat.name} 
-                      fill 
-                      className="object-cover group-hover:scale-110 transition-transform duration-500" 
-                      data-ai-hint={cat.img.imageHint}
-                    />
-                  )}
-                </div>
-                <span className="text-sm font-brand italic text-foreground group-hover:text-primary transition-colors tracking-tight z-10">{cat.name}</span>
-                <div className="absolute -right-2 -bottom-2 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
-                   <cat.icon className="w-12 h-12 rotate-12" />
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
         {/* LIBRARIAN'S CHOICE HERO */}
         <section className="px-6 mb-12">
           <div className="flex items-center justify-between mb-4">
@@ -223,7 +223,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* TEEN SHELF */}
+        {/* TEEN ORIGINALS */}
         <section className="px-6 mb-12">
           <div className="flex items-center justify-between mb-6">
             <div className="space-y-0.5">
@@ -264,7 +264,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ADVENTURE & ACTION SHELF */}
+        {/* ADVENTURE & ACTION */}
         <section className="px-6 mb-12">
           <div className="flex items-center justify-between mb-6">
             <div className="space-y-0.5">
