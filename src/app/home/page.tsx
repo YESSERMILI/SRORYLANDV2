@@ -31,14 +31,14 @@ export default function HomePage() {
   const castleImage = PlaceHolderImages.find(img => img.id === "story-castle");
 
   const ALL_STORIES = useMemo(() => [
-    { id: 1, title: "Atlas Giants", author: "Mystery", img: PlaceHolderImages.find(i => i.id === "story-atlas"), tag: "Trending", moods: ["Brave", "Adventure"] },
-    { id: 2, title: "City of Silence", author: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "story-city"), tag: "New", moods: ["Quiet", "Mystery"] },
-    { id: 3, title: "Hidden Oasis", author: "Adventure", img: PlaceHolderImages.find(i => i.id === "story-oasis"), tag: "Classic", moods: ["Brave", "Adventure"] },
-    { id: 4, title: "Emerald Path", author: "Nature", img: PlaceHolderImages.find(i => i.id === "story-emerald"), tag: "Popular", moods: ["Quiet", "Magical"] },
-    { id: 5, title: "Sky Citadel", author: "Fantasy", img: castleImage, tag: "Top Pick", moods: ["Brave", "Magical", "Laugh"] },
-    { id: 6, title: "Silver Key", author: "Mystery", img: PlaceHolderImages.find(i => i.id === "cat-mystery"), tag: "New", moods: ["Mystery", "Magical"] },
-    { id: 7, title: "Fox Forest", author: "Animals", img: PlaceHolderImages.find(i => i.id === "cat-animals"), tag: "Popular", moods: ["Quiet", "Magical"] },
-    { id: 8, title: "Star Nebula", author: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "cat-scifi"), tag: "Trending", moods: ["Adventure", "Mystery"] },
+    { id: "1", title: "Atlas Giants", author: "Mystery", img: PlaceHolderImages.find(i => i.id === "story-atlas"), tag: "Trending", moods: ["Brave", "Adventure"] },
+    { id: "2", title: "City of Silence", author: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "story-city"), tag: "New", moods: ["Quiet", "Mystery"] },
+    { id: "3", title: "Hidden Oasis", author: "Adventure", img: PlaceHolderImages.find(i => i.id === "story-oasis"), tag: "Classic", moods: ["Brave", "Adventure"] },
+    { id: "4", title: "Emerald Path", author: "Nature", img: PlaceHolderImages.find(i => i.id === "story-emerald"), tag: "Popular", moods: ["Quiet", "Magical"] },
+    { id: "5", title: "Sky Citadel", author: "Fantasy", img: castleImage, tag: "Top Pick", moods: ["Brave", "Magical", "Laugh"] },
+    { id: "6", title: "Silver Key", author: "Mystery", img: PlaceHolderImages.find(i => i.id === "cat-mystery"), tag: "New", moods: ["Mystery", "Magical"] },
+    { id: "7", title: "Fox Forest", author: "Animals", img: PlaceHolderImages.find(i => i.id === "cat-animals"), tag: "Popular", moods: ["Quiet", "Magical"] },
+    { id: "8", title: "Star Nebula", author: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "cat-scifi"), tag: "Trending", moods: ["Adventure", "Mystery"] },
   ], [castleImage]);
 
   const TOP_GENRES = [
@@ -133,7 +133,7 @@ export default function HomePage() {
             </div>
             <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
               {filteredStories.map((story) => (
-                <div key={story.id} className="min-w-[160px] group cursor-pointer">
+                <Link key={story.id} href={`/story/${story.id}`} className="min-w-[160px] group cursor-pointer">
                   <div className="aspect-[2/3] rounded-[1.8rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-4 transition-all group-hover:-translate-y-1 group-hover:shadow-xl shadow-md">
                     {story.img && (
                       <Image 
@@ -149,7 +149,7 @@ export default function HomePage() {
                     <h4 className="font-brand italic text-foreground tracking-tight leading-none text-base mb-1.5">{story.title}</h4>
                     <p className="text-[9px] font-brand font-bold text-foreground/40 uppercase tracking-widest italic">{story.author}</p>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </section>
@@ -205,19 +205,16 @@ export default function HomePage() {
               />
             )}
             
-            {/* Visual Overlays */}
             <div className="absolute inset-0 bg-black/40" />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
             
             <div className="absolute inset-0 flex flex-col items-center justify-between py-8 px-6 text-center">
-              {/* Top: Badge */}
               <div className="animate-in fade-in slide-in-from-top-4 duration-700">
                 <span className="px-4 py-1.5 bg-primary text-white rounded-full text-[9px] font-brand font-bold uppercase tracking-[0.2em] italic shadow-lg">
                   Featured Today
                 </span>
               </div>
               
-              {/* Middle: Title & Description */}
               <div className="space-y-2 max-w-md animate-in fade-in zoom-in-95 duration-1000">
                 <h3 className="text-2xl md:text-4xl font-brand italic text-white tracking-tighter leading-tight drop-shadow-lg">
                   The Jasmine Queen
@@ -227,11 +224,10 @@ export default function HomePage() {
                 </p>
               </div>
               
-              {/* Bottom: Action Buttons */}
               <div className="flex items-center gap-3 w-full justify-center max-w-xs animate-in fade-in slide-in-from-bottom-4 duration-700">
-                <button className="h-12 md:h-14 flex-1 bg-white text-primary rounded-2xl font-brand italic font-bold text-base md:text-lg flex items-center justify-center gap-2 active:scale-95 transition-all shadow-xl">
+                <Link href="/story/jasmine-hero" className="h-12 md:h-14 flex-1 bg-white text-primary rounded-2xl font-brand italic font-bold text-base md:text-lg flex items-center justify-center gap-2 active:scale-95 transition-all shadow-xl">
                   Read Now <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
-                </button>
+                </Link>
                 <button className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-white hover:text-primary shadow-lg">
                   <Bookmark className="w-5 h-5 md:w-6 md:h-6" />
                 </button>
@@ -255,7 +251,7 @@ export default function HomePage() {
           </div>
           <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-6 px-6">
             {ALL_STORIES.slice(0, 5).map((story) => (
-              <div key={story.id} className="min-w-[160px] group cursor-pointer">
+              <Link key={story.id} href={`/story/${story.id}`} className="min-w-[160px] group cursor-pointer">
                 <div className="aspect-[2/3] rounded-[1.8rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-4 transition-all group-hover:-translate-y-1 group-hover:shadow-xl shadow-md">
                   {story.img && (
                     <Image 
@@ -276,7 +272,7 @@ export default function HomePage() {
                   <h4 className="font-brand italic text-foreground tracking-tight leading-none text-base mb-1.5">{story.title}</h4>
                   <p className="text-[9px] font-brand font-bold text-foreground/40 uppercase tracking-widest italic">{story.author}</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
@@ -296,7 +292,7 @@ export default function HomePage() {
           </div>
           <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-6 px-6">
             {ALL_STORIES.filter(s => s.moods.includes("Adventure")).map((story) => (
-              <div key={story.id} className="min-w-[160px] group cursor-pointer">
+              <Link key={story.id} href={`/story/${story.id}`} className="min-w-[160px] group cursor-pointer">
                 <div className="aspect-[2/3] rounded-[1.8rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-4 transition-all group-hover:-translate-y-1 group-hover:shadow-xl shadow-md">
                   {story.img && (
                     <Image 
@@ -312,7 +308,7 @@ export default function HomePage() {
                   <h4 className="font-brand italic text-foreground tracking-tight leading-none text-base mb-1.5">{story.title}</h4>
                   <p className="text-[9px] font-brand font-bold text-foreground/40 uppercase tracking-widest italic">{story.author}</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
@@ -323,4 +319,3 @@ export default function HomePage() {
     </div>
   );
 }
-
