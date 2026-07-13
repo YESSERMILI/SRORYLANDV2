@@ -35,8 +35,8 @@ export default function HomePage() {
     { id: 2, title: "City of Silence", author: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "story-city"), tag: "New", moods: ["Quiet", "Mystery"] },
     { id: 3, title: "Hidden Oasis", author: "Adventure", img: PlaceHolderImages.find(i => i.id === "story-oasis"), tag: "Classic", moods: ["Brave", "Adventure"] },
     { id: 4, title: "Emerald Path", author: "Nature", img: forestImage, tag: "Popular", moods: ["Quiet", "Magical"] },
-    { id: 5, title: "Sky Citadel", author: "Fantasy", img: castleImage, tag: "Top Pick", moods: ["Brave", "Magical"] },
-    { id: 6, title: "Silver Jasmine", author: "Royal", img: heroImage, tag: "Editor's Choice", moods: ["Magical", "Quiet"] },
+    { id: 5, title: "Sky Citadel", author: "Fantasy", img: castleImage, tag: "Top Pick", moods: ["Brave", "Magical", "Laugh"] },
+    { id: 6, title: "Silver Jasmine", author: "Royal", img: heroImage, tag: "Editor's Choice", moods: ["Magical", "Quiet", "Laugh"] },
   ], [forestImage, castleImage, heroImage]);
 
   const MOODS = [
@@ -95,9 +95,11 @@ export default function HomePage() {
       <main className="w-full max-w-4xl flex-1 pb-32 overflow-x-hidden">
         
         {/* MOOD SELECTION */}
-        <section className="px-6 mb-12">
-          <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic mb-4">Explore by Mood</h2>
-          <div className="flex gap-3 overflow-x-auto no-scrollbar py-1">
+        <section className="mb-12">
+          <div className="px-6 mb-4">
+            <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic">Explore by Mood</h2>
+          </div>
+          <div className="flex gap-3 overflow-x-auto no-scrollbar py-2 px-6">
             {MOODS.map((mood, i) => (
               <button 
                 key={i} 
