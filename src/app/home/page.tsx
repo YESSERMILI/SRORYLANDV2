@@ -14,7 +14,8 @@ import {
   User,
   Compass,
   Map,
-  Shield
+  Shield,
+  LayoutGrid
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,6 +40,12 @@ export default function HomePage() {
     { id: 7, title: "Fox Forest", author: "Animals", img: PlaceHolderImages.find(i => i.id === "cat-animals"), tag: "Popular", moods: ["Quiet", "Magical"] },
     { id: 8, title: "Star Nebula", author: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "cat-scifi"), tag: "Trending", moods: ["Adventure", "Mystery"] },
   ], [castleImage]);
+
+  const TOP_GENRES = [
+    { name: "Mystery", img: PlaceHolderImages.find(i => i.id === "cat-mystery"), icon: Search },
+    { name: "Magic", img: PlaceHolderImages.find(i => i.id === "cat-magic"), icon: Sparkles },
+    { name: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "cat-scifi"), icon: Map },
+  ];
 
   const MOODS = [
     { name: "Brave", icon: Zap, color: "bg-primary/5 text-primary" },
@@ -145,6 +152,44 @@ export default function HomePage() {
           </section>
         )}
 
+        {/* TOP CATEGORIES SECTION */}
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic flex items-center gap-2">
+              <LayoutGrid className="w-3.5 h-3.5 text-primary" /> Top Categories
+            </h2>
+            <Link href="/categories" className="text-[9px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">
+              See all
+            </Link>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            {TOP_GENRES.map((cat, i) => (
+              <Link 
+                href="/categories"
+                key={i} 
+                className="aspect-square rounded-3xl bg-white border border-primary/5 p-4 flex flex-col justify-between hover:border-primary/20 transition-all group relative overflow-hidden shadow-sm"
+              >
+                <div className="w-10 h-10 rounded-xl relative overflow-hidden border border-primary/5 bg-primary/5">
+                  {cat.img && (
+                    <Image 
+                      src={cat.img.imageUrl} 
+                      alt={cat.name} 
+                      fill 
+                      className="object-cover group-hover:scale-110 transition-transform duration-500" 
+                      data-ai-hint={cat.img.imageHint}
+                    />
+                  )}
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-xs font-brand italic text-foreground tracking-tight group-hover:text-primary transition-colors">
+                    {cat.name}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* LIBRARIAN'S CHOICE HERO */}
         <section>
           <div className="flex items-center justify-between mb-4">
@@ -193,6 +238,9 @@ export default function HomePage() {
               </h2>
               <p className="text-[8px] font-brand font-bold text-foreground/30 uppercase tracking-[0.2em] italic">Curated for older readers</p>
             </div>
+            <Link href="/categories" className="text-[9px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">
+              See all
+            </Link>
           </div>
           <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-6 px-6">
             {ALL_STORIES.slice(0, 5).map((story) => (
@@ -231,6 +279,9 @@ export default function HomePage() {
               </h2>
               <p className="text-[8px] font-brand font-bold text-foreground/30 uppercase tracking-[0.2em] italic">For the brave explorers</p>
             </div>
+            <Link href="/categories" className="text-[9px] font-brand font-bold text-primary uppercase tracking-widest italic hover:underline">
+              See all
+            </Link>
           </div>
           <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-6 px-6">
             {ALL_STORIES.filter(s => s.moods.includes("Adventure")).map((story) => (
