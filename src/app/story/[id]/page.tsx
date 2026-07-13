@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useSearchParams, useRouter, useParams } from "next/navigation";
+import { useState, useEffect, useMemo } from "react";
+import { useParams, useRouter } from "next/navigation";
 import { 
   ChevronLeft, 
   Bookmark, 
@@ -15,13 +16,20 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { useMemo } from "react";
 import { cn } from "@/lib/utils";
 
 export default function StoryDetailPage() {
   const router = useRouter();
   const params = useParams();
   const id = params.id as string;
+  const [isOpening, setIsOpening] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsOpening(false);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Mock data retrieval based on ID
   const story = useMemo(() => {
@@ -39,9 +47,23 @@ export default function StoryDetailPage() {
   const imageData = PlaceHolderImages.find(img => img.id === story.img);
 
   return (
-    <div className="h-[100dvh] w-full bg-background flex flex-col items-center select-none overflow-hidden">
+    <div className="h-[100dvh] w-full bg-background flex flex-col items-center select-none overflow-hidden relative">
       
-      {/* IMMERSIVE HERO HEADER - 40% HEIGHT */}
+      {/* BOOK OPENING LOADER */}
+      {isOpening && (
+        <div className="absolute inset-0 z-[100] bg-background flex items-center justify-center perspective-[2000px]">
+           <div className="w-64 h-80 bg-primary rounded-r-3xl shadow-[20px_0_50px_rgba(0,0,0,0.3)] relative origin-left animate-book-open flex flex-col items-center justify-center p-8 text-center border-l-8 border-black/10">
+              <BookOpen className="w-16 h-16 text-white/20 mb-4" />
+              <h3 className="text-xl font-brand italic text-white/80 leading-tight">
+                {story.title}
+              </h3>
+              <div className="absolute inset-y-0 left-2 w-0.5 bg-white/5" />
+              <div className="absolute inset-y-0 left-4 w-0.5 bg-white/5" />
+           </div>
+        </div>
+      )}
+
+      {/* IMMERSIVE HERO HEADER */}
       <div className="w-full h-[40dvh] relative overflow-hidden group shrink-0">
         {imageData && (
           <Image 
@@ -73,7 +95,7 @@ export default function StoryDetailPage() {
         </div>
       </div>
 
-      {/* CONTENT AREA - 60% HEIGHT */}
+      {/* CONTENT AREA */}
       <main className="w-full max-w-2xl px-8 -mt-10 relative z-20 flex flex-col justify-between flex-1 pb-8 overflow-hidden">
         
         <div className="space-y-6 overflow-hidden flex flex-col">
@@ -96,7 +118,7 @@ export default function StoryDetailPage() {
             </div>
           </div>
 
-          {/* RESUME / ABOUT - SCROLLABLE ONLY IF NEEDED, NO SCROLLBAR */}
+          {/* RESUME / ABOUT */}
           <section className="space-y-3 flex-1 overflow-y-auto no-scrollbar">
             <h2 className="text-[10px] font-brand font-bold text-primary uppercase tracking-[0.3em] italic">About this story</h2>
             <p className="text-base md:text-lg font-body text-foreground/70 leading-relaxed italic">
@@ -121,7 +143,7 @@ export default function StoryDetailPage() {
           </div>
         </div>
 
-        {/* ACTION GRID - READ, LISTEN, WATCH */}
+        {/* ACTION GRID */}
         <section className="grid grid-cols-1 gap-3 pt-4 shrink-0">
           <button 
             className="w-full h-16 bg-primary text-white rounded-[1.5rem] flex items-center justify-between px-6 group active:scale-[0.98] transition-all shadow-lg shadow-primary/20"
@@ -148,7 +170,25 @@ export default function StoryDetailPage() {
         </section>
 
       </main>
+
+      <style jsx global>{`
+        @keyframes book-open {
+          0% { 
+            transform: rotateY(0deg); 
+            opacity: 1; 
+          }
+          70% {
+            opacity: 1;
+          }
+          100% { 
+            transform: rotateY(-110deg); 
+            opacity: 0; 
+          }
+        }
+        .animate-book-open {
+          animation: book-open 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+        }
+      `}</style>
     </div>
   );
 }
-
