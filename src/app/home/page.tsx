@@ -45,6 +45,9 @@ export default function HomePage() {
     { name: "Mystery", img: PlaceHolderImages.find(i => i.id === "cat-mystery"), icon: Search },
     { name: "Magic", img: PlaceHolderImages.find(i => i.id === "cat-magic"), icon: Sparkles },
     { name: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "cat-scifi"), icon: Map },
+    { name: "Animals", img: PlaceHolderImages.find(i => i.id === "cat-animals"), icon: Compass },
+    { name: "Adventure", img: PlaceHolderImages.find(i => i.id === "story-oasis"), icon: Zap },
+    { name: "Fantasy", img: PlaceHolderImages.find(i => i.id === "story-castle"), icon: Shield },
   ];
 
   const MOODS = [
@@ -169,18 +172,10 @@ export default function HomePage() {
                 key={i} 
                 className="aspect-square rounded-3xl bg-white border border-primary/5 p-4 flex flex-col justify-between hover:border-primary/20 transition-all group relative overflow-hidden shadow-sm"
               >
-                <div className="w-10 h-10 rounded-xl relative overflow-hidden border border-primary/5 bg-primary/5">
-                  {cat.img && (
-                    <Image 
-                      src={cat.img.imageUrl} 
-                      alt={cat.name} 
-                      fill 
-                      className="object-cover group-hover:scale-110 transition-transform duration-500" 
-                      data-ai-hint={cat.img.imageHint}
-                    />
-                  )}
+                <div className="w-10 h-10 rounded-xl relative overflow-hidden border border-primary/5 bg-primary/5 flex items-center justify-center">
+                   <cat.icon className="w-5 h-5 text-primary group-hover:scale-110 transition-transform" />
                 </div>
-                <div className="flex flex-col">
+                <div className="flex flex-col mt-2">
                   <span className="text-xs font-brand italic text-foreground tracking-tight group-hover:text-primary transition-colors">
                     {cat.name}
                   </span>
