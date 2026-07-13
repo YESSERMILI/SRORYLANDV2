@@ -39,7 +39,7 @@ export default function LoginPage() {
     if (status === "opening") {
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 1200); 
+      }, 1400); 
       return () => clearTimeout(timer);
     }
   }, [status, router]);
@@ -62,31 +62,34 @@ export default function LoginPage() {
         </div>
       )}
 
-      {/* NEW CELESTIAL BLOOM ANIMATION - NOW TRANSPARENT */}
+      {/* NEW CELESTIAL BLOOM ANIMATION - NO WHITE FLASH */}
       {status === "opening" && (
-        <div className="absolute inset-0 z-[200] flex items-center justify-center pointer-events-none">
+        <div className="absolute inset-0 z-[200] flex items-center justify-center pointer-events-none overflow-hidden">
+          {/* Deep Berry Anchor to prevent white flash */}
+          <div className="absolute inset-0 bg-primary/5 animate-fade-dark-berry" />
+          
           <div className="relative flex items-center justify-center">
             {/* Core Bloom Ring */}
             <div className="absolute w-4 h-4 rounded-full bg-primary animate-bloom shadow-[0_0_150px_rgba(var(--primary),1)]" />
             <div className="absolute w-4 h-4 rounded-full border-[10px] border-primary/40 animate-bloom-delayed" />
             
             {/* Starburst Particles */}
-            {[...Array(50)].map((_, i) => (
+            {[...Array(60)].map((_, i) => (
               <div 
                 key={i}
                 className="absolute w-1 h-1 bg-primary rounded-full animate-starburst"
                 style={{
-                  '--angle': `${(i * 360) / 50}deg`,
-                  '--dist': `${300 + Math.random() * 600}px`,
-                  '--size': `${Math.random() * 6 + 2}px`,
-                  animationDelay: `${Math.random() * 0.3}s`
+                  '--angle': `${(i * 360) / 60}deg`,
+                  '--dist': `${400 + Math.random() * 800}px`,
+                  '--size': `${Math.random() * 8 + 3}px`,
+                  animationDelay: `${Math.random() * 0.4}s`
                 } as any}
               />
             ))}
           </div>
           
-          {/* Radial Final Wash */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary))_0%,transparent_100%)] opacity-0 animate-final-wash" />
+          {/* Radial Final Wash - Deeper Red */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(var(--primary))_0%,transparent_80%)] opacity-0 animate-final-wash" />
         </div>
       )}
 
@@ -190,12 +193,12 @@ export default function LoginPage() {
       <style jsx global>{`
         @keyframes bloom {
           0% { transform: scale(0.5); opacity: 0; filter: blur(5px); }
-          30% { opacity: 1; filter: blur(0px); }
+          20% { opacity: 1; filter: blur(0px); }
           100% { transform: scale(100); opacity: 0; filter: blur(20px); }
         }
         @keyframes bloom-delayed {
           0% { transform: scale(0.5); opacity: 0; }
-          40% { opacity: 0.6; }
+          40% { opacity: 0.8; }
           100% { transform: scale(140); opacity: 0; }
         }
         @keyframes starburst {
@@ -203,9 +206,13 @@ export default function LoginPage() {
           100% { transform: rotate(var(--angle)) translateX(var(--dist)) scale(0); opacity: 0; }
         }
         @keyframes final-wash {
-          0%, 40% { opacity: 0; }
-          80% { opacity: 1; }
-          100% { opacity: 0; }
+          0%, 40% { opacity: 0; transform: scale(0.8); }
+          70% { opacity: 1; transform: scale(1.2); }
+          100% { opacity: 0; transform: scale(1.5); }
+        }
+        @keyframes fade-dark-berry {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
         }
         @keyframes shimmer {
           0% { transform: translateX(-100%); }
@@ -215,13 +222,16 @@ export default function LoginPage() {
           animation: bloom 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
         }
         .animate-bloom-delayed {
-          animation: bloom-delayed 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) 0.15s forwards;
+          animation: bloom-delayed 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) 0.1s forwards;
         }
         .animate-starburst {
-          animation: starburst 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+          animation: starburst 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
         .animate-final-wash {
-          animation: final-wash 2s forwards;
+          animation: final-wash 1.6s forwards;
+        }
+        .animate-fade-dark-berry {
+          animation: fade-dark-berry 0.6s ease-out forwards;
         }
         .animate-shimmer {
           animation: shimmer 1.2s infinite linear;
