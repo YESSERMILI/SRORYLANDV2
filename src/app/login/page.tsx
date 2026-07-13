@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -26,18 +25,18 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (status === "welcoming") {
-      // "Charging" the welcome message
+      // Restore the longer "charging" message duration
       const timer = setTimeout(() => {
         setStatus("opening");
       }, 1500); 
       return () => clearTimeout(timer);
     }
     if (status === "opening") {
-      // Start navigation SOONER (600ms) while animation is 1.5s
-      // This makes the reveal feel instant as the book is still swinging open
+      // Balance the reveal timing to 900ms (within 1.5s animation)
+      // This allows the white background to blend perfectly with the reveal
       const timer = setTimeout(() => {
         router.push("/home");
-      }, 600); 
+      }, 900); 
       return () => clearTimeout(timer);
     }
   }, [status, router]);
@@ -57,9 +56,9 @@ export default function LoginPage() {
         </div>
       )}
 
-      {/* MAGICAL BOOK OPENING STAGE */}
+      {/* MAGICAL BOOK OPENING STAGE - Restored bg-background (white) */}
       {status === "opening" && (
-        <div className="absolute inset-0 z-[200] perspective-[2000px] flex overflow-hidden pointer-events-none bg-black">
+        <div className="absolute inset-0 z-[200] perspective-[2000px] flex overflow-hidden pointer-events-none bg-background">
           {/* Left Page Stack */}
           <div className="w-1/2 h-full bg-primary relative origin-left animate-book-left shadow-[20px_0_50px_rgba(0,0,0,0.5)] z-20 flex items-center justify-end">
              <div className="absolute inset-y-0 right-0 w-6 bg-white/10 border-r border-black/10" />
