@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * @fileOverview The core navigation system for StoryLand.
- * Optimized for a mobile-first "Wonders" experience.
+ * Optimized for a standard mobile bottom navigation experience.
  */
 
 const NAV_ITEMS = [
@@ -28,43 +28,55 @@ export function NavBar() {
   const pathname = usePathname();
 
   return (
-    <>
-      {/* TACTICAL DOCK (Unified for Mobile & Desktop) */}
-      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-lg h-20 bg-white/95 backdrop-blur-2xl border border-primary/10 rounded-[2.5rem] flex items-center justify-around px-4 z-[100] shadow-[0_15px_40px_rgba(0,0,0,0.12)]">
-        {NAV_ITEMS.map((item) => {
-          const isActive = pathname === item.href;
-          const Icon = item.icon;
-          return (
-            <Link 
-              key={item.id} 
-              href={item.href}
-              className={cn(
-                "flex flex-col items-center gap-1.5 transition-all px-4 py-2 rounded-2xl relative",
-                isActive ? "text-primary scale-110" : "text-foreground/20 hover:text-primary/60"
-              )}
-            >
-              <Icon className={cn("w-6 h-6", isActive && "drop-shadow-[0_0_8px_rgba(var(--primary),0.3)]")} />
-              <span className="text-[8px] font-brand font-bold uppercase tracking-widest italic">
-                {item.label}
-              </span>
-              {isActive && (
-                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full" />
-              )}
-            </Link>
-          );
-        })}
-        
-        <Link 
-          href="/profile"
-          className={cn(
-            "flex flex-col items-center gap-1.5 transition-all px-4 py-2 rounded-2xl",
-            pathname === '/profile' ? "text-primary scale-110" : "text-foreground/20 hover:text-primary/60"
-          )}
-        >
-          <User className="w-6 h-6" />
-          <span className="text-[8px] font-brand font-bold uppercase tracking-widest italic">Me</span>
-        </Link>
-      </nav>
-    </>
+    <nav className="fixed bottom-0 left-0 right-0 w-full h-[72px] bg-white/95 backdrop-blur-2xl border-t border-primary/10 flex items-center justify-around z-[100] shadow-[0_-2px_15px_rgba(0,0,0,0.05)]">
+      {NAV_ITEMS.map((item) => {
+        const isActive = pathname === item.href;
+        const Icon = item.icon;
+        return (
+          <Link 
+            key={item.id} 
+            href={item.href}
+            className={cn(
+              "flex flex-col items-center justify-center gap-1 w-full h-full transition-all relative",
+              isActive ? "text-primary" : "text-foreground/30 hover:text-primary/60"
+            )}
+          >
+            <div className={cn(
+              "p-1 rounded-xl transition-all",
+              isActive && "bg-primary/5"
+            )}>
+              <Icon className={cn("w-6 h-6", isActive && "stroke-[2.5px]")} />
+            </div>
+            <span className="text-[9px] font-brand font-bold uppercase tracking-widest italic leading-none">
+              {item.label}
+            </span>
+            {isActive && (
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[3px] bg-primary rounded-b-full" />
+            )}
+          </Link>
+        );
+      })}
+      
+      <Link 
+        href="/profile"
+        className={cn(
+          "flex flex-col items-center justify-center gap-1 w-full h-full transition-all relative",
+          pathname === '/profile' ? "text-primary" : "text-foreground/30 hover:text-primary/60"
+        )}
+      >
+        <div className={cn(
+          "p-1 rounded-xl transition-all",
+          pathname === '/profile' && "bg-primary/5"
+        )}>
+          <User className={cn("w-6 h-6", pathname === '/profile' && "stroke-[2.5px]")} />
+        </div>
+        <span className="text-[9px] font-brand font-bold uppercase tracking-widest italic leading-none">
+          Me
+        </span>
+        {pathname === '/profile' && (
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[3px] bg-primary rounded-b-full" />
+        )}
+      </Link>
+    </nav>
   );
 }
