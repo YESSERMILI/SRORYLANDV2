@@ -17,7 +17,8 @@ import {
   Shield,
   LayoutGrid,
   Headphones,
-  Play
+  Play,
+  Info
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -234,15 +235,18 @@ export default function HomePage() {
                 <Link href="/story/jasmine-hero/read" className="h-12 md:h-14 flex-[2] bg-white text-primary rounded-2xl font-brand italic font-bold text-sm md:text-base flex items-center justify-center active:scale-95 transition-all shadow-xl whitespace-nowrap">
                   Read Now
                 </Link>
-                <div className="flex items-center gap-2">
-                  <Link href="/story/jasmine-hero/play" className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-secondary hover:text-white shadow-lg">
-                    <Headphones className="w-5 h-5" />
+                <div className="flex items-center gap-1">
+                  <Link href="/story/jasmine-hero/play" className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-secondary hover:text-white shadow-lg" title="Listen">
+                    <Headphones className="w-4 h-4 md:w-5 md:h-5" />
                   </Link>
-                  <Link href="/story/jasmine-hero/watch" className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-foreground hover:text-white shadow-lg">
-                    <Play className="w-5 h-5" />
+                  <Link href="/story/jasmine-hero/watch" className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-foreground hover:text-white shadow-lg" title="Watch">
+                    <Play className="w-4 h-4 md:w-5 md:h-5" />
                   </Link>
-                  <button className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-primary hover:text-white shadow-lg">
-                    <Bookmark className="w-5 h-5" />
+                  <Link href="/story/jasmine-hero" className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-accent hover:text-accent-foreground shadow-lg" title="About">
+                    <Info className="w-4 h-4 md:w-5 md:h-5" />
+                  </Link>
+                  <button className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-primary hover:text-white shadow-lg" title="Bookmark">
+                    <Bookmark className="w-4 h-4 md:w-5 md:h-5" />
                   </button>
                 </div>
               </div>
