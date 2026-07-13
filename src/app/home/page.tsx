@@ -187,12 +187,14 @@ export default function HomePage() {
 
         {/* LIBRARIAN'S CHOICE HERO */}
         <section>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-secondary" /> Librarian's Choice
-            </h2>
+          <div className="flex items-center gap-3 mb-6 px-1">
+             <Sparkles className="w-5 h-5 text-secondary" />
+             <h2 className="text-sm font-brand font-bold text-foreground/40 uppercase tracking-[0.3em] italic">
+               Librarian's Choice
+             </h2>
           </div>
-          <div className="w-full aspect-[16/10] rounded-[2.5rem] bg-primary/5 border border-primary/10 relative overflow-hidden group cursor-pointer shadow-xl transition-all hover:scale-[1.01]">
+          
+          <div className="w-full aspect-[16/11] rounded-[3rem] relative overflow-hidden group shadow-2xl transition-all hover:scale-[1.005]">
             {heroImage && (
               <Image 
                 src={heroImage.imageUrl} 
@@ -202,22 +204,36 @@ export default function HomePage() {
                 data-ai-hint={heroImage.imageHint}
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-            <div className="absolute inset-0 p-8 flex flex-col justify-end items-center text-center">
-              <span className="px-3 py-1 bg-primary text-white rounded-full text-[8px] font-brand font-bold uppercase tracking-widest mb-3 italic shadow-lg">Featured Today</span>
-              <h3 className="text-3xl font-brand italic text-white tracking-tighter leading-tight mb-2">
-                The Jasmine Queen
-              </h3>
-              <p className="text-white/70 text-xs font-medium max-w-xs leading-relaxed mb-6">
-                A royal secret hidden deep within the silver jasmine fields.
-              </p>
+            
+            {/* Visual Overlays for readability */}
+            <div className="absolute inset-0 bg-black/40" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+            
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8 md:p-12">
+              {/* Featured Badge */}
+              <div className="absolute top-8 left-1/2 -translate-x-1/2">
+                <span className="px-6 py-2 bg-primary text-white rounded-full text-[10px] font-brand font-bold uppercase tracking-[0.2em] italic shadow-xl">
+                  Featured Today
+                </span>
+              </div>
               
-              <div className="flex items-center gap-3">
-                <button className="h-12 px-8 bg-white text-primary rounded-xl font-brand text-sm flex items-center gap-2 active:scale-95 transition-all shadow-lg font-bold italic">
-                  Read Now <ChevronRight className="w-4 h-4" />
+              {/* Title & Description */}
+              <div className="mt-4 space-y-4">
+                <h3 className="text-5xl md:text-7xl font-brand italic text-white tracking-tighter leading-none drop-shadow-lg">
+                  The Jasmine Queen
+                </h3>
+                <p className="text-white/80 text-sm md:text-lg font-medium max-w-[320px] mx-auto leading-relaxed drop-shadow">
+                  A royal secret hidden deep within the silver jasmine fields.
+                </p>
+              </div>
+              
+              {/* Action Buttons */}
+              <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-4 w-full justify-center px-6">
+                <button className="h-16 px-12 bg-white text-primary rounded-[1.5rem] font-brand italic font-bold text-xl flex items-center gap-3 active:scale-95 transition-all shadow-2xl">
+                  Read Now <ChevronRight className="w-6 h-6" />
                 </button>
-                <button className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-white hover:text-primary">
-                  <Bookmark className="w-5 h-5" />
+                <button className="w-16 h-16 rounded-[1.5rem] bg-black/40 backdrop-blur-md border border-white/10 text-white flex items-center justify-center active:scale-90 transition-all hover:bg-white hover:text-primary shadow-xl">
+                  <Bookmark className="w-7 h-7" />
                 </button>
               </div>
             </div>
