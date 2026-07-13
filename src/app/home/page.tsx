@@ -196,7 +196,10 @@ export default function HomePage() {
              </h2>
           </div>
           
-          <div className="w-full aspect-[3/2] rounded-[2.5rem] relative overflow-hidden group shadow-xl transition-all hover:scale-[1.002]">
+          <div className="w-full aspect-[3/2] rounded-[2.5rem] relative overflow-hidden group shadow-xl transition-all hover:scale-[1.002] cursor-pointer">
+            {/* Background Link for Card Detail Navigation */}
+            <Link href="/story/jasmine-hero" className="absolute inset-0 z-0" aria-label="View Story Details" />
+            
             {heroImage && (
               <Image 
                 src={heroImage.imageUrl} 
@@ -207,17 +210,18 @@ export default function HomePage() {
               />
             )}
             
-            <div className="absolute inset-0 bg-black/40" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
+            <div className="absolute inset-0 bg-black/40 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent pointer-events-none" />
             
-            <div className="absolute inset-0 flex flex-col items-center justify-between py-8 px-6 text-center">
-              <div className="animate-in fade-in slide-in-from-top-4 duration-700">
+            {/* Overlay Content */}
+            <div className="absolute inset-0 flex flex-col items-center justify-between py-8 px-6 text-center z-10 pointer-events-none">
+              <div className="animate-in fade-in slide-in-from-top-4 duration-700 pointer-events-auto">
                 <span className="px-4 py-1.5 bg-primary text-white rounded-full text-[9px] font-brand font-bold uppercase tracking-[0.2em] italic shadow-lg">
                   Featured Today
                 </span>
               </div>
               
-              <div className="space-y-2 max-w-md animate-in fade-in zoom-in-95 duration-1000">
+              <div className="space-y-2 max-w-md animate-in fade-in zoom-in-95 duration-1000 pointer-events-auto">
                 <h3 className="text-2xl md:text-4xl font-brand italic text-white tracking-tighter leading-tight drop-shadow-lg">
                   The Jasmine Queen
                 </h3>
@@ -226,7 +230,7 @@ export default function HomePage() {
                 </p>
               </div>
               
-              <div className="flex items-center gap-2 w-full justify-center max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-700 px-4">
+              <div className="flex items-center gap-2 w-full justify-center max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-700 px-4 pointer-events-auto">
                 <Link href="/story/jasmine-hero/read" className="h-12 md:h-14 flex-[2] bg-white text-primary rounded-2xl font-brand italic font-bold text-sm md:text-base flex items-center justify-center active:scale-95 transition-all shadow-xl whitespace-nowrap">
                   Read Now
                 </Link>
