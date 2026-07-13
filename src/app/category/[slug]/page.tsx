@@ -26,12 +26,12 @@ export default function CategoryDetailPage() {
 
   const CATEGORY_INFO = useMemo(() => {
     const categories: Record<string, { name: string; icon: any; desc: string }> = {
-      mystery: { name: "Mystery", icon: Search, desc: "Secrets waiting to be uncovered in the deep archives." },
-      magic: { name: "Magic", icon: Sparkles, desc: "Tales of wonder, enchantment, and the impossible." },
-      animals: { name: "Animals", icon: Compass, desc: "Discover the hidden lives of forest friends and mythical beasts." },
-      scifi: { name: "Sci-Fi", icon: Map, desc: "Futures that shimmer with neon and chrome possibilities." },
-      teens: { name: "Teens", icon: Shield, desc: "Stories of growing up, rebellion, and finding your own path." },
-      fantasy: { name: "Fantasy", icon: Zap, desc: "Kingdoms in the sky and legends that never die." },
+      mystery: { name: "Mystery", icon: Search, desc: "Secrets waiting to be uncovered in the deep archives. Every shadow holds a story." },
+      magic: { name: "Magic", icon: Sparkles, desc: "Tales of wonder, enchantment, and the impossible. Let the sparks guide your path." },
+      animals: { name: "Animals", icon: Compass, desc: "Discover the hidden lives of forest friends and mythical beasts in their natural habitat." },
+      scifi: { name: "Sci-Fi", icon: Map, desc: "Futures that shimmer with neon and chrome possibilities. Explore the edge of tomorrow." },
+      teens: { name: "Teens", icon: Shield, desc: "Stories of growing up, rebellion, and finding your own path in a complex world." },
+      fantasy: { name: "Fantasy", icon: Zap, desc: "Kingdoms in the sky and legends that never die. Your adventure begins here." },
     };
     return categories[slug] || categories.mystery;
   }, [slug]);
@@ -60,9 +60,9 @@ export default function CategoryDetailPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col items-center select-none overflow-x-hidden pb-32">
       
-      {/* CATEGORY HERO */}
+      {/* CATEGORY HERO - REDESIGNED */}
       <header className="w-full bg-primary/5 border-b border-primary/10 pt-16 pb-12 px-8 relative overflow-hidden shrink-0">
-        <div className="absolute top-6 left-6 z-20">
+        <div className="absolute top-6 left-6 z-30">
           <button 
             onClick={() => router.back()}
             className="w-11 h-11 rounded-2xl bg-white/80 backdrop-blur-xl border border-primary/10 flex items-center justify-center text-primary active:scale-90 transition-all shadow-sm"
@@ -71,47 +71,65 @@ export default function CategoryDetailPage() {
           </button>
         </div>
 
-        <div className="max-w-4xl mx-auto flex flex-col items-center text-center space-y-4 relative z-10">
-          <div className="w-20 h-20 rounded-[2.5rem] bg-white border-2 border-primary/10 flex items-center justify-center text-primary shadow-xl">
-            <Icon className="w-10 h-10" />
+        <div className="max-w-4xl mx-auto flex flex-col items-center text-center space-y-6 relative z-10">
+          {/* Central Icon Centerpiece */}
+          <div className="relative">
+            <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full" />
+            <div className="w-24 h-24 rounded-[2.5rem] bg-white border-2 border-primary/10 flex items-center justify-center text-primary shadow-2xl relative z-10">
+              <Icon className="w-12 h-12" />
+            </div>
           </div>
-          <div className="space-y-1">
-            <h1 className="text-4xl md:text-6xl font-brand italic text-foreground tracking-tighter leading-none">
+
+          <div className="space-y-2">
+            <h1 className="text-5xl md:text-7xl font-brand italic text-foreground tracking-tighter leading-none">
               {CATEGORY_INFO.name}
             </h1>
-            <p className="text-[10px] font-brand font-bold text-primary uppercase tracking-[0.3em] italic">
-              Archival Category 0x{slug.toUpperCase()}
-            </p>
+            <div className="flex items-center justify-center gap-3">
+              <span className="w-8 h-px bg-primary/20" />
+              <p className="text-[10px] font-brand font-bold text-primary uppercase tracking-[0.4em] italic">
+                ARCHIVE NODE_0x{slug.toUpperCase()}
+              </p>
+              <span className="w-8 h-px bg-primary/20" />
+            </div>
           </div>
-          <p className="max-w-md text-sm md:text-base font-body text-foreground/50 leading-relaxed italic">
+
+          <p className="max-w-md text-sm md:text-lg font-body text-foreground/50 leading-relaxed italic px-4">
             {CATEGORY_INFO.desc}
           </p>
         </div>
 
-        {/* BG DECOR */}
-        <div className="absolute -right-10 -bottom-10 opacity-[0.05] pointer-events-none">
-          <Icon className="w-64 h-64 rotate-12" />
+        {/* BG DECOR - SOFTER & LARGER */}
+        <div className="absolute -right-16 -bottom-16 opacity-[0.03] pointer-events-none">
+          <Icon className="w-80 h-80 rotate-12" />
+        </div>
+        <div className="absolute -left-16 -top-16 opacity-[0.03] pointer-events-none">
+          <Icon className="w-64 h-64 -rotate-12" />
         </div>
       </header>
 
       <main className="w-full max-w-4xl px-6 py-12 flex-1">
-        <div className="flex items-center gap-3 mb-8">
-          <LayoutGrid className="w-5 h-5 text-primary" />
-          <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.3em] italic">
-            {filteredStories.length} Story Nodes Found
-          </h2>
+        {/* Tactical Feed Bar */}
+        <div className="flex items-center justify-between mb-10 px-2">
+          <div className="flex items-center gap-3">
+            <LayoutGrid className="w-4 h-4 text-primary" />
+            <h2 className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.3em] italic">
+              {filteredStories.length} DATA ENTRIES LOADED
+            </h2>
+          </div>
+          <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+        {/* Improved Grid Layout */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-10">
           {filteredStories.map((story) => {
             const imageData = PlaceHolderImages.find(i => i.id === story.img);
             return (
               <Link 
                 key={story.id} 
                 href={`/story/${story.id}`} 
-                className="group cursor-pointer"
+                className="group cursor-pointer flex flex-col"
               >
-                <div className="aspect-[2/3] rounded-[2rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-4 transition-all group-hover:-translate-y-2 group-hover:shadow-2xl shadow-md">
+                <div className="aspect-[2/3] rounded-[2.5rem] bg-primary/5 border border-primary/5 relative overflow-hidden mb-5 transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-[0_20px_40px_rgba(var(--primary),0.1)] shadow-md">
                   {imageData && (
                     <Image 
                       src={imageData.imageUrl} 
@@ -122,27 +140,37 @@ export default function CategoryDetailPage() {
                     />
                   )}
                   {story.tag && (
-                    <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1 bg-white/90 backdrop-blur-md rounded-lg text-[8px] font-brand font-bold uppercase text-primary italic shadow-sm border border-primary/5">
+                    <div className="absolute top-5 left-5">
+                      <span className="px-3 py-1 bg-white/95 backdrop-blur-md rounded-xl text-[8px] font-brand font-bold uppercase text-primary italic shadow-sm border border-primary/5">
                         {story.tag}
                       </span>
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
-                <div className="px-1 text-center space-y-1">
-                  <h4 className="font-brand italic text-foreground tracking-tight leading-tight text-lg group-hover:text-primary transition-colors">{story.title}</h4>
-                  <p className="text-[9px] font-brand font-bold text-foreground/40 uppercase tracking-widest italic">{story.author}</p>
+                <div className="px-1 text-center space-y-1.5">
+                  <h4 className="font-brand italic text-foreground tracking-tight leading-tight text-xl group-hover:text-primary transition-colors">
+                    {story.title}
+                  </h4>
+                  <p className="text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-widest italic">
+                    {story.author}
+                  </p>
                 </div>
               </Link>
             );
           })}
         </div>
 
+        {/* Empty State Redesign */}
         {filteredStories.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-24 text-center space-y-4 opacity-20">
-            <Sparkles className="w-16 h-16" />
-            <p className="font-brand italic text-xl">The archives are quiet here...</p>
+          <div className="flex flex-col items-center justify-center py-32 text-center space-y-6">
+            <div className="w-20 h-20 rounded-full bg-primary/5 flex items-center justify-center text-primary/20">
+              <Sparkles className="w-10 h-10" />
+            </div>
+            <div className="space-y-2">
+              <p className="font-brand italic text-2xl text-foreground/30">The archives are quiet here...</p>
+              <p className="text-[10px] font-brand font-bold text-primary/20 uppercase tracking-widest">No story nodes detected</p>
+            </div>
           </div>
         )}
       </main>
