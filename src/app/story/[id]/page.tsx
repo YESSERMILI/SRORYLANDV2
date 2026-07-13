@@ -18,6 +18,11 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 
+/**
+ * @fileOverview The detail view for a specific story.
+ * Fixed non-scrollable layout optimized for a mobile viewport.
+ */
+
 export default function StoryDetailPage() {
   const router = useRouter();
   const params = useParams();
@@ -27,7 +32,7 @@ export default function StoryDetailPage() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsOpening(false);
-    }, 1200);
+    }, 1000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -49,21 +54,16 @@ export default function StoryDetailPage() {
   return (
     <div className="h-[100dvh] w-full bg-background flex flex-col items-center select-none overflow-hidden relative">
       
-      {/* BOOK OPENING LOADER */}
+      {/* SIMPLIFIED PAGE LOADER */}
       {isOpening && (
-        <div className="absolute inset-0 z-[100] bg-background flex items-center justify-center perspective-[2000px]">
-           <div className="w-64 h-80 bg-primary rounded-r-3xl shadow-[20px_0_50px_rgba(0,0,0,0.3)] relative origin-left animate-book-open flex flex-col items-center justify-center p-8 text-center border-l-8 border-black/10">
-              <BookOpen className="w-16 h-16 text-white/20 mb-4" />
-              <h3 className="text-xl font-brand italic text-white/80 leading-tight">
-                {story.title}
-              </h3>
-              <div className="absolute inset-y-0 left-2 w-0.5 bg-white/5" />
-              <div className="absolute inset-y-0 left-4 w-0.5 bg-white/5" />
-           </div>
+        <div className="absolute inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-out fade-out duration-700 fill-mode-forwards">
+          <div className="relative animate-in zoom-in-95 duration-500">
+            <BookOpen className="w-12 h-12 text-primary animate-pulse" />
+          </div>
         </div>
       )}
 
-      {/* IMMERSIVE HERO HEADER */}
+      {/* IMMERSIVE HERO HEADER - 40% height */}
       <div className="w-full h-[40dvh] relative overflow-hidden group shrink-0">
         {imageData && (
           <Image 
@@ -95,10 +95,10 @@ export default function StoryDetailPage() {
         </div>
       </div>
 
-      {/* CONTENT AREA */}
+      {/* CONTENT AREA - 60% height */}
       <main className="w-full max-w-2xl px-8 -mt-10 relative z-20 flex flex-col justify-between flex-1 pb-8 overflow-hidden">
         
-        <div className="space-y-6 overflow-hidden flex flex-col">
+        <div className="space-y-6 overflow-hidden flex flex-col pt-4">
           {/* TITLE & TAGS */}
           <div className="space-y-3">
             <div className="flex gap-2">
@@ -170,25 +170,6 @@ export default function StoryDetailPage() {
         </section>
 
       </main>
-
-      <style jsx global>{`
-        @keyframes book-open {
-          0% { 
-            transform: rotateY(0deg); 
-            opacity: 1; 
-          }
-          70% {
-            opacity: 1;
-          }
-          100% { 
-            transform: rotateY(-110deg); 
-            opacity: 0; 
-          }
-        }
-        .animate-book-open {
-          animation: book-open 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
-        }
-      `}</style>
     </div>
   );
 }
