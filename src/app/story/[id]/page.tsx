@@ -39,10 +39,10 @@ export default function StoryDetailPage() {
   const imageData = PlaceHolderImages.find(img => img.id === story.img);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center select-none pb-20">
+    <div className="h-[100dvh] w-full bg-background flex flex-col items-center select-none overflow-hidden">
       
-      {/* IMMERSIVE HEADER */}
-      <div className="w-full h-[50vh] relative overflow-hidden group">
+      {/* IMMERSIVE HERO HEADER - 40% HEIGHT */}
+      <div className="w-full h-[40dvh] relative overflow-hidden group shrink-0">
         {imageData && (
           <Image 
             src={imageData.imageUrl} 
@@ -55,91 +55,94 @@ export default function StoryDetailPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
         
         {/* NAV CONTROLS */}
-        <div className="absolute top-12 left-6 right-6 flex items-center justify-between z-10">
+        <div className="absolute top-10 left-6 right-6 flex items-center justify-between z-10">
           <button 
             onClick={() => router.back()}
-            className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white active:scale-90 transition-all"
+            className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white active:scale-90 transition-all"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
           <div className="flex gap-3">
-            <button className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white active:scale-90 transition-all">
-              <Share2 className="w-5 h-5" />
+            <button className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white active:scale-90 transition-all">
+              <Share2 className="w-4 h-4" />
             </button>
-            <button className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white active:scale-90 transition-all">
-              <Bookmark className="w-5 h-5" />
+            <button className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white active:scale-90 transition-all">
+              <Bookmark className="w-4 h-4" />
             </button>
           </div>
         </div>
       </div>
 
-      <main className="w-full max-w-2xl px-8 -mt-20 relative z-20 space-y-12 pb-12">
+      {/* CONTENT AREA - 60% HEIGHT */}
+      <main className="w-full max-w-2xl px-8 -mt-10 relative z-20 flex flex-col justify-between flex-1 pb-8 overflow-hidden">
         
-        {/* TITLE SECTION */}
-        <div className="space-y-4">
-          <div className="flex gap-2">
-            {story.moods.map((mood, i) => (
-              <span key={i} className="px-3 py-1 bg-primary/10 text-primary text-[9px] font-brand font-bold uppercase tracking-widest italic rounded-full">
-                {mood}
-              </span>
-            ))}
-          </div>
-          <div className="space-y-1">
-            <h1 className="text-4xl md:text-5xl font-brand italic text-foreground tracking-tighter leading-none">
-              {story.title}
-            </h1>
-            <div className="flex items-center gap-2 text-[10px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic">
-              <User className="w-3.5 h-3.5" /> {story.author}
+        <div className="space-y-6 overflow-hidden flex flex-col">
+          {/* TITLE & TAGS */}
+          <div className="space-y-3">
+            <div className="flex gap-2">
+              {story.moods.map((mood, i) => (
+                <span key={i} className="px-2.5 py-1 bg-primary/10 text-primary text-[8px] font-brand font-bold uppercase tracking-widest italic rounded-full">
+                  {mood}
+                </span>
+              ))}
+            </div>
+            <div className="space-y-1">
+              <h1 className="text-3xl md:text-5xl font-brand italic text-foreground tracking-tighter leading-tight">
+                {story.title}
+              </h1>
+              <div className="flex items-center gap-2 text-[9px] font-brand font-bold text-foreground/40 uppercase tracking-[0.2em] italic">
+                <User className="w-3 h-3" /> {story.author}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* RESUME / ABOUT */}
-        <section className="space-y-4">
-          <h2 className="text-sm font-brand font-bold text-primary uppercase tracking-[0.3em] italic">About this story</h2>
-          <p className="text-lg md:text-xl font-body text-foreground/70 leading-relaxed italic">
-            {story.resume}
-          </p>
-        </section>
+          {/* RESUME / ABOUT - SCROLLABLE ONLY IF NEEDED, NO SCROLLBAR */}
+          <section className="space-y-3 flex-1 overflow-y-auto no-scrollbar">
+            <h2 className="text-[10px] font-brand font-bold text-primary uppercase tracking-[0.3em] italic">About this story</h2>
+            <p className="text-base md:text-lg font-body text-foreground/70 leading-relaxed italic">
+              {story.resume}
+            </p>
+          </section>
 
-        {/* STATS ROW */}
-        <div className="flex items-center gap-8 py-6 border-y border-primary/5">
-          <div className="flex flex-col gap-1">
-            <span className="text-[8px] font-brand font-bold text-foreground/30 uppercase tracking-widest italic">Reading Time</span>
-            <div className="flex items-center gap-2 text-foreground font-brand italic">
-              <Clock className="w-4 h-4 text-primary" /> 12 Minutes
+          {/* STATS ROW */}
+          <div className="flex items-center gap-6 py-4 border-y border-primary/5 shrink-0">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[7px] font-brand font-bold text-foreground/30 uppercase tracking-widest italic">Reading Time</span>
+              <div className="flex items-center gap-1.5 text-foreground font-brand text-xs italic">
+                <Clock className="w-3 h-3 text-primary" /> 12 Min
+              </div>
             </div>
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="text-[8px] font-brand font-bold text-foreground/30 uppercase tracking-widest italic">Language</span>
-            <div className="flex items-center gap-2 text-foreground font-brand italic">
-              <Sparkles className="w-4 h-4 text-secondary" /> English
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[7px] font-brand font-bold text-foreground/30 uppercase tracking-widest italic">Language</span>
+              <div className="flex items-center gap-1.5 text-foreground font-brand text-xs italic">
+                <Sparkles className="w-3 h-3 text-secondary" /> English
+              </div>
             </div>
           </div>
         </div>
 
         {/* ACTION GRID - READ, LISTEN, WATCH */}
-        <section className="grid grid-cols-1 gap-4">
+        <section className="grid grid-cols-1 gap-3 pt-4 shrink-0">
           <button 
-            className="w-full h-20 bg-primary text-white rounded-[1.8rem] flex items-center justify-between px-8 group active:scale-[0.98] transition-all shadow-xl shadow-primary/20"
+            className="w-full h-16 bg-primary text-white rounded-[1.5rem] flex items-center justify-between px-6 group active:scale-[0.98] transition-all shadow-lg shadow-primary/20"
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
-                <BookOpen className="w-6 h-6" />
+              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+                <BookOpen className="w-5 h-5" />
               </div>
-              <span className="text-xl font-brand italic font-bold tracking-tight">Read Now</span>
+              <span className="text-lg font-brand italic font-bold tracking-tight">Read Now</span>
             </div>
-            <Play className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+            <Play className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </button>
 
-          <div className="grid grid-cols-2 gap-4">
-            <button className="h-20 bg-secondary text-white rounded-[1.8rem] flex items-center justify-center gap-3 active:scale-[0.98] transition-all shadow-lg shadow-secondary/20">
-              <Headphones className="w-5 h-5" />
-              <span className="font-brand italic font-bold text-lg">Listen</span>
+          <div className="grid grid-cols-2 gap-3">
+            <button className="h-16 bg-secondary text-white rounded-[1.5rem] flex items-center justify-center gap-3 active:scale-[0.98] transition-all shadow-md shadow-secondary/20">
+              <Headphones className="w-4 h-4" />
+              <span className="font-brand italic font-bold text-base">Listen</span>
             </button>
-            <button className="h-20 bg-foreground text-white rounded-[1.8rem] flex items-center justify-center gap-3 active:scale-[0.98] transition-all shadow-lg shadow-foreground/10">
-              <Play className="w-5 h-5" />
-              <span className="font-brand italic font-bold text-lg">Watch</span>
+            <button className="h-16 bg-foreground text-white rounded-[1.5rem] flex items-center justify-center gap-3 active:scale-[0.98] transition-all shadow-md shadow-foreground/10">
+              <Play className="w-4 h-4" />
+              <span className="font-brand italic font-bold text-base">Watch</span>
             </button>
           </div>
         </section>
@@ -148,3 +151,4 @@ export default function StoryDetailPage() {
     </div>
   );
 }
+
