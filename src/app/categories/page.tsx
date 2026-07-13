@@ -21,12 +21,12 @@ export default function CategoriesPage() {
   const { isLoaded } = useGameData();
 
   const GENRES = [
-    { name: "Mystery", img: PlaceHolderImages.find(i => i.id === "cat-mystery"), icon: Search, color: "bg-primary/5" },
-    { name: "Magic", img: PlaceHolderImages.find(i => i.id === "cat-magic"), icon: Sparkles, color: "bg-secondary/5" },
-    { name: "Animals", img: PlaceHolderImages.find(i => i.id === "cat-animals"), icon: Compass, color: "bg-accent/5" },
-    { name: "Sci-Fi", img: PlaceHolderImages.find(i => i.id === "cat-scifi"), icon: Map, color: "bg-primary/5" },
-    { name: "Teens", img: PlaceHolderImages.find(i => i.id === "cat-teens"), icon: Shield, color: "bg-secondary/5" },
-    { name: "Fantasy", img: PlaceHolderImages.find(i => i.id === "cat-magic"), icon: Zap, color: "bg-accent/5" },
+    { name: "Mystery", slug: "mystery", img: PlaceHolderImages.find(i => i.id === "cat-mystery"), icon: Search, color: "bg-primary/5" },
+    { name: "Magic", slug: "magic", img: PlaceHolderImages.find(i => i.id === "cat-magic"), icon: Sparkles, color: "bg-secondary/5" },
+    { name: "Animals", slug: "animals", img: PlaceHolderImages.find(i => i.id === "cat-animals"), icon: Compass, color: "bg-accent/5" },
+    { name: "Sci-Fi", slug: "scifi", img: PlaceHolderImages.find(i => i.id === "cat-scifi"), icon: Map, color: "bg-primary/5" },
+    { name: "Teens", slug: "teens", img: PlaceHolderImages.find(i => i.id === "cat-teens"), icon: Shield, color: "bg-secondary/5" },
+    { name: "Fantasy", slug: "fantasy", img: PlaceHolderImages.find(i => i.id === "story-castle"), icon: Zap, color: "bg-accent/5" },
   ];
 
   if (!isLoaded) return null;
@@ -51,8 +51,9 @@ export default function CategoriesPage() {
       <main className="w-full max-w-4xl px-6">
         <div className="grid grid-cols-2 gap-4">
           {GENRES.map((cat, i) => (
-            <button 
+            <Link 
               key={i} 
+              href={`/category/${cat.slug}`}
               className="aspect-square rounded-[2rem] bg-white border border-primary/5 p-6 flex flex-col justify-between hover:border-primary/20 transition-all group relative overflow-hidden shadow-sm text-left"
             >
               <div className="w-14 h-14 rounded-2xl relative overflow-hidden border border-primary/5 shadow-inner">
@@ -82,7 +83,7 @@ export default function CategoriesPage() {
               <div className="absolute -right-4 -top-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
                  <cat.icon className="w-24 h-24 rotate-12" />
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       </main>
