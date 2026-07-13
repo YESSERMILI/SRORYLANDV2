@@ -147,6 +147,13 @@ export default function HomePage() {
                         data-ai-hint={story.img.imageHint}
                       />
                     )}
+                    {story.tag && (
+                      <div className="absolute top-3 left-3">
+                        <span className="px-2 py-0.5 bg-white/90 backdrop-blur-md rounded-md text-[7px] font-brand font-bold uppercase text-primary italic shadow-sm">
+                          {story.tag}
+                        </span>
+                      </div>
+                    )}
                   </div>
                   <div className="px-1 text-center">
                     <h4 className="font-brand italic text-foreground tracking-tight leading-none text-base mb-1.5">{story.title}</h4>
@@ -280,11 +287,13 @@ export default function HomePage() {
                       data-ai-hint={story.img.imageHint}
                     />
                   )}
-                  <div className="absolute top-3 left-3">
-                    <span className="px-2 py-0.5 bg-white/90 backdrop-blur-md rounded-md text-[7px] font-brand font-bold uppercase text-primary italic shadow-sm">
-                      {story.tag}
-                    </span>
-                  </div>
+                  {story.tag && (
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2 py-0.5 bg-white/90 backdrop-blur-md rounded-md text-[7px] font-brand font-bold uppercase text-primary italic shadow-sm">
+                        {story.tag}
+                      </span>
+                    </div>
+                  )}
                 </div>
                 <div className="px-1 text-center">
                   <h4 className="font-brand italic text-foreground tracking-tight leading-none text-base mb-1.5">{story.title}</h4>
@@ -320,6 +329,13 @@ export default function HomePage() {
                       className="object-cover" 
                       data-ai-hint={story.img.imageHint}
                     />
+                  )}
+                  {story.tag && (
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2 py-0.5 bg-white/90 backdrop-blur-md rounded-md text-[7px] font-brand font-bold uppercase text-primary italic shadow-sm">
+                        {story.tag}
+                      </span>
+                    </div>
                   )}
                 </div>
                 <div className="px-1 text-center">
