@@ -59,19 +59,19 @@ export default function BedtimeStoriesPage() {
   return (
     <div className="min-h-screen bg-[#050505] text-primary-foreground flex flex-col items-center select-none overflow-x-hidden pb-32 relative">
       
-      {/* ANIMATED STAR BACKGROUND */}
+      {/* ENHANCED ANIMATED STAR BACKGROUND */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        {[...Array(20)].map((_, i) => (
+        {[...Array(40)].map((_, i) => (
           <div 
             key={i}
             className="absolute bg-white rounded-full opacity-0 animate-twinkle"
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
-              width: `${Math.random() * 3}px`,
-              height: `${Math.random() * 3}px`,
+              width: `${Math.random() * 2 + 1}px`,
+              height: `${Math.random() * 2 + 1}px`,
               animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${2 + Math.random() * 3}s`
+              animationDuration: `${3 + Math.random() * 4}s`
             }}
           />
         ))}
@@ -89,15 +89,15 @@ export default function BedtimeStoriesPage() {
             Cozy stories for baby's sleep
           </p>
         </div>
-        <Link href="/profile" className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary shadow-lg">
+        <Link href="/profile" className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary shadow-lg backdrop-blur-md">
           <User className="w-6 h-6" />
         </Link>
       </header>
 
       <main className="w-full max-w-4xl px-6 space-y-12 relative z-10">
         
-        {/* FEATURED BEDTIME STORY */}
-        <section className="w-full aspect-[16/10] rounded-[3rem] bg-primary/5 border border-primary/10 relative overflow-hidden group shadow-2xl">
+        {/* FEATURED BEDTIME STORY NODE */}
+        <section className="w-full aspect-[16/10] rounded-[3rem] bg-primary/10 border border-primary/20 relative overflow-hidden group shadow-[0_0_50px_rgba(139,92,246,0.1)]">
           <Image 
             src="https://picsum.photos/seed/night-story/800/600" 
             alt="Bedtime Featured" 
@@ -107,14 +107,14 @@ export default function BedtimeStoriesPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
           <div className="absolute inset-0 p-8 flex flex-col items-start justify-end gap-3">
-            <span className="px-3 py-1 bg-primary/20 border border-primary/30 rounded-full text-[9px] font-brand font-bold uppercase tracking-widest text-primary italic">
+            <span className="px-3 py-1 bg-primary/30 border border-primary/40 rounded-full text-[9px] font-brand font-bold uppercase tracking-widest text-primary-foreground italic backdrop-blur-md">
               Tonight's Lullaby
             </span>
             <h3 className="text-4xl font-brand italic text-white tracking-tighter leading-none">The Moon's Secret</h3>
-            <p className="text-sm text-white/40 font-body italic max-w-xs leading-snug">A 2-minute rhythmic tale to drift away to.</p>
+            <p className="text-sm text-white/60 font-body italic max-w-xs leading-snug">A 2-minute rhythmic tale to drift away to.</p>
             <Link 
               href="/story/lullaby-1/read"
-              className="mt-4 h-14 px-8 bg-primary text-white rounded-2xl font-brand italic font-bold shadow-[0_0_30px_rgba(var(--primary),0.2)] active:scale-95 transition-all flex items-center justify-center gap-2"
+              className="mt-4 h-14 px-8 bg-primary text-white rounded-2xl font-brand italic font-bold shadow-[0_0_40px_rgba(var(--primary),0.3)] active:scale-95 transition-all flex items-center justify-center gap-2"
             >
               <BookOpen className="w-5 h-5" /> Start Reading
             </Link>
@@ -127,7 +127,7 @@ export default function BedtimeStoriesPage() {
             <h2 className="text-xl font-brand italic text-white tracking-tighter leading-none flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-primary" /> Short & Sweet
             </h2>
-            <div className="flex items-center gap-1.5 text-primary/40">
+            <div className="flex items-center gap-1.5 text-primary/60">
                <Clock className="w-3.5 h-3.5" />
                <span className="text-[10px] font-brand font-bold uppercase tracking-widest italic">Parent Read</span>
             </div>
@@ -140,15 +140,15 @@ export default function BedtimeStoriesPage() {
                 <Link 
                   key={story.id} 
                   href={`/story/${story.id}/read`}
-                  className="w-full h-28 bg-white/5 rounded-[2rem] border border-primary/10 p-2.5 flex items-center gap-5 group hover:bg-white/10 transition-all shadow-sm"
+                  className="w-full h-28 bg-white/5 rounded-[2.2rem] border border-primary/10 p-2.5 flex items-center gap-5 group hover:bg-primary/5 hover:border-primary/30 transition-all shadow-sm backdrop-blur-sm"
                 >
-                  <div className="w-24 h-full relative rounded-2xl overflow-hidden shrink-0">
+                  <div className="w-24 h-full relative rounded-2xl overflow-hidden shrink-0 border border-white/5">
                     {imageData && (
                       <Image 
                         src={imageData.imageUrl} 
                         alt={story.title} 
                         fill 
-                        className="object-cover opacity-60" 
+                        className="object-cover opacity-50 transition-opacity group-hover:opacity-80" 
                         data-ai-hint={imageData.imageHint}
                       />
                     )}
@@ -157,12 +157,12 @@ export default function BedtimeStoriesPage() {
                     <div className="flex items-center gap-2">
                       <span className="text-[8px] font-brand font-bold text-primary uppercase tracking-widest italic">{story.tag}</span>
                     </div>
-                    <h4 className="font-brand italic text-white tracking-tight leading-none text-xl">{story.title}</h4>
+                    <h4 className="font-brand italic text-white tracking-tight leading-none text-xl group-hover:text-primary transition-colors">{story.title}</h4>
                     <p className="text-[9px] font-brand font-bold text-white/30 uppercase tracking-widest italic">{story.author}</p>
                   </div>
                   <div className="flex flex-col items-end gap-2 pr-4">
                      <span className="text-[10px] font-brand font-bold text-primary/60">{story.time}</span>
-                     <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                     <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
                         <ChevronRight className="w-5 h-5" />
                      </div>
                   </div>
@@ -172,15 +172,18 @@ export default function BedtimeStoriesPage() {
           </div>
         </section>
 
-        {/* COZY TIPS */}
-        <section className="p-8 rounded-[2.5rem] bg-primary/5 border border-primary/10 text-center space-y-4">
-           <div className="flex justify-center gap-2 text-primary/20">
+        {/* COZY TIPS FROM THE LIBRARIAN */}
+        <section className="p-8 rounded-[3rem] bg-primary/5 border border-primary/10 text-center space-y-4 relative overflow-hidden">
+           <div className="absolute top-0 right-0 p-4 opacity-5">
+              <Stars className="w-20 h-20 text-primary" />
+           </div>
+           <div className="flex justify-center gap-2 text-primary/30">
               <Stars className="w-5 h-5" />
            </div>
-           <p className="text-sm font-body italic text-white/40 leading-relaxed px-4">
+           <p className="text-sm font-body italic text-white/50 leading-relaxed px-4 relative z-10">
              "Read slowly and lower your voice as the story nears its end to help your little one drift into dreams."
            </p>
-           <span className="text-[8px] font-brand font-bold text-primary/20 uppercase tracking-[0.4em] italic">— THE LIBRARIAN</span>
+           <span className="text-[8px] font-brand font-bold text-primary/30 uppercase tracking-[0.4em] italic block relative z-10">— THE LIBRARIAN</span>
         </section>
 
       </main>
@@ -189,8 +192,8 @@ export default function BedtimeStoriesPage() {
 
       <style jsx global>{`
         @keyframes twinkle {
-          0%, 100% { opacity: 0; transform: scale(0.5); }
-          50% { opacity: 0.8; transform: scale(1.2); }
+          0%, 100% { opacity: 0; transform: scale(0.7) translateY(0); }
+          50% { opacity: 0.8; transform: scale(1.1) translateY(-2px); }
         }
         .animate-twinkle {
           animation: twinkle linear infinite;
